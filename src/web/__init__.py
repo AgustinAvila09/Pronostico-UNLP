@@ -1,0 +1,35 @@
+import os
+from flask import Flask, jsonify
+from sqlalchemy import text
+from src.web.config import config
+from src.core.database import db
+
+
+def create_app(env=None):
+    """Application Factory: crea y configura la instancia de Flask."""
+    app = Flask(__name__)
+
+    # 1. Cargar configuración según el entorno (development por defecto)
+    if env is None:
+        env = os.getenv("FLASK_ENV", "default")
+    app.config.from_object(config[env])
+
+    # 2. Vincular la base de datos SQLAlchemy con esta app
+    db.init_app(app)
+
+    # 3. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
+    @app.route("/api/health", methods=["GET"])
+    def health_check():
+        try:
+            db.session.execute(text("SELECT 1"))
+            db_status = "conectada"
+        except Exception as e:
+            db_status = f"error: {str(e)}"
+
+        return jsonify({
+            "status": "ok",
+            "mensaje": "API Pronóstico FCAG funcionando",
+            "base_de_datos": db_status
+        }), 200
+
+    return app
