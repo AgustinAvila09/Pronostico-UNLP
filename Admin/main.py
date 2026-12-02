@@ -1,5 +1,5 @@
 import os
-from Admin.src.web import create_app
+from src.web import create_app
 
 app = create_app()
 

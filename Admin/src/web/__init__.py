@@ -1,8 +1,8 @@
 import os
 from flask import Flask, jsonify
 from sqlalchemy import text
-from Admin.src.web.config import config
-from Admin.src.core.database import db
+from src.web.config import config
+from src.core.database import db, migrate
 
 
 def create_app(env=None):
@@ -14,8 +14,9 @@ def create_app(env=None):
         env = os.getenv("FLASK_ENV", "default")
     app.config.from_object(config[env])
 
-    # 2. Vincular la base de datos SQLAlchemy con esta app
+    # 2. Vincular la base de datos SQLAlchemy y Flask-Migrate con esta app
     db.init_app(app)
+    migrate.init_app(app, db)
 
     # 3. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
     @app.route("/api/health", methods=["GET"])
