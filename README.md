@@ -99,4 +99,4 @@ Deberías recibir:
    git checkout -b feature/nombre-de-la-funcionalidad
    ```
 3. Trabajá y hacé tus commits en esa rama.
-4. Cuando la funcionalidad esté terminada y probada, subí tu rama y abrí un **Pull Request hacia `development`** (o integrala a `development` según acuerde el equipo).
+4. Cuando la funcionalidad esté terminada y probada, subí tu rama y abrí un **Merge Request hacia `development`** (o integrala a `development` según acuerde el equipo).
