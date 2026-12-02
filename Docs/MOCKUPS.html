@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockups — Sistema Meteorológico FCAG · Grupo de Pronóstico UNLP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d3b66; --navy-2:#12395b; --navy-deep:#092e4f;
+  --blue:#5e97c6; --blue-soft:#a8c6e2; --blue-pale:#eaf1f8;
+  --bg:#e9eef4; --panel:#dbe3ea; --white:#ffffff;
+  --ink:#153350; --muted:#5b7590; --line:#c8d4de;
+  --red:#c0392b; --red-soft:#fdeceb; --red-border:#e5726b;
+  --green:#2e7d51; --green-soft:#e7f4ec; --amber:#b9770e; --amber-soft:#fdf3e0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f4f7fa;color:var(--ink);padding-bottom:60px}
+h1,h2,h3,h4,h5,.brand,.day-bar,.city-name,.cond{font-family:'Archivo',sans-serif}
+img{max-width:100%}
+
+/* ===== Estructura del documento de mockups ===== */
+.doc-header{background:linear-gradient(135deg,var(--navy-deep),var(--navy) 55%,#1c5a8f);color:#fff;padding:42px 48px 36px}
+.doc-header h1{font-size:30px;letter-spacing:.5px;text-transform:uppercase}
+.doc-header p{margin-top:10px;max-width:900px;color:#cfe0ee;line-height:1.6;font-size:14.5px}
+.doc-header .chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.doc-header .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:26px 0}
+.toc h2{font-size:16px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);margin-bottom:12px}
+.toc ol{columns:2;column-gap:40px;font-size:13.5px;line-height:2}
+.toc a{color:var(--navy);text-decoration:none;font-weight:500}
+.toc a:hover{text-decoration:underline}
+.sec{margin:44px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:26px}
+.sec-head .num{background:var(--navy);color:#fff;font-family:'Archivo';font-size:15px;padding:4px 12px;border-radius:8px}
+.sec-head h2{font-size:22px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy-2)}
+.sec-head small{color:var(--muted);font-size:12.5px}
+.screen{display:flex;flex-direction:column;width:100%;max-width:1440px;margin:0 auto 38px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(13,59,102,.08)}
+.screen-tag{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;background:var(--navy);color:#fff}
+.screen-tag h3{font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+.screen-body{flex:1;padding:0;background:#f7fafc}
+#s-noticias-pub .screen.mobile-view,
+#s-detalle-noticia .screen.mobile-view,
+#s-login .screen,
+#s-recuperar .screen,
+#s-perfil .screen,
+#s-ciudades .grid2>.screen:first-child{max-width:416px}
+#s-noticias-pub .screen.mobile-view .screen-body,
+#s-detalle-noticia .screen.mobile-view .screen-body,
+#s-login .screen-body,
+#s-recuperar .screen-body,
+#s-perfil .screen-body,
+#s-ciudades .grid2>.screen:first-child .screen-body{padding:12px;background:#e4ebf2}
+#s-noticias-pub .screen.mobile-view .screen-body>.site,
+#s-detalle-noticia .screen.mobile-view .screen-body>.site,
+#s-login .screen-body>.site,
+#s-recuperar .screen-body>.site,
+#s-perfil .screen-body>.admin-shell{width:390px;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#s-noticias-pub .screen.mobile-view .topnav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px}
+#s-noticias-pub .screen.mobile-view .topnav .left{min-width:0;gap:10px}
+#s-noticias-pub .screen.mobile-view .topnav .logo-b{width:34px;height:34px;flex-shrink:0;font-size:15px}
+#s-noticias-pub .screen.mobile-view .topnav .brand{font-size:13px;letter-spacing:0}
+#s-noticias-pub .screen.mobile-view .navlinks{width:100%;justify-content:flex-start;overflow-x:auto}
+#s-noticias-pub .screen.mobile-view .navlinks a{flex-shrink:0;padding:8px 10px;font-size:10px}
+#s-noticias-pub .screen.mobile-view .news-list{padding:14px;gap:10px}
+#s-noticias-pub .screen.mobile-view .news-list-card{grid-template-columns:92px minmax(0,1fr)}
+#s-noticias-pub .screen.mobile-view .news-list-card .news-img{height:auto;align-self:stretch;aspect-ratio:auto;font-size:7px;letter-spacing:0}
+#s-noticias-pub .screen.mobile-view .news-list-card .news-img .tag-pill{top:6px;left:6px;font-size:7px;padding:2px 6px;letter-spacing:0;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-noticias-pub .news-list-card .news-img{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#s-noticias-pub .news-list-card .nc-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#s-noticias-pub .screen.mobile-view .news-list-card .nc-body{padding:10px 11px}
+#s-noticias-pub .screen.mobile-view .news-list-card h5{font-size:10px}
+#s-noticias-pub .screen.mobile-view .news-list-card .summary{font-size:9px;line-height:1.4;margin:5px 0}
+#s-noticias-pub .screen.mobile-view .news-list-card .meta{font-size:8px;line-height:1.4}
+#s-noticias-pub .screen.mobile-view .news-list-card .btn{font-size:9px;padding:5px 8px;margin-top:6px!important}
+#s-detalle-noticia .screen.mobile-view .detail{padding:20px 16px}
+#s-detalle-noticia .screen.mobile-view .detail h2{font-size:20px}
+#s-detalle-noticia .screen.mobile-view .image-carousel{margin-top:16px}
+#s-login .auth-wrap,
+#s-recuperar .auth-wrap{padding:24px 12px!important}
+#s-login .auth-card,
+#s-recuperar .auth-card{padding:26px 22px}
+#s-perfil .admin-main{padding:18px 14px}
+#s-perfil .form-grid,
+#s-perfil .form-grid.c2,
+#s-perfil .form-grid.c4{grid-template-columns:minmax(0,1fr)}
+#s-perfil .kv{grid-template-columns:1fr;gap:4px}
+#s-perfil .kv b:not(:first-child){margin-top:8px}
+#s-ciudades .grid2>.screen:first-child .screen-body>.side,
+#s-ciudades .grid2>.screen:first-child .screen-body>.admin-main{max-width:390px;margin-left:auto;margin-right:auto}
+#s-perfil .grid3{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center}
+#s-perfil .grid3>.screen{width:100%;max-width:416px}
+@media(max-width:900px){
+  #s-perfil .grid3{grid-template-columns:1fr}
+}
+@media(max-width:1359px){
+  #s-login .grid3,
+  #s-recuperar .grid3{grid-template-columns:1fr}
+}
+#s-destacadas .modal .m-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#s-destacadas .modal .m-actions .btn{min-width:0;padding-left:8px;padding-right:8px;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+#s-pronosticadores .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+#s-pronosticadores .grid3>.screen:first-child{grid-column:1/-1}
+table.mock th.action-heading{text-align:right}
+table.mock td .actions{justify-content:flex-end}
+@media(max-width:1000px){#s-pronosticadores .grid3{grid-template-columns:1fr}}
+
+/* ===== Replica del sitio (estilo Inicio-1 / Inicio-2) ===== */
+.site{background:var(--bg);min-height:100%}
+.topnav{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-bottom:3px solid var(--navy)}
+.topnav .left{display:flex;align-items:center;gap:14px}
+.logo-b{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand{color:var(--navy);font-size:19px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.navlinks{display:flex;align-items:center;gap:6px}
+.navlinks a{color:var(--navy);text-decoration:none;font-family:'Archivo';font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:9px 14px;border-radius:8px}
+.navlinks a.active{background:var(--navy);color:#fff}
+.navlinks a.login-ico{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:center;padding:0;font-size:15px}
+.home-cols{display:grid;grid-template-columns:340px 1fr;gap:26px;padding:26px}
+@media(max-width:900px){.home-cols{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;box-shadow:0 3px 12px rgba(13,59,102,.10);overflow:hidden}
+.city-select{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.city-select .lbl{color:var(--navy);font-family:'Archivo';font-size:12px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:5px}
+.city-select .lbl .pin{color:var(--red)}
+.city-select select{flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13.5px;color:#44586b;background:#fff}
+.map{position:relative;height:320px;background:
+  radial-gradient(circle at 30% 30%,#eef3e4 0 22%,transparent 22.5%),
+  radial-gradient(circle at 68% 55%,#e6efe0 0 18%,transparent 18.5%),
+  linear-gradient(160deg,#e9f0e2 0 55%,#d3e4ef 55.5% 100%);border-top:1px solid var(--line)}
+.map .road{position:absolute;height:2px;background:#f3c98b;opacity:.8;border-radius:2px}
+.map .pin{position:absolute;width:20px;height:20px;background:var(--navy);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.map .pin::after{content:"";position:absolute;inset:5px;background:#fff;border-radius:50%}
+.map .zoom{position:absolute;top:12px;left:12px;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.2);overflow:hidden;font-size:16px;color:#333}
+.map .zoom div{padding:3px 10px;border-bottom:1px solid #eee;cursor:default}
+.map .zoom div:last-child{border-bottom:none}
+.map .layers{position:absolute;top:12px;right:12px;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.2);padding:7px 9px;font-size:14px}
+.map .attr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:9px;padding:2px 6px;color:#555}
+.forecast-map{display:flex;align-items:center;justify-content:center;background:#e9eef4;border-top:1px solid var(--line)}
+.forecast-map-label{font-family:'Archivo',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.2px;color:var(--navy);text-transform:uppercase}
+.help-bar{margin-top:14px;background:#fff;border-radius:10px;box-shadow:0 3px 12px rgba(13,59,102,.10);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--navy)}
+.help-bar .bulb{color:var(--amber);margin-right:6px}
+.alert-card{margin-top:14px;background:var(--red-soft);border:1px solid var(--red-border);border-radius:12px;padding:14px 16px}
+.alert-card h4{color:var(--red);font-size:13px;letter-spacing:.6px;display:flex;align-items:center;gap:6px}
+.alert-card p{font-size:12.5px;color:#6b3a34;margin:7px 0 11px}
+.btn{display:inline-block;border:none;border-radius:8px;font-family:'Archivo';font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:9px 16px;cursor:pointer;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-sm{padding:6px 11px;font-size:11px}
+.city-header{background:var(--navy);border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+.city-header .city-name{font-size:26px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.city-header .sub{font-size:11.5px;color:#bcd4e8;margin-top:3px}
+.city-header .emision{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 18px;text-align:center;font-family:'Archivo'}
+.city-header .emision small{display:block;font-size:9.5px;letter-spacing:1.4px;color:#cfe2f1}
+.city-header .emision b{font-size:16px}
+.day-bar{margin-top:16px;border-radius:12px 12px 0 0;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;background:var(--navy)}
+.day-bar.blue{background:var(--blue)}
+.day-bar h4{font-size:20px;letter-spacing:.8px;text-transform:uppercase}
+.day-bar .date{font-size:11px;opacity:.85;margin-top:2px}
+.day-bar .temps-head{display:flex;gap:16px}
+.thermo{display:flex;align-items:center;gap:7px}
+.thermo .t-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e5f7fb;border:2px solid #08a9c5;color:#07869d;font-size:18px;font-weight:700;line-height:1}
+.thermo .t-icon.hot{background:#fff0ef;border-color:#e44d4d;color:#d43c3c}
+.thermo .t-val b{font-family:'Archivo';font-size:17px}
+.thermo .t-val small{display:block;font-size:8.5px;letter-spacing:1.2px;opacity:.9}
+.thermo .t-val i{font-style:normal;font-size:11px;opacity:.85}
+.tramos{background:var(--panel);border-radius:0 0 12px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
+.tramos.c4{grid-template-columns:repeat(4,1fr)}
+.tramo{background:#e6ecf2;padding:18px 12px 22px;text-align:center}
+.tramo .pill{display:inline-block;background:#fff;border-radius:999px;padding:4px 13px;font-family:'Archivo';font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:var(--navy);text-transform:uppercase}
+.tramo .ico{font-size:44px;margin:14px 0 4px;line-height:1}
+.tramo .temp{font-family:'Archivo';font-size:31px;font-weight:700;color:var(--navy)}
+.tramo .wind{width:30px;height:30px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;margin:12px 0 6px;font-size:14px;color:var(--navy)}
+.tramo .windtxt{font-size:12px;font-weight:600;color:#2c4a66}
+.tramo .desc{font-size:11.5px;color:#5b7590;margin-top:7px;line-height:1.45}
+.tramo .gust{display:inline-block;background:#fbe3e1;color:var(--red);border:1px solid #eec2be;border-radius:999px;padding:2px 10px;font-size:10.5px;font-weight:700;margin-top:8px}
+.days-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.day-card{border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(13,59,102,.10)}
+.day-card .head{padding:16px 22px;color:#fff;background:var(--blue)}
+.day-card .head.navy{background:var(--navy)}
+.day-card .head h4{font-size:22px;letter-spacing:.8px;text-transform:uppercase}
+.day-card .head .date{font-size:11px;opacity:.9}
+.day-card .body{background:var(--panel);padding:16px}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#eef2f6;border-radius:12px;padding:16px 10px;text-align:center}
+.mini .pill{margin-bottom:10px}
+.mini .ico{font-size:38px}
+.mini .prob{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#2c4a66;margin-top:10px}
+.block-white{background:#eef2f6;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+.block-white .temps{display:flex;justify-content:center;gap:34px}
+.block-white .lbl{font-family:'Archivo';font-size:11px;letter-spacing:1.2px;color:#41586e;text-transform:uppercase}
+.block-white .v{font-family:'Archivo';font-size:23px;font-weight:700;color:var(--navy)}
+.desc-lines{background:#eef2f6;border-radius:12px;padding:14px;margin-top:12px;text-align:center;font-size:12.5px;line-height:1.7}
+.desc-lines .lbl{font-family:'Archivo';font-size:9.5px;letter-spacing:1.2px;color:#7b8fa2;text-transform:uppercase}
+.desc-lines b{color:var(--navy-2)}
+.wind-block{background:#eef2f6;border-radius:12px;padding:13px 16px;margin-top:12px;display:flex;gap:12px;align-items:center;font-size:12.5px;color:#2c4a66;line-height:1.55}
+.wind-arrows{display:flex;gap:4px}
+.wind-arrows span{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.footnote{text-align:center;color:#5b7590;font-family:'Archivo';font-size:10.5px;letter-spacing:1.4px;padding:16px 0 6px;text-transform:uppercase}
+.site-footer{background:var(--navy);color:#fff;margin-top:26px;padding:26px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;font-size:12.5px}
+.site-footer .f-title{font-family:'Archivo';letter-spacing:1px;text-transform:uppercase;font-size:13px;margin-bottom:8px}
+.site-footer a{color:#cfe2f1;text-decoration:none;display:block;line-height:2}
+.socials{display:flex;flex-direction:column;gap:8px}
+.social-link{display:flex;align-items:center;gap:9px;color:#cfe2f1}
+.social-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+
+/* Carrusel y banner fijo */
+.carousel{margin-top:22px;border-radius:16px;overflow:hidden;background:var(--navy)}
+.carousel .c-head{padding:13px 22px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.carousel .c-head h4{font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.carousel .c-body{background:var(--panel);padding:16px;display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center}
+.carousel .c-img{width:180px;height:180px;border-radius:12px;background:#dbe3ea;display:flex;align-items:center;justify-content:center;color:#41586e;font-size:12px;letter-spacing:1px}
+.carousel h5{font-family:'Archivo';font-size:16px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.carousel p{font-size:12.5px;color:#4a6076;margin-top:8px}
+.dots{display:flex;gap:6px;justify-content:center;padding:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#b3c3d1;display:inline-block}
+.dots i.on{background:var(--navy)}
+.fixed-banner{margin-top:18px;border-radius:14px;overflow:hidden;border:2px solid var(--blue);background:#fff;display:grid;grid-template-columns:190px 1fr}
+.fixed-banner .fb-img{position:relative;background:#dbe3ea;min-height:110px;display:flex;align-items:center;justify-content:center;color:#41586e;font-size:11px;letter-spacing:1px}
+.fixed-banner .fb-img .tag-pill{position:absolute;top:10px;left:10px}
+.fixed-banner .fb-txt{padding:16px 20px}
+.fixed-banner .fb-tag{font-family:'Archivo';font-size:9.5px;letter-spacing:1.6px;color:var(--red);text-transform:uppercase}
+.fixed-banner h5{font-family:'Archivo';font-size:15px;color:var(--navy);margin:5px 0}
+.fixed-banner p{font-size:12px;color:#4a6076}
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <h1>Mockups — Sistema Meteorológico · Grupo de Pronóstico de la UNLP</h1>
+  <p>Las vistas se presentan en marcos con anchos de referencia habituales para escritorio y celular.</p>
+  <div class="chips">
+    <span class="chip">Roles: Administrador · Pronosticador · Público general</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= PORTAL PÚBLICO ================= -->
+  <section class="sec" id="s-portal">
+    <div class="sec-head"><span class="num">01</span><h2>Portal público — Home</h2>
+      <small>Ver pronósticos · Ver noticias destacadas · Ver banner fijo</small></div>
+
+    <div class="screen">
+      <div class="screen-tag">
+        <h3>Home del portal (escritorio)</h3>
+        
+        
+      </div>
+      <div class="screen-body">
+        <div class="site">
+          <!-- Barra superior -->
+          <div class="topnav">
+            <div class="left">
+              <div class="logo-b">✳</div>
+              <div class="brand">Grupo de Pronóstico de la UNLP</div>
+            </div>
+            <div class="navlinks">
+              <a class="active" href="#">Pronósticos</a>
+              <a href="#">Noticias</a>
+              <a href="#">Institucional</a>
+              <a class="login-ico" href="#" title="Iniciar sesión">👤</a>
+            </div>
+          </div>
+
+          <div class="home-cols">
+            <!-- Columna izquierda -->
+            <div>
+              <div class="card">
+                <div class="city-select">
+                  <span class="lbl"><span class="pin">📍</span> CIUDAD</span>
+                  <select><option>Elegí una ciudad...</option></select>
+                </div>
+                <div class="map forecast-map">
+                  <div class="forecast-map-label">MAPA Pronósticos</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha -->
+            <div>
+              <div class="city-header">
+                <div>
+                  <div class="city-name">La Plata</div>
+                  <div class="sub">Actualizado 10:47</div>
+                </div>
+                <div class="emision"><small>EMISIÓN</small><b>07:45 HS</b></div>
+              </div>
+
+              <!-- Día 1 -->
+              <div class="day-bar">
+                <div><h4>Hoy — Miércoles</h4><div class="date">11/11</div></div>
+                <div class="temps-head">
+                  <div class="thermo"><div class="t-icon" aria-label="Temperatura mínima">↓</div><div class="t-val"><small>MÍN</small><b>18°</b> <i>17°*</i></div></div>
+                  <div class="thermo"><div class="t-icon hot" aria-label="Temperatura máxima">↑</div><div class="t-val"><small>MÁX</small><b>28°</b> <i>26°*</i></div></div>
+                </div>
+              </div>
+              <div class="tramos">
+                <div class="tramo"><span class="pill">Mañana</span><div class="ico">⛅</div><div class="temp">24°</div>
+                  <div class="wind">↗</div><div class="windtxt">Leves</div><div class="desc">Algo nublado</div></div>
+                <div class="tramo"><span class="pill">Tarde</span><div class="ico">🌤️</div><div class="temp">28°</div>
+                  <div class="wind">↓</div><div class="windtxt">Leves</div><div class="desc">Algo nublado</div></div>
+                <div class="tramo"><span class="pill">Noche</span><div class="ico">🌙</div><div class="temp">22°</div>
+                  <div class="wind">↖</div><div class="windtxt">Leves</div><div class="desc">Ligeramente nublado</div></div>
+              </div>
+
+              <!-- Día 2 -->
+              <div class="day-bar blue">
+                <div><h4>Mañana — Jueves</h4><div class="date">12/11</div></div>
+                <div class="temps-head">
+                  <div class="thermo"><div class="t-icon" aria-label="Temperatura mínima">↓</div><div class="t-val"><small>MÍN</small><b>19°</b> <i>18°*</i></div></div>
+                  <div class="thermo"><div class="t-icon hot" aria-label="Temperatura máxima">↑</div><div class="t-val"><small>MÁX</small><b>30°</b> <i>28°*</i></div></div>
+                </div>
+              </div>
+              <div class="tramos c4">
+                <div class="tramo"><span class="pill">Madrugada</span><div class="ico">🌙</div><div class="temp">19°</div>
+                  <div class="wind">↘</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Mañana</span><div class="ico">☀️</div><div class="temp">24°</div>
+                  <div class="wind">↗</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Tarde</span><div class="ico">☀️</div><div class="temp">30°</div>
+                  <div class="wind">←</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Noche</span><div class="ico">🌙</div><div class="temp">22°</div>
+                  <div class="wind">←</div><div class="windtxt">Leves</div>
+                  <div class="gust">Ráf. 35 km/h</div><div class="desc">Despejado</div></div>
+              </div>
+
+              <!-- Días 3 y 4 -->
+              <div class="days-row">
+                <div class="day-card">
+                  <div class="head"><h4>Viernes</h4><div class="date">13/11</div></div>
+                  <div class="body">
+                    <div class="mini2">
+                      <div class="mini"><span class="pill">Madrugada / Mañana</span><div class="ico">☀️</div></div>
+                      <div class="mini"><span class="pill">Tarde / Noche</span><div class="ico">🌤️</div>
+                        <div class="prob"><span>💨</span> Ráf. 35 km/h</div></div>
+                    </div>
+                    <div class="block-white">
+                      <div class="temps">
+                        <div><div class="lbl">Mín</div><div class="v">20°</div><div class="lbl">20°*</div></div>
+                        <div><div class="lbl">Máx</div><div class="v">28°</div><div class="lbl">28°*</div></div>
+                      </div>
+                    </div>
+                    <div class="desc-lines">
+                      <div class="lbl">Madrugada / Mañana</div><b>Despejado</b>
+                      <div class="lbl">Tarde / Noche</div><b>Ligeramente nublado</b>
+                    </div>
+                    <div class="wind-block">
+                      <div class="wind-arrows"><span>↙</span><span>←</span></div>
+                      <div>Vientos leves del noreste. <b>Ráfagas de 35 km/h.</b></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="day-card">
+                  <div class="head navy"><h4>Sábado</h4><div class="date">14/11</div></div>
+                  <div class="body">
+                    <div class="mini2">
+                      <div class="mini"><span class="pill">Madrugada / Mañana</span><div class="ico">⛈️</div>
+                        <div class="prob"><span>💧</span> 40 a 70 % prob.</div></div>
+                      <div class="mini"><span class="pill">Tarde / Noche</span><div class="ico">🌧️</div>
+                        <div class="prob"><span>💧</span> 10 a 40 % prob.</div></div>
+                    </div>
+                    <div class="block-white">
+                      <div class="temps">
+                        <div><div class="lbl">Mín</div><div class="v">21°</div><div class="lbl">17°*</div></div>
+                        <div><div class="lbl">Máx</div><div class="v">27°</div><div class="lbl">25°*</div></div>
+                      </div>
+                    </div>
+                    <div class="desc-lines">
+                      <div class="lbl">Madrugada / Mañana</div><b>40 a 70 % prob. lluvias y tormentas</b>
+                      <div class="lbl">Tarde / Noche</div><b>10 a 40 % prob. nublado con lluvia intermitente</b>
+                    </div>
+                    <div class="wind-block">
+                      <div class="wind-arrows"><span>↙</span><span>↘</span></div>
+                      <div>Vientos leves del noroeste rotando al sudeste.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="footnote">* Temperatura en zona suburbana</div>
+
+              <!-- Carrusel de destacadas -->
+              <div class="carousel">
+                <div class="c-head"><h4>Noticias destacadas</h4><span style="font-size:11px;color:#bcd4e8">1 / 5</span></div>
+                <div class="c-body">
+                  <div class="c-img">IMAGEN DE PORTADA</div>
+                  <div>
+                    <h5>Nueva estación de medición en La Plata</h5>
+                    <p>El Grupo de Pronóstico incorporó nueva instrumentación para…</p>
+                    <a class="btn btn-navy btn-sm" href="#" style="margin-top:10px">Leer más →</a>
+                  </div>
+                </div>
+                <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <!-- Banner fijo -->
+              <div class="fixed-banner">
+                <div class="fb-img"><span class="tag-pill tag-fija">📌</span>IMAGEN DE PORTADA</div>
+                <div class="fb-txt">
+                  <h5>Inicio del ciclo de pronósticos de invierno</h5>
+                  <p>Ya están disponibles las nuevas placas semanales para las cinco…</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer">
+            <div>
+              <div class="f-title">Facultad de Ciencias Astronómicas y Geofísicas</div>
+            </div>
+            <div class="socials">
+              <div class="social-link"><span class="social-icon" aria-hidden="true">📷</span><span>Instagram</span></div>
+              <div class="social-link"><span class="social-icon" aria-hidden="true">▶</span><span>YouTube</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  /* ===== Componentes de pantallas internas ===== */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px}
+  @media(max-width:900px){.admin-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.admin-news-grid{grid-template-columns:1fr}}
+  .news-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(13,59,102,.10);display:flex;flex-direction:column}
+  .news-img{position:relative;width:100%;aspect-ratio:1/1;background:#dbe3ea;color:#41586e;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:1.2px}
+  .news-img .tag-pill,.d-img .tag-pill{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  .news-card .nc-body{padding:14px 16px;flex:1}
+  .news-card h5{font-family:'Archivo';font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;line-height:1.35}
+  .news-card .summary{font-size:12px;color:#4a6076;line-height:1.65;margin:9px 0 12px}
+  .news-card .meta{font-size:10.5px;color:#7b8fa2;line-height:1.7}
+  #s-noticias-pub .news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #s-noticias-pub .news-list{display:flex;flex-direction:column;gap:14px;padding:24px}
+  #s-noticias-pub .news-list-card{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:stretch}
+  #s-noticias-pub .news-list-card .news-img{height:auto;aspect-ratio:1/1;align-self:start}
+  #s-noticias-pub .news-list-card .nc-body{padding:18px 22px}
+  @media(max-width:900px){
+    #s-noticias-pub .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #s-noticias-pub .news-list-card{grid-template-columns:150px minmax(0,1fr)}
+  }
+  @media(max-width:620px){
+    #s-noticias-pub .news-grid{grid-template-columns:1fr}
+    #s-noticias-pub .news-list-card{grid-template-columns:1fr}
+  }
+  .nc-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #eef2f6}
+  .tag-pill{font-size:9.5px;border-radius:999px;padding:3px 10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .tag-dest{background:#fdf3e0;color:#b9770e} .tag-fija{background:#eaf1f8;color:#0d3b66;border:1px solid var(--blue-soft)}
+  .pagination{display:flex;gap:6px;justify-content:center;align-items:center;padding:18px}
+  .pagination span{min-width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:#41586e;padding:0 8px}
+  .pagination span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .detail{padding:30px 36px;background:#fff;max-width:880px;margin:0 auto}
+  .detail .d-img{width:min(100%,420px);aspect-ratio:1/1;height:auto;margin:0 auto 24px;border-radius:14px;background:#dbe3ea;color:#41586e;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:1.4px}
+  .detail h2{font-family:'Archivo';font-size:24px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:20px 0 8px}
+  .detail .d-meta{font-size:11.5px;color:#7b8fa2;margin-bottom:18px}
+  .detail p{font-size:13.5px;line-height:1.95;color:#3d566e;margin-bottom:14px}
+  .detail .inline-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .detail .inline-imgs div{height:120px;border-radius:10px;background:#dbe6f0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#41586e}
+  .image-carousel{margin:18px 0;padding:12px;background:#eef2f6;border-radius:12px}
+  .gallery-stage{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#dbe6f0;color:#41586e;font-size:11px;letter-spacing:1px}
+  .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);font-size:24px;line-height:1}
+  .gallery-arrow.prev{left:10px}
+  .gallery-arrow.next{right:10px}
+  .gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:10px}
+  .gallery-dots{display:flex;gap:5px}
+  .gallery-dot{width:7px;height:7px;border-radius:50%;background:#aab8c5}
+  .gallery-dot.active{background:var(--navy)}
+  .d-actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+  .empty-state{text-align:center;padding:60px 20px;color:#7b8fa2}
+  .empty-state .big{font-size:38px;margin-bottom:12px}
+  .empty-state h4{font-family:'Archivo';font-size:16px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+  .empty-state p{font-size:12.5px;margin:10px 0 18px}
+  .auth-wrap{display:flex;justify-content:center;padding:52px 20px}
+  .auth-card{width:430px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(13,59,102,.14);padding:34px 36px}
+  .auth-card h3{font-family:'Archivo';font-size:20px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+  .auth-card .sub{font-size:12px;color:#7b8fa2;margin-bottom:20px;line-height:1.6}
+  .auth-card .brand-min{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .auth-card .brand-min .logo-b{width:34px;height:34px;font-size:15px}
+  .auth-card .brand-min b{font-family:'Archivo';font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--navy)}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-family:'Archivo';font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#41586e;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;font-family:'Inter'}
+  .field .hint{font-size:10.5px;color:#7b8fa2;margin-top:5px}
+  .field.error input{border-color:var(--red);background:#fff8f7}
+  .err-msg{color:var(--red);font-size:11px;margin-top:5px}
+  .form-msg{border-radius:10px;padding:11px 14px;font-size:12px;margin-bottom:16px;line-height:1.6}
+  .msg-error{background:var(--red-soft);border:1px solid var(--red-border);color:#8c2f26}
+  .msg-ok{background:var(--green-soft);border:1px solid #a6cfb7;color:var(--green)}
+  .msg-info{background:#eaf1f8;border:1px solid var(--blue-soft);color:var(--navy)}
+  .msg-warn{background:var(--amber-soft);border:1px solid #e8c88a;color:#7c5a12}
+  .admin-shell{display:flex;flex-direction:column;min-height:560px}
+  .side{position:relative;z-index:5;container-type:inline-size;background:var(--navy);padding:10px 18px;color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-height:60px}
+  .side .admin-brand{display:flex;align-items:center;gap:10px;padding:0 14px 0 0;flex-shrink:0;color:#fff}
+  .side .admin-brand .logo-b{width:36px;height:36px;flex-shrink:0;background:#fff;color:var(--navy)}
+  .side .admin-brand-label{font-family:'Archivo';font-size:13px;font-weight:700;letter-spacing:.2px;text-transform:none}
+  .side .admin-links{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+  @container (max-width:700px){.side .admin-links{justify-content:flex-start}}
+  .side a{display:flex;align-items:center;gap:9px;color:#d7e5f1;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:12.5px;margin:0;white-space:nowrap;flex-shrink:0}
+  .side .admin-links a.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+  .side .user-menu{position:relative;flex-shrink:0;margin-left:auto}
+  .side .user-menu summary{list-style:none;cursor:pointer;padding:2px;border-radius:50%;outline-offset:3px}
+  .side .user-menu summary::-webkit-details-marker{display:none}
+  .side .user-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Archivo';font-size:13px;font-weight:700;color:#fff}
+  .side .user-dropdown{position:absolute;top:calc(100% + 8px);right:0;z-index:20;min-width:170px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(9,46,79,.2)}
+  .side .user-dropdown a{display:block;padding:10px 12px;color:var(--navy);border-radius:7px;font-size:12px}
+  .side .user-dropdown a:hover,.side .user-dropdown a:focus{background:var(--blue-pale)}
+  .side .user-dropdown .role{display:block;padding:8px 12px 6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+  .side.profile-side{gap:8px}
+  .profile-side .hamburger-menu{position:relative;flex-shrink:0;margin-left:auto}
+  .profile-side .hamburger-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#fff;font-size:23px;line-height:1;outline-offset:3px}
+  .profile-side .hamburger-menu summary::-webkit-details-marker{display:none}
+  .profile-side .hamburger-menu summary:hover,.profile-side .hamburger-menu[open] summary{background:rgba(255,255,255,.16)}
+  .profile-side .hamburger-links{position:absolute;top:calc(100% + 8px);right:0;z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:210px;padding:8px;background:var(--navy);border:1px solid rgba(255,255,255,.2);border-radius:10px;box-shadow:0 8px 22px rgba(9,46,79,.24)}
+  .profile-side .user-menu{margin-left:0}
+  .profile-side .hamburger-links a{padding:11px 12px}
+  .profile-side .hamburger-links a:hover,.profile-side .hamburger-links a:focus{background:rgba(255,255,255,.14);color:#fff}
+  #s-perfil .profile-side .admin-brand{min-width:0;flex:1 1 auto;padding-right:0}
+  #s-perfil .profile-side .admin-brand-label{min-width:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  #s-perfil .profile-side .hamburger-menu{margin-left:0}
+  .admin-main{padding:26px 28px;background:#f7fafc}
+  .admin-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .admin-top h3{font-family:'Archivo';font-size:19px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy)}
+  .admin-top .sub{font-size:11.5px;color:#7b8fa2;margin-top:3px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  table.mock{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(13,59,102,.08)}
+  table.mock th{background:var(--navy);color:#fff;font-family:'Archivo';font-size:10px;letter-spacing:1.1px;text-transform:uppercase;padding:11px 14px;text-align:left}
+  table.mock td{padding:12px 14px;border-bottom:1px solid #eef2f6;font-size:12px;color:#33506b;vertical-align:middle}
+    table.mock th:last-child,table.mock td:last-child{width:32%}
+  table.mock tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .badge-pub{background:#e7f4ec;color:#2e7d51} .badge-nopub{background:#fdf3e0;color:#b9770e}
+  .badge-baja{background:#f0eef4;color:#6b5b8a} .badge-alt{background:#eaf1f8;color:#0d3b66}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+    table.mock .actions .btn{white-space:nowrap;text-align:center}
+  .pager{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-size:11.5px;color:#7b8fa2}
+  .form-card{background:#fff;border-radius:14px;box-shadow:0 3px 12px rgba(13,59,102,.08);padding:22px 24px;margin-bottom:18px}
+  .form-card h4{font-family:'Archivo';font-size:13.5px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .form-card h4 .n{background:var(--navy);color:#fff;border-radius:7px;font-size:11px;padding:3px 9px}
+  .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .form-grid.c2{grid-template-columns:1fr 1fr}
+  .form-grid.c4{grid-template-columns:repeat(4,1fr)}
+  .tramo-form{background:#eef2f6;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tramo-form .tf-head{font-family:'Archivo';font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+  .small-input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px;background:#fff;color:#41586e}
+  .warnings{background:var(--amber-soft);border:1px solid #e8c88a;border-radius:10px;padding:12px 16px;font-size:11.5px;color:#7c5a12;line-height:1.7}
+  .warnings b{display:block;margin-bottom:4px}
+  .warnings li{margin-left:18px}
+  .forecast-wizard{margin-top:18px}
+  .wizard-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .wizard-progress button{min-width:0;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#5b7590;text-align:left;font:600 11px 'Inter',sans-serif;cursor:pointer}
+  .wizard-progress button:disabled{opacity:.55;cursor:not-allowed}
+  .wizard-progress button[aria-current="step"]{border-color:var(--navy);background:var(--blue-pale);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+  .wizard-progress button.is-complete .wizard-number{background:var(--green)}
+  .wizard-number{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#aab8c5;color:#fff;font-family:'Archivo';font-size:11px}
+  .wizard-panel[hidden],.wizard-flow[hidden],.wizard-success[hidden]{display:none}
+  .wizard-panel>h4{margin:0 0 6px;font-family:'Archivo';font-size:18px;color:var(--navy)}
+  .wizard-panel>.wizard-intro{margin:0 0 16px;color:#5b7590;font-size:12px;line-height:1.6}
+  .wizard-panel .form-card{margin-bottom:14px}
+  .wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
+  .wizard-actions .wizard-next{margin-left:auto}
+  .wizard-actions button{font-family:'Inter',sans-serif;cursor:pointer}
+  .wizard-actions button[hidden]{display:none}
+  .wizard-review-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .wizard-review-item{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .wizard-review-item span{display:block;margin-bottom:5px;color:#74879a;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+  .wizard-review-item b{color:var(--navy);font-size:12px}
+  .wizard-live-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:18px;align-items:start}
+  .wizard-live-preview{position:sticky;top:14px;min-width:0}
+  .wizard-live-preview .lp-head{margin-bottom:10px}
+  .wizard-live-preview .lp-head h4{margin:0 0 4px;font-family:'Archivo';font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--navy)}
+  .wizard-live-preview .lp-head p{margin:0;color:#74879a;font-size:11px;line-height:1.6}
+  .wizard-live-preview .forecast-preview{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+  .wizard-live-layout .form-grid,
+  .wizard-live-layout .form-grid.c2,
+  .wizard-live-layout .form-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wizard-live-layout [aria-label^="Paso 1"] .form-grid,
+  .wizard-live-layout [aria-label^="Paso 2"] .form-grid{grid-template-columns:minmax(0,1fr)}
+  .wizard-reference-views{margin-top:30px}
+  .wizard-reference-views>h4{margin-bottom:6px;color:var(--navy);font-family:'Archivo';font-size:16px;text-transform:uppercase}
+  .wizard-reference-intro{margin-bottom:16px;color:#5b7590;font-size:12px;line-height:1.6}
+  .wizard-reference-step{min-width:0;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#5b7590;text-align:left;font:600 11px 'Inter',sans-serif}
+  .wizard-reference-step[aria-current="step"]{border-color:var(--navy);background:var(--blue-pale);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+  .wizard-reference-step.is-complete .wizard-number{background:var(--green)}
+  .wizard-reference-actions{pointer-events:none}
+  .wizard-reference-panel{display:block}
+  .wizard-success{padding:42px 24px;text-align:center;background:#fff;border:1px solid #a6cfb7;border-radius:14px;box-shadow:0 3px 12px rgba(13,59,102,.08)}
+  .wizard-success .success-icon{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:26px}
+  .wizard-success h4{margin-bottom:8px;font-family:'Archivo';font-size:18px;color:var(--green)}
+  .wizard-success p{margin-bottom:18px;color:#4a6076;font-size:12px}
+  @media(max-width:900px){
+    .wizard-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .wizard-review-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wizard-panel .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wizard-live-layout{grid-template-columns:minmax(0,1fr)}
+    .wizard-live-preview{position:static}
+  }
+  @media(max-width:560px){
+    .wizard-progress{gap:6px}
+    .wizard-progress button{gap:5px;padding:8px 7px;font-size:10px}
+    .wizard-number{width:22px;height:22px}
+    .wizard-review-summary{grid-template-columns:1fr 1fr}
+    .wizard-actions{flex-wrap:wrap}
+    .wizard-actions .btn{flex:1;justify-content:center;text-align:center}
+    .wizard-panel .form-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  .modal-overlay{background:rgba(9,46,79,.55);padding:40px;display:flex;align-items:center;justify-content:center}
+  .screen-body:has(> .modal-overlay){display:flex}
+  .screen-body:has(> .modal-overlay)>.modal-overlay{flex:1;min-width:0}
+  .modal{background:#fff;border-radius:14px;width:430px;max-width:100%;padding:26px 28px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .modal h4{font-family:'Archivo';font-size:15px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy)}
+  .modal p{font-size:12.5px;color:#4a6076;margin:13px 0 20px;line-height:1.75}
+  .modal .m-actions{display:flex;gap:10px;justify-content:flex-end}
+  @media(max-width:560px){
+    .modal-overlay{padding:20px}
+    .modal{padding:20px}
+    .modal .m-actions{flex-wrap:wrap}
+  }
+  .plate{border-radius:14px;color:#fff;padding:20px 22px;background:linear-gradient(160deg,#0d3b66,#1c5a8f)}
+  .plate .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .plate .p-head h4{font-family:'Archivo';font-size:16px;letter-spacing:.8px;text-transform:uppercase}
+  .plate .p-head .em{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:5px 13px;font-family:'Archivo';font-size:11px}
+  .plate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .plate-day{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:13px 15px}
+  .plate-day .pd-t{font-family:'Archivo';font-size:12.5px;letter-spacing:.9px;text-transform:uppercase}
+  .plate-day .pd-sub{font-size:10px;opacity:.85;margin:4px 0 9px}
+  .plate-day .pd-row{display:flex;justify-content:space-between;font-size:11px;line-height:2}
+  .plate-day .pd-temp{font-family:'Archivo';font-size:17px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{padding:8px 16px;border-radius:8px;font-size:11.5px;font-weight:600;background:#e6ecf2;color:var(--navy)}
+  .tab.on{background:var(--navy);color:#fff}
+  .editor{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .editor .toolbar-e{background:#eef2f6;padding:8px 10px;display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .editor .toolbar-e span{min-width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#41586e;padding:0 6px}
+  .editor .area{padding:15px;min-height:150px;font-size:13px;color:#33506b;line-height:1.85}
+  .cropper{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+  .crop-box{position:relative;width:100%;aspect-ratio:1;border-radius:12px;background:#dbe3ea;display:flex;align-items:center;justify-content:center;color:#41586e;font-size:10px;letter-spacing:1.2px;overflow:hidden}
+  .crop-grid{position:absolute;inset:24px;border:2px dashed rgba(255,255,255,.85);border-radius:6px}
+  .crop-tools{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:rgba(255,255,255,.92);color:#0d3b66;border-radius:8px;padding:5px 12px;font-size:9.5px;line-height:1.4;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crop-preview{width:190px;max-width:100%;height:190px;border-radius:12px;background:#dbe3ea;border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;color:#41586e;font-size:10px;text-align:center;line-height:1.6}
+  .thumbs{display:flex;gap:10px;flex-wrap:wrap}
+  .thumb{width:96px;aspect-ratio:1;border-radius:8px;background:#dbe6f0;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#41586e;border:1px solid var(--line);text-align:center}
+    .thumb-item{width:96px;display:flex;flex-direction:column;gap:6px}
+  .thumb-item .thumb{width:100%}
+    .thumb-item .btn{justify-content:center;white-space:nowrap}
+    .thumbs{align-items:flex-start}
+  .thumb.add{background:#fff;border:2px dashed var(--line);font-size:20px;color:#9db1c2}
+  .state-card{background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(13,59,102,.08);padding:18px 20px}
+  .state-card h5{font-family:'Archivo';font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+  .state-card .demo{border-radius:10px;padding:11px 13px;font-size:11.5px;line-height:1.65;margin-top:9px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12px;color:#4a6076}
+  .kv b{color:var(--navy)}
+  @page{size:A4 landscape;margin:9mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    body{padding:0;background:#fff;font-size:10px}
+    .doc-header{padding:14px 22px}
+    .doc-header h1{font-size:22px}
+    .doc-header p{font-size:11px;margin-top:6px}
+    .doc-header .chips{margin-top:8px;gap:5px}
+    .doc-header .chip{font-size:9px;padding:3px 8px}
+    .wrap{max-width:none;padding:0}
+    .toc{margin:12px 0;padding:12px 18px;break-after:page}
+    .toc h2{font-size:13px;margin-bottom:6px}
+    .toc ol{font-size:10px;line-height:1.65}
+    .sec{margin:14px 0}
+    .sec-head{margin-bottom:10px;padding-bottom:6px}
+    .sec-head h2{font-size:16px}
+    .sec-head small{font-size:9px}
+    .screen{margin-bottom:12px;box-shadow:none;border-radius:8px;break-inside:auto}
+    .screen-tag{padding:8px 12px}
+    .screen-tag h3{font-size:11px}
+    .screen-body{break-inside:auto}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #s-pronosticadores .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .form-card,.state-card,.news-card,.card,.plate,.modal{break-inside:avoid}
+    .side{gap:6px;padding:7px 10px;min-height:48px}
+    .side .admin-brand{gap:6px;padding-right:4px}
+    .side .admin-brand-label{font-size:10px}
+    .side .admin-brand .logo-b,.side .user-avatar{width:28px;height:28px}
+    .side .admin-links{gap:1px}
+    .side a{font-size:9px;padding:6px}
+    .side .user-menu{display:grid;grid-template-columns:auto max-content;align-items:center;gap:4px;margin-left:auto;flex:0 0 auto}
+    .side .user-dropdown{position:static;display:flex!important;flex-direction:column;align-items:flex-start;gap:0;min-width:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .side .user-dropdown a{display:inline-flex;padding:3px 5px;color:#fff;font-size:8px}
+    .side .user-dropdown .role{display:inline-block;padding:3px 5px;color:#cfe0ee;font-size:8px}
+    .profile-side{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand user" "menu menu";align-items:center;gap:2px 6px}
+    .profile-side .admin-brand{grid-area:brand;min-width:0}
+    .profile-side .hamburger-menu{grid-area:menu;position:static;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;margin:0;min-width:0}
+    .profile-side .hamburger-menu summary{width:28px;height:28px;font-size:18px}
+    .profile-side .hamburger-links{grid-column:2;position:static;display:flex!important;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0;min-width:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .profile-side .hamburger-links a{padding:5px 6px;font-size:8px}
+    .profile-side .user-menu{grid-area:user;margin:0}
+    .admin-main{padding:14px 16px}
+    .admin-top{gap:8px;margin-bottom:10px}
+    .admin-top h3{font-size:14px}
+    .admin-top .sub{font-size:9px}
+    .form-card{padding:14px 16px;margin-bottom:10px}
+    .form-card h4{font-size:11px;margin-bottom:10px}
+    .field{margin-bottom:9px}
+    .field label{font-size:9px}
+    .field input,.field select,.field textarea{font-size:10px;padding:7px 8px}
+    .pager{padding:7px 3px}
+    a{color:inherit}
+  }
+  </style>
+
+  <!-- ================= NOTICIAS PORTAL ================= -->
+  <section class="sec" id="s-noticias-pub">
+    <div class="sec-head"><span class="num">02</span><h2>Portal público — Ver noticias</h2>
+      <small>Listado cronológico inverso</small></div>
+
+    <div class="screen">
+      <div class="screen-tag">
+        <h3>Listado de noticias — cuadrícula de escritorio</h3>
+        
+        
+      </div>
+      <div class="screen-body">
+        <div class="site">
+          <div class="topnav">
+            <div class="left">
+              <div class="logo-b">✳</div>
+              <div class="brand">Grupo de Pronóstico de la UNLP</div>
+            </div>
+            <div class="navlinks">
+              <a href="#">Pronósticos</a>
+              <a class="active" href="#">Noticias</a>
+              <a href="#">Institucional</a>
+              <a class="login-ico" href="#" title="Iniciar sesión">👤</a>
+            </div>
+          </div>
+
+          <div style="padding:26px 30px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <h3 style="font-family:'Archivo';font-size:22px;color:var(--navy);text-transform:uppercase;letter-spacing:.8px">Noticias</h3>
+              <div style="font-size:12px;color:#7b8fa2">Novedades institucionales del Grupo de Pronóstico</div>
+            </div>
+          </div>
+
+          <div class="news-grid">
+            <div class="news-card">
+              <div class="news-img"><span class="tag-pill tag-dest">★ Destacada</span>IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Nueva estación de medición en La Plata</h5>
+                <div class="summary">El Grupo de Pronóstico incorporó nueva instrumentación para el registro de variables meteorológicas en tiempo…</div>
+                <div class="meta">Por: María González<br>10/11/2026 · 14:30</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img"><span class="tag-pill tag-fija">📌 Fija</span>IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Inicio del ciclo de pronósticos de invierno</h5>
+                <div class="summary">Ya están disponibles las nuevas placas semanales para las cinco ciudades de cobertura del sistema…</div>
+                <div class="meta">Por: Juan Pérez<br>08/11/2026 · 09:15</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Jornada de puertas abiertas en la Facultad</h5>
+                <div class="summary">La FCAG abre sus puertas a la comunidad con visitas guiadas al observatorio y charlas sobre meteorología…</div>
+                <div class="meta">Por: Ana López<br>05/11/2026 · 18:00</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Taller de meteorología para escuelas</h5>
+                <div class="summary">Estudiantes de la región participaron de una jornada para conocer cómo se elaboran los pronósticos…</div>
+                <div class="meta">Por: Lucía Fernández<br>03/11/2026 · 11:20</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Nuevo ciclo de charlas científicas</h5>
+                <div class="summary">Comienza una serie de encuentros abiertos sobre clima, observación y ciencias de la atmósfera…</div>
+                <div class="meta">Por: Diego Martínez<br>02/11/2026 · 16:00</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+              <div class="nc-body">
+                <h5>Actualización de la red de estaciones</h5>
+                <div class="summary">Se incorporaron nuevos instrumentos para ampliar las mediciones meteorológicas en la región…</div>
+                <div class="meta">Por: Paula Gómez<br>01/11/2026 · 09:45</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pagination">
+            <span>‹ Anterior</span><span class="on">1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>Siguiente ›</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+
+
+
+  </section>
+
+  <!-- ================= DETALLE NOTICIA ================= -->
+  <section class="sec" id="s-detalle-noticia">
+    <div class="sec-head"><span class="num">03</span><h2>Portal público — Detalle de noticia</h2>
+      <small>Cuerpo enriquecido · Imágenes · Estado no disponible</small></div>
+
+    <div class="grid2">
+      <div class="screen mobile-view">
+        <div class="screen-tag">
+          <h3>Detalle de noticia</h3>
+          
+        </div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="detail">
+              <div class="d-img" style="position:relative"><span class="tag-pill tag-dest">★ Destacada</span>IMAGEN DE PORTADA 800×800</div>
+              <h2>Nueva estación de medición en La Plata</h2>
+              <div class="d-meta">Por: María González · 10/11/2026 · 14:30 hs · Última modificación por: Juan Pérez (11/11/2026 09:20)</div>
+              <p>El Grupo de Pronóstico de la FCAG incorporó nueva instrumentación para el registro de variables
+                 meteorológicas en tiempo real. La estación permite medir temperatura, humedad, presión y viento
+                 con mayor precisión…</p>
+              <div class="image-carousel" aria-label="Carrusel de imágenes de la noticia">
+                <div class="gallery-stage">
+                  IMAGEN 1 DE 3
+                  <span class="gallery-arrow prev" aria-hidden="true">‹</span>
+                  <span class="gallery-arrow next" aria-hidden="true">›</span>
+                </div>
+                <div class="gallery-footer">
+                  <span>1 / 3</span>
+                  <span class="gallery-dots" aria-hidden="true"><i class="gallery-dot active"></i><i class="gallery-dot"></i><i class="gallery-dot"></i></span>
+                </div>
+              </div>
+              <p>Los datos recogidos estarán disponibles para la comunidad académica y se utilizarán en la
+                 elaboración de los pronósticos diarios del grupo.</p>
+              <div class="d-actions">
+                <a class="btn btn-navy btn-sm" href="#">← Volver a noticias</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen mobile-view">
+        <div class="screen-tag">
+          <h3>Estado: noticia no disponible</h3>
+        </div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="empty-state">
+              <div class="big">🗞️</div>
+              <h4>La noticia no está disponible</h4>
+              <p>La noticia que buscás no existe o fue eliminada.</p>
+              <a class="btn btn-navy" href="#">← Ir al listado de noticias</a>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="screen desktop-view">
+      <div class="screen-tag"><h3>Detalle de noticia — escritorio</h3></div>
+      <div class="screen-body">
+        <div class="site">
+          <div class="topnav">
+            <div class="left">
+              <div class="logo-b">✳</div>
+              <div class="brand">Grupo de Pronóstico de la UNLP</div>
+            </div>
+            <div class="navlinks">
+              <a href="#">Pronósticos</a>
+              <a class="active" href="#">Noticias</a>
+              <a href="#">Institucional</a>
+              <a class="login-ico" href="#" title="Iniciar sesión">👤</a>
+            </div>
+          </div>
+          <div class="detail">
+            <div class="d-img" style="position:relative"><span class="tag-pill tag-dest">★ Destacada</span>IMAGEN DE PORTADA 800×800</div>
+            <h2>Nueva estación de medición en La Plata</h2>
+            <div class="d-meta">Por: María González · 10/11/2026 · 14:30 hs · Última modificación por: Juan Pérez (11/11/2026 09:20)</div>
+            <p>El Grupo de Pronóstico de la FCAG incorporó nueva instrumentación para el registro de variables meteorológicas en tiempo real. La estación permite medir temperatura, humedad, presión y viento con mayor precisión.</p>
+            <div class="inline-imgs"><div>IMAGEN 1</div><div>IMAGEN 2</div><div>IMAGEN 3</div></div>
+            <p>Los datos recogidos estarán disponibles para la comunidad académica y se utilizarán en la elaboración de los pronósticos diarios del grupo.</p>
+            <div class="d-actions"><a class="btn btn-navy btn-sm" href="#">← Volver a noticias</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen desktop-view">
+      <div class="screen-tag"><h3>Detalle de noticia — más de 3 imágenes (carrusel)</h3></div>
+      <div class="screen-body">
+        <div class="site">
+          <div class="topnav">
+            <div class="left">
+              <div class="logo-b">✳</div>
+              <div class="brand">Grupo de Pronóstico de la UNLP</div>
+            </div>
+            <div class="navlinks">
+              <a href="#">Pronósticos</a>
+              <a class="active" href="#">Noticias</a>
+              <a href="#">Institucional</a>
+              <a class="login-ico" href="#" title="Iniciar sesión">👤</a>
+            </div>
+          </div>
+          <div class="detail">
+            <div class="d-img" style="position:relative"><span class="tag-pill tag-dest">★ Destacada</span>IMAGEN DE PORTADA 800×800</div>
+            <h2>Nueva estación de medición en La Plata</h2>
+            <div class="d-meta">Por: María González · 10/11/2026 · 14:30 hs</div>
+            <p>La noticia incluye cuatro imágenes. En escritorio, al superar las tres imágenes, se presentan en un carrusel.</p>
+            <div class="image-carousel" aria-label="Carrusel de cuatro imágenes de la noticia">
+              <div class="gallery-stage">
+                IMAGEN 1 DE 4
+                <span class="gallery-arrow prev" aria-hidden="true">‹</span>
+                <span class="gallery-arrow next" aria-hidden="true">›</span>
+              </div>
+              <div class="gallery-footer">
+                <span>1 / 4</span>
+                <span class="gallery-dots" aria-hidden="true"><i class="gallery-dot active"></i><i class="gallery-dot"></i><i class="gallery-dot"></i><i class="gallery-dot"></i></span>
+              </div>
+            </div>
+            <div class="d-actions"><a class="btn btn-navy btn-sm" href="#">← Volver a noticias</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTENTICACIÓN ================= -->
+  <section class="sec" id="s-login">
+    <div class="sec-head"><span class="num">04</span><h2>Autenticación — Iniciar sesión</h2>
+      </div>
+
+    <div class="grid3">
+      <div class="screen">
+        <div class="screen-tag"><h3>Login</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Iniciar sesión</h3>
+                <div class="sub">Acceso para administradores y pronosticadores.</div>
+                <div class="field">
+                  <label>Correo electrónico</label>
+                  <input type="email" placeholder="nombre@fcaglp.unlp.edu.ar">
+                </div>
+                <div class="field">
+                  <label>Contraseña</label>
+                  <input type="password" placeholder="••••••••">
+                </div>
+                <a class="btn btn-navy" href="#" style="width:100%;text-align:center">Ingresar</a>
+                <div style="text-align:center;margin-top:16px">
+                  <a href="#" style="font-size:11.5px;color:var(--navy);font-weight:600">¿Olvidaste tu contraseña?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Login — Error de credenciales</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Iniciar sesión</h3>
+                <div class="form-msg msg-error">El correo electrónico o la contraseña no son válidos.</div>
+                <div class="field">
+                  <label>Correo electrónico</label>
+                  <input type="email" value="pronosticador@fcaglp.unlp.edu.ar">
+                </div>
+                <div class="field error">
+                  <label>Contraseña</label>
+                  <input type="password" value="********">
+                  <div class="err-msg">Credenciales inválidas.</div>
+                </div>
+                <a class="btn btn-navy" href="#" style="width:100%;text-align:center">Ingresar</a>
+                <div style="text-align:center;margin-top:16px">
+                  <a href="#" style="font-size:11.5px;color:var(--navy);font-weight:600">¿Olvidaste tu contraseña?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Cambio forzado (contraseña temporal)</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Definir nueva contraseña</h3>
+                <div class="form-msg msg-info">Estás usando una contraseña temporal. Debes definir una nueva contraseña para continuar.</div>
+                <div class="field"><label>Nueva contraseña</label><input type="password" placeholder="••••••••"></div>
+                <div class="field"><label>Confirmar nueva contraseña</label><input type="password" placeholder="••••••••"></div>
+                <a class="btn btn-navy" href="#" style="width:100%;text-align:center">Guardar contraseña</a>
+                <div style="text-align:center;margin-top:14px">
+                  <a href="#" style="font-size:11.5px;color:var(--red);font-weight:600">Cerrar sesión</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-recuperar">
+    <div class="sec-head"><span class="num">05</span><h2>Autenticación — Recuperar contraseña</h2>
+      </div>
+
+    <div class="grid3">
+      <div class="screen">
+        <div class="screen-tag"><h3>Recuperar contraseña</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Recuperar contraseña</h3>
+                <div class="sub">Ingresá tu correo electrónico y te enviaremos una contraseña temporal.</div>
+                <div class="field"><label>Correo electrónico</label><input type="email" placeholder="nombre@fcaglp.unlp.edu.ar"></div>
+                <a class="btn btn-navy" href="#" style="width:100%;text-align:center">Enviar contraseña temporal</a>
+                <div style="text-align:center;margin-top:16px">
+                  <a href="#" style="font-size:11.5px;color:var(--navy);font-weight:600">← Volver a iniciar sesión</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Confirmación genérica (éxito)</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Recuperar contraseña</h3>
+                <div class="form-msg msg-ok">Si el correo corresponde a una cuenta, se envió una contraseña temporal.</div>
+                <a class="btn btn-navy" href="#" style="width:100%;text-align:center">Volver a iniciar sesión</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Error del servicio (intente más tarde)</h3></div>
+        <div class="screen-body">
+          <div class="site">
+            <div class="auth-wrap" style="padding:32px 16px">
+              <div class="auth-card">
+                <div class="brand-min"><div class="logo-b">✳</div><b>Grupo de Pronóstico — UNLP</b></div>
+                <h3>Recuperar contraseña</h3>
+                <div class="form-msg msg-error">Ocurrió un problema en el servicio de correo. Intente nuevamente más tarde.</div>
+                <div style="text-align:center;margin-top:16px">
+                  <a href="#" style="font-size:11.5px;color:var(--navy);font-weight:600">← Volver a iniciar sesión</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+
+    </div>
+  </section>
+
+  <section class="sec" id="s-perfil">
+    <div class="sec-head"><span class="num">06</span><h2>Cuenta — Perfil y contraseña</h2>
+      </div>
+
+    <div class="grid3">
+      <div class="screen">
+        <div class="screen-tag"><h3>Ver perfil</h3></div>
+        <div class="screen-body">
+          <div class="admin-shell">
+            <div class="side profile-side">
+              <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+              <details class="hamburger-menu">
+                <summary aria-label="Abrir navegación principal">☰</summary>
+                <nav class="hamburger-links" aria-label="Navegación principal">
+                  <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+                </nav>
+              </details>
+              <details class="user-menu">
+                <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+                <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+              </details>
+            </div>
+            <div class="admin-main">
+              <div class="admin-top"><div><h3>Mi perfil</h3><div class="sub">Datos de la cuenta</div></div></div>
+              <div class="form-card">
+                <div class="kv">
+                  <b>Nombre</b><span>María</span>
+                  <b>Apellido</b><span>González</span>
+                  <b>Correo electrónico</b><span>maria.gonzalez@fcaglp.unlp.edu.ar</span>
+                </div>
+                <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+                  <a class="btn btn-navy" href="#">Editar perfil</a>
+                  <a class="btn btn-outline" href="#">Cambiar contraseña</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+              <div class="screen-tag"><h3>Editar perfil</h3></div>
+        <div class="screen-body">
+          <div class="admin-shell">
+            <div class="side profile-side">
+              <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+              <details class="hamburger-menu">
+                <summary aria-label="Abrir navegación principal">☰</summary>
+                <nav class="hamburger-links" aria-label="Navegación principal">
+                  <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+                </nav>
+              </details>
+              <details class="user-menu">
+                <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+                <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+              </details>
+            </div>
+            <div class="admin-main">
+              <div class="form-card">
+                <h4><span class="n">1</span> Editar perfil</h4>
+                <div class="form-grid c2">
+                  <div class="field"><label>Nombre</label><input value="María"></div>
+                  <div class="field"><label>Apellido</label><input value="González"></div>
+                </div>
+                <div class="field"><label>Correo electrónico</label>
+                  <input value="maria.gonzalez@fcaglp.unlp.edu.ar" disabled>
+                  <div class="hint">El correo electrónico no se puede modificar.</div>
+                </div>
+                <div style="display:flex;gap:10px"><a class="btn btn-navy" href="#">Guardar cambios</a>
+                  <a class="btn btn-ghost" href="#">Cancelar</a></div>
+              </div>
+                  </div>
+                </div>
+              </div>
+        
+            </div>
+
+            <div class="screen">
+              <div class="screen-tag"><h3>Cambiar contraseña</h3></div>
+              <div class="screen-body">
+                <div class="admin-shell">
+                  <div class="side profile-side">
+                    <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+                    <details class="hamburger-menu">
+                      <summary aria-label="Abrir navegación principal">☰</summary>
+                      <nav class="hamburger-links" aria-label="Navegación principal">
+                        <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+                      </nav>
+                    </details>
+                    <details class="user-menu">
+                      <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+                      <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+                    </details>
+                  </div>
+                  <div class="admin-main">
+              <div class="form-card">
+                <h4><span class="n">2</span> Cambiar contraseña</h4>
+                <div class="field"><label>Contraseña actual</label><input type="password"></div>
+                <div class="form-grid c2">
+                  <div class="field"><label>Contraseña nueva</label><input type="password"></div>
+                  <div class="field"><label>Confirmar contraseña nueva</label><input type="password"></div>
+                </div>
+                <div style="display:flex;gap:10px"><a class="btn btn-navy" href="#">Cambiar contraseña</a>
+                  <a class="btn btn-ghost" href="#">Cancelar</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen" id="s-logout">
+        <div class="screen-tag"><h3>Cerrar sesión (confirmación)</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:420px">
+            <div class="modal">
+              <h4>🚪 Cerrar sesión</h4>
+              <p>¿Confirma la acción? Se cerrará su sesión actual y deberá iniciar sesión nuevamente para acceder al panel.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL: PRONÓSTICOS ================= -->
+  <section class="sec" id="s-panel">
+    <div class="sec-head"><span class="num">07</span><h2>Panel — Listar pronósticos</h2>
+      </div>
+
+    <div class="grid2" style="grid-template-columns:1fr">
+      <div class="screen">
+        <div class="screen-tag">
+          <h3>Listado de pronósticos (pantalla principal del panel)</h3>
+          
+        </div>
+        <div class="screen-body">
+          <div class="admin-shell">
+            <div class="side">
+              <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+              <nav class="admin-links" aria-label="Navegación principal">
+                <a class="active" href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+              </nav>
+              <details class="user-menu">
+                <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+                <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+              </details>
+            </div>
+            <div class="admin-main">
+              <div class="admin-top">
+                <div><h3>Pronósticos</h3><div class="sub">Ordenados por fecha de publicación descendente</div></div>
+                <div class="toolbar"><a class="btn btn-navy" href="#">+ Nuevo pronóstico</a></div>
+              </div>
+              <table class="mock">
+                <tr><th>Publicación</th><th>Creación</th><th>Pronosticador</th><th>Ciudad</th><th>Estado</th><th class="action-heading">Acciones</th></tr>
+                <tr>
+                  <td>11/NOV/26 · 07:45</td><td>10/11/2026 18:20</td><td>María González</td><td>La Plata</td>
+                  <td><span class="badge badge-pub">Publicado</span></td>
+                  <td><div class="actions">
+                    <a class="btn btn-ghost btn-sm" href="#">Previsualizar</a>
+                    <a class="btn btn-outline btn-sm" href="#" title="Descarga las placas 1 y 2 como archivos separados">Descargar JPGs</a>
+                  </div></td>
+                </tr>
+                <tr>
+                  <td>12/NOV/26 · 07:45</td><td>11/11/2026 09:02</td><td>Juan Pérez</td><td>Tandil</td>
+                  <td><span class="badge badge-nopub">No publicado</span></td>
+                  <td><div class="actions">
+                    <a class="btn btn-ghost btn-sm" href="#">Previsualizar</a>
+                    <a class="btn btn-outline btn-sm" href="#">Editar</a>
+                    <a class="btn btn-red btn-sm" href="#">Eliminar</a>
+                    <a class="btn btn-outline btn-sm" href="#" title="Descarga las placas 1 y 2 como archivos separados">Descargar JPGs</a>
+                  </div></td>
+                </tr>
+                <tr>
+                  <td>12/NOV/26 · 12:00</td><td>11/11/2026 10:41</td><td>Ana López</td><td>Mar del Plata</td>
+                  <td><span class="badge badge-nopub">No publicado</span></td>
+                  <td><div class="actions">
+                    <a class="btn btn-ghost btn-sm" href="#">Previsualizar</a>
+                    <a class="btn btn-outline btn-sm" href="#">Editar</a>
+                    <a class="btn btn-red btn-sm" href="#">Eliminar</a>
+                    <a class="btn btn-outline btn-sm" href="#" title="Descarga las placas 1 y 2 como archivos separados">Descargar JPGs</a>
+                  </div></td>
+                </tr>
+                <tr>
+                  <td>13/NOV/26 · 07:45</td><td>11/11/2026 11:15</td><td>María González</td><td>Bahía Blanca</td>
+                  <td><span class="badge badge-nopub">No publicado</span></td>
+                  <td><div class="actions">
+                    <a class="btn btn-ghost btn-sm" href="#">Previsualizar</a>
+                    <a class="btn btn-outline btn-sm" href="#">Editar</a>
+                    <a class="btn btn-red btn-sm" href="#">Eliminar</a>
+                    <a class="btn btn-outline btn-sm" href="#" title="Descarga las placas 1 y 2 como archivos separados">Descargar JPGs</a>
+                  </div></td>
+                </tr>
+              </table>
+              <div class="pager">
+                <span>Mostrando 1–4 de 27 pronósticos</span>
+                <div class="pagination" style="padding:0"><span class="on">1</span><span>2</span><span>›</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag">
+          <h3>Eliminar pronóstico — confirmación</h3>
+        </div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:468px">
+            <div class="modal">
+              <h4>🗑️ Eliminar pronóstico</h4>
+              <p>¿Confirma la acción?<br><br>
+                 Se eliminará el pronóstico de <b>Tandil</b> con fecha de publicación <b>12/NOV/26 07:45</b>.
+                 El registro se marcará como eliminado y no volverá a publicarse.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-cargar">
+    <div class="sec-head"><span class="num">08</span><h2>Panel — Cargar / editar pronóstico</h2>
+      </div>
+
+    <div class="screen">
+      <div class="screen-tag">
+        <h3>Carga del pronóstico paso a paso</h3>
+        
+      </div>
+      <div class="screen-body">
+        <div class="admin-shell">
+          <div class="side">
+            <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+            <nav class="admin-links" aria-label="Navegación principal">
+              <a class="active" href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+            </nav>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+              <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main">
+            <div class="admin-top">
+              <div><h3>Cargar pronóstico</h3><div class="sub">Completá los datos generales y luego avanzá día por día. Podés volver a los pasos anteriores.</div></div>
+            </div>
+
+            <div class="form-card">
+              <h4><span class="n">1</span> Información general</h4>
+              <div class="form-grid">
+                <div class="field"><label>Ciudad *</label>
+                  <select><option>La Plata (dividida en zona urbana y suburbana)</option><option>Tandil</option></select>
+                </div>
+                <div class="field"><label>Fecha de publicación * (DD/MMM/AA)</label><input value="12/NOV/26"></div>
+                <div class="field"><label>Hora de publicación * (HH:MM)</label><input value="07:45"></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h4><span class="n">2</span> Temperaturas por día</h4>
+              <div class="form-grid c4">
+                <div class="tramo-form">
+                  <div class="tf-head">Día 1 — 12/NOV (hoy)</div>
+                  <div class="field"><label>Mín. urbana *</label><input class="small-input" value="18"></div>
+                  <div class="field"><label>Mín. suburbana *</label><input class="small-input" value="17"></div>
+                  <div class="field"><label>Máx. urbana *</label><input class="small-input" value="28"></div>
+                  <div class="field"><label>Máx. suburbana *</label><input class="small-input" value="26"></div>
+                </div>
+                <div class="tramo-form">
+                  <div class="tf-head">Día 2 — 13/NOV (mañana)</div>
+                  <div class="field"><label>Mín. urbana *</label><input class="small-input" value="19"></div>
+                  <div class="field"><label>Mín. suburbana *</label><input class="small-input" value="18"></div>
+                  <div class="field"><label>Máx. urbana *</label><input class="small-input" value="30"></div>
+                  <div class="field"><label>Máx. suburbana *</label><input class="small-input" value="28"></div>
+                </div>
+                <div class="tramo-form">
+                  <div class="tf-head">Día 3 — 14/NOV</div>
+                  <div class="field"><label>Mín. urbana *</label><input class="small-input" value="20"></div>
+                  <div class="field"><label>Mín. suburbana *</label><input class="small-input" value="19"></div>
+                  <div class="field"><label>Máx. urbana *</label><input class="small-input" value="29"></div>
+                  <div class="field"><label>Máx. suburbana *</label><input class="small-input" value="28"></div>
+                </div>
+                <div class="tramo-form">
+                  <div class="tf-head">Día 4 — 15/NOV</div>
+                  <div class="field"><label>Mín. urbana *</label><input class="small-input" value="21"></div>
+                  <div class="field"><label>Mín. suburbana *</label><input class="small-input" value="20"></div>
+                  <div class="field"><label>Máx. urbana *</label><input class="small-input" value="27"></div>
+                  <div class="field"><label>Máx. suburbana *</label><input class="small-input" value="25"></div>
+                </div>
+              </div>
+              <div class="hint" style="margin-top:10px">Para ciudades sin división se carga una única mínima y una única máxima por día. La mínima debe ser ≤ a la máxima.</div>
+            </div>
+
+            <div class="form-card">
+              <h4><span class="n">3</span> Día 1 — Tramos (mañana, tarde y noche)</h4>
+              <div class="form-grid">
+                <div class="tramo-form">
+                  <div class="tf-head">🌤️ Mañana</div>
+                  <div class="field"><label>Cielo / fenómeno *</label>
+                    <select class="small-input"><option>Algo nublado</option><option>Despejado</option><option>Ligeramente nublado</option><option>Parcialmente nublado</option><option>Cubierto</option><option>Neblinas</option><option>Nieblas</option><option>Lluvias</option><option>Lluvias aisladas</option><option>Lloviznas</option><option>Lluvias y tormentas</option><option>Lluvias y tormentas aisladas</option><option>Tormentas aisladas</option></select>
+                  </div>
+                  <div class="field"><label>Prob. de precipitación</label>
+                    <select class="small-input"><option>Sin probabilidad</option><option>0 %</option><option>0 a 10 % (muy baja)</option><option>10 a 40 % (baja)</option><option>40 a 70 % (media)</option><option>70 a 100 % (alta)</option></select>
+                    <div class="hint">Obligatoria con lluvias/lloviznas/tormentas.</div>
+                  </div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="24"></div>
+                  <div class="field"><label>Viento — intensidad *</label>
+                    <select class="small-input"><option>Leves</option><option>Moderados</option><option>Regulares</option><option>Fuertes</option></select>
+                  </div>
+                  <div class="field"><label>Viento — dirección *</label>
+                    <select class="small-input"><option>Noreste</option><option>Norte</option><option>Este</option><option>Sudeste</option><option>Sur</option><option>Sudoeste</option><option>Oeste</option><option>Noroeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h) — opcional</label><input class="small-input" placeholder="Ej.: 35"></div>
+                </div>
+                <div class="tramo-form">
+                  <div class="tf-head">🌤️ Tarde</div>
+                  <div class="field"><label>Cielo / fenómeno *</label>
+                    <select class="small-input"><option>Algo nublado</option></select>
+                  </div>
+                  <div class="field"><label>Prob. de precipitación</label>
+                    <select class="small-input"><option>Sin probabilidad</option></select>
+                  </div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="28"></div>
+                  <div class="field"><label>Viento — intensidad *</label><select class="small-input"><option>Leves</option></select></div>
+                  <div class="field"><label>Viento — dirección *</label><select class="small-input"><option>Sur</option></select></div>
+                  <div class="field"><label>Ráfagas (km/h) — opcional</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form">
+                  <div class="tf-head">🌙 Noche</div>
+                  <div class="field"><label>Cielo / fenómeno *</label>
+                    <select class="small-input"><option>Ligeramente nublado</option></select>
+                  </div>
+                  <div class="field"><label>Prob. de precipitación</label>
+                    <select class="small-input"><option>Sin probabilidad</option></select>
+                  </div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="22"></div>
+                  <div class="field"><label>Viento — intensidad *</label><select class="small-input"><option>Leves</option></select></div>
+                  <div class="field"><label>Viento — dirección *</label><select class="small-input"><option>Noroeste</option></select></div>
+                  <div class="field"><label>Ráfagas (km/h) — opcional</label><input class="small-input" value="35"></div>
+                  <div class="hint">💨 El ícono de viento se mostrará automáticamente por tener ráfagas.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h4><span class="n">4</span> Día 2 — Tramos (madrugada, mañana, tarde y noche)</h4>
+              <div class="form-grid c4">
+                <div class="tramo-form"><div class="tf-head">🌙 Madrugada</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Despejado</option></select></div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="19"></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Sudeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">☀️ Mañana</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Despejado</option></select></div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="24"></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Noreste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">☀️ Tarde</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Despejado</option></select></div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="30"></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Oeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">🌙 Noche</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Despejado</option></select></div>
+                  <div class="field"><label>Temperatura del tramo *</label><input class="small-input" value="22"></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Oeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input" value="35"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h4><span class="n">5</span> Días 3 y 4 — Tramos combinados</h4>
+              <div class="form-grid c2">
+                <div class="tramo-form"><div class="tf-head">Día 3 — Madrugada / Mañana</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Despejado</option></select></div>
+                  <div class="field"><label>Prob. de precipitación</label><select class="small-input"><option>Sin probabilidad</option></select></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Noreste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input" value="35"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">Día 3 — Tarde / Noche</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Ligeramente nublado</option></select></div>
+                  <div class="field"><label>Prob. de precipitación</label><select class="small-input"><option>Sin probabilidad</option></select></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Noreste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">Día 4 — Madrugada / Mañana</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Lluvias y tormentas</option></select></div>
+                  <div class="field"><label>Prob. de precipitación *</label><select class="small-input"><option>40 a 70 % (media)</option></select></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Noroeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+                <div class="tramo-form"><div class="tf-head">Día 4 — Tarde / Noche</div>
+                  <div class="field"><label>Cielo / fenómeno *</label><select class="small-input"><option>Lluvias</option></select></div>
+                  <div class="field"><label>Prob. de precipitación *</label><select class="small-input"><option>10 a 40 % (baja)</option></select></div>
+                  <div class="field"><label>Viento — intensidad / dirección *</label>
+                    <select class="small-input"><option>Leves</option></select>
+                    <select class="small-input" style="margin-top:6px"><option>Sudeste</option></select>
+                  </div>
+                  <div class="field"><label>Ráfagas (km/h)</label><input class="small-input"></div>
+                </div>
+              </div>
+              <div class="hint" style="margin-top:10px">En los Días 3 y 4 no se carga temperatura por tramo.</div>
+            </div>
+
+            <div class="warnings">
+              <b>⚠ Avisos sin bloqueo de guardado</b>
+              <ul>
+                <li>La temperatura mínima del Día 3 (−12 °C) es inferior a −10 °C: verifique el valor.</li>
+                <li>Las ráfagas del tramo "Noche" del Día 2 superan los 150 km/h: posible error de tipeo.</li>
+                <li>El ícono de cielo seleccionado no coincide con el texto de tiempo del tramo "Mañana" del Día 1.</li>
+              </ul>
+            </div>
+            <div class="form-msg msg-error" style="margin-top:16px">
+              No se puede guardar: faltan campos obligatorios en el Día 4 (temperaturas del día). Complete los campos marcados con *.
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;padding:6px 0 20px">
+              <a class="btn btn-ghost" href="#">Previsualizar</a>
+              <a class="btn btn-ghost" href="#">Cancelar</a>
+              <a class="btn btn-navy" href="#">Guardar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="sec" id="s-preview">
+    <div class="sec-head"><span class="num">09</span><h2>Panel — Previsualizar y descargar JPGs</h2>
+      </div>
+
+    <div class="grid2" style="grid-template-columns:1fr">
+      <div class="screen">
+        <div class="screen-tag">
+          <h3>Previsualización de placas</h3>
+        </div>
+        <div class="screen-body">
+          <div class="side">
+            <a class="admin-brand" href="#s-panel"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+            <nav class="admin-links" aria-label="Navegación principal">
+              <a class="active" href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+            </nav>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+              <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main" style="min-height:470px">
+            <div class="admin-top">
+              <div><h3>Previsualizar pronóstico — La Plata</h3><div class="sub">Publicación: 12/NOV/26 · 07:45 hs · Estado: No publicado</div></div>
+              <div class="toolbar">
+                <a class="btn btn-ghost" href="#s-cargar">← Volver</a>
+                <a class="btn btn-outline" href="#" title="Descarga las placas 1 y 2 como archivos separados">⬇ Descargar placas JPG</a>
+              </div>
+            </div>
+            <div class="forecast-preview">
+              <div class="city-header">
+                <div><div class="city-name">La Plata</div><div class="sub">Actualizado 10:47</div></div>
+                <div class="emision"><small>EMISIÓN</small><b>07:45 HS</b></div>
+              </div>
+
+              <div class="day-bar">
+                <div><h4>Hoy — Jueves</h4><div class="date">12/11</div></div>
+                <div class="temps-head">
+                  <div class="thermo"><div class="t-icon" aria-label="Temperatura mínima">↓</div><div class="t-val"><small>MÍN</small><b>18°</b> <i>17°*</i></div></div>
+                  <div class="thermo"><div class="t-icon hot" aria-label="Temperatura máxima">↑</div><div class="t-val"><small>MÁX</small><b>28°</b> <i>26°*</i></div></div>
+                </div>
+              </div>
+              <div class="tramos">
+                <div class="tramo"><span class="pill">Mañana</span><div class="ico">⛅</div><div class="temp">24°</div>
+                  <div class="wind">↗</div><div class="windtxt">Leves</div><div class="desc">Algo nublado</div></div>
+                <div class="tramo"><span class="pill">Tarde</span><div class="ico">🌤️</div><div class="temp">28°</div>
+                  <div class="wind">↓</div><div class="windtxt">Leves</div><div class="desc">Algo nublado</div></div>
+                <div class="tramo"><span class="pill">Noche</span><div class="ico">🌙</div><div class="temp">22°</div>
+                  <div class="wind">↖</div><div class="windtxt">Leves</div><div class="desc">Ligeramente nublado</div></div>
+              </div>
+
+              <div class="day-bar blue">
+                <div><h4>Mañana — Viernes</h4><div class="date">13/11</div></div>
+                <div class="temps-head">
+                  <div class="thermo"><div class="t-icon" aria-label="Temperatura mínima">↓</div><div class="t-val"><small>MÍN</small><b>19°</b> <i>18°*</i></div></div>
+                  <div class="thermo"><div class="t-icon hot" aria-label="Temperatura máxima">↑</div><div class="t-val"><small>MÁX</small><b>30°</b> <i>28°*</i></div></div>
+                </div>
+              </div>
+              <div class="tramos c4">
+                <div class="tramo"><span class="pill">Madrugada</span><div class="ico">🌙</div><div class="temp">19°</div>
+                  <div class="wind">↘</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Mañana</span><div class="ico">☀️</div><div class="temp">24°</div>
+                  <div class="wind">↗</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Tarde</span><div class="ico">☀️</div><div class="temp">30°</div>
+                  <div class="wind">←</div><div class="windtxt">Leves</div><div class="desc">Despejado</div></div>
+                <div class="tramo"><span class="pill">Noche</span><div class="ico">🌙</div><div class="temp">22°</div>
+                  <div class="wind">←</div><div class="windtxt">Leves</div>
+                  <div class="gust">Ráf. 35 km/h</div><div class="desc">Despejado</div></div>
+              </div>
+
+              <div class="days-row">
+                <div class="day-card">
+                  <div class="head"><h4>Sábado</h4><div class="date">14/11</div></div>
+                  <div class="body">
+                    <div class="mini2">
+                      <div class="mini"><span class="pill">Madrugada / Mañana</span><div class="ico">☀️</div></div>
+                      <div class="mini"><span class="pill">Tarde / Noche</span><div class="ico">🌤️</div>
+                        <div class="prob"><span>💨</span> Ráf. 35 km/h</div></div>
+                    </div>
+                    <div class="block-white"><div class="temps">
+                      <div><div class="lbl">Mín</div><div class="v">20°</div><div class="lbl">20°*</div></div>
+                      <div><div class="lbl">Máx</div><div class="v">28°</div><div class="lbl">28°*</div></div>
+                    </div></div>
+                    <div class="desc-lines">
+                      <div class="lbl">Madrugada / Mañana</div><b>Despejado</b>
+                      <div class="lbl">Tarde / Noche</div><b>Ligeramente nublado</b>
+                    </div>
+                    <div class="wind-block"><div class="wind-arrows"><span>↙</span><span>←</span></div>
+                      <div>Vientos leves del noreste. <b>Ráfagas de 35 km/h.</b></div></div>
+                  </div>
+                </div>
+                <div class="day-card">
+                  <div class="head navy"><h4>Domingo</h4><div class="date">15/11</div></div>
+                  <div class="body">
+                    <div class="mini2">
+                      <div class="mini"><span class="pill">Madrugada / Mañana</span><div class="ico">⛈️</div>
+                        <div class="prob"><span>💧</span> 40 a 70 % prob.</div></div>
+                      <div class="mini"><span class="pill">Tarde / Noche</span><div class="ico">🌧️</div>
+                        <div class="prob"><span>💧</span> 10 a 40 % prob.</div></div>
+                    </div>
+                    <div class="block-white"><div class="temps">
+                      <div><div class="lbl">Mín</div><div class="v">21°</div><div class="lbl">17°*</div></div>
+                      <div><div class="lbl">Máx</div><div class="v">27°</div><div class="lbl">25°*</div></div>
+                    </div></div>
+                    <div class="desc-lines">
+                      <div class="lbl">Madrugada / Mañana</div><b>40 a 70 % prob. lluvias y tormentas</b>
+                      <div class="lbl">Tarde / Noche</div><b>10 a 40 % prob. nublado con lluvia intermitente</b>
+                    </div>
+                    <div class="wind-block"><div class="wind-arrows"><span>↙</span><span>↘</span></div>
+                      <div>Vientos leves del noroeste rotando al sudeste.</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="footnote">* Temperatura en zona suburbana</div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PANEL: NOTICIAS ================= -->
+  <section class="sec" id="s-noticias-admin">
+    <div class="sec-head"><span class="num">10</span><h2>Panel — Gestión de noticias</h2>
+      </div>
+
+    <div class="screen">
+      <div class="screen-tag">
+        <h3>Noticias del panel (vista autenticada)</h3>
+        
+      </div>
+      <div class="screen-body">
+        <div class="admin-shell">
+          <div class="side">
+            <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+            <nav class="admin-links" aria-label="Navegación principal">
+              <a href="#s-panel">Pronósticos</a><a class="active" href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+            </nav>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+              <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main">
+            <div class="admin-top">
+              <div><h3>Noticias</h3><div class="sub">Orden cronológico inverso</div></div>
+              <div class="toolbar"><a class="btn btn-navy" href="#">+ Crear noticia</a></div>
+            </div>
+            <div class="news-grid admin-news-grid">
+              <div class="news-card">
+                <div class="news-img"><span class="tag-pill tag-dest">★ Destacada</span>IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Nueva estación de medición en La Plata</h5>
+                  <div class="summary">El Grupo de Pronóstico incorporó nueva instrumentación para el registro de variables meteorológicas en tiempo…</div>
+                  <div class="meta">Por: María González<br>10/11/2026 · 14:30</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Desmarcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Fijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-img"><span class="tag-pill tag-fija">📌 Fija</span>IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Inicio del ciclo de pronósticos de invierno</h5>
+                  <div class="summary">Ya están disponibles las nuevas placas semanales para las cinco ciudades de cobertura del sistema…</div>
+                  <div class="meta">Por: Juan Pérez<br>08/11/2026 · 09:15</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Marcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Desfijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Jornada de puertas abiertas en la Facultad</h5>
+                  <div class="summary">La FCAG abre sus puertas a la comunidad con visitas guiadas al observatorio y charlas sobre meteorología…</div>
+                  <div class="meta">Por: Ana López<br>05/11/2026 · 18:00</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Marcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Fijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Taller de meteorología para escuelas</h5>
+                  <div class="summary">Estudiantes de la región participaron de una jornada para conocer cómo se elaboran los pronósticos…</div>
+                  <div class="meta">Por: Lucía Fernández<br>03/11/2026 · 11:20</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Marcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Fijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Nuevo ciclo de charlas científicas</h5>
+                  <div class="summary">Comienza una serie de encuentros abiertos sobre clima, observación y ciencias de la atmósfera…</div>
+                  <div class="meta">Por: Diego Martínez<br>02/11/2026 · 16:00</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Marcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Fijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-img">IMAGEN DE PORTADA 800×800</div>
+                <div class="nc-body">
+                  <h5>Actualización de la red de estaciones</h5>
+                  <div class="summary">Se incorporaron nuevos instrumentos para ampliar las mediciones meteorológicas en la región…</div>
+                  <div class="meta">Por: Paula Gómez<br>01/11/2026 · 09:45</div>
+                </div>
+                <div class="nc-actions">
+                  <a class="btn btn-outline btn-sm" href="#s-crear-noticia">Editar</a>
+                  <a class="btn btn-ghost btn-sm" href="#">Marcar destacada</a>
+                  <a class="btn btn-outline btn-sm" href="#">Fijar</a>
+                  <a class="btn btn-red btn-sm" href="#confirmar-eliminar-noticia">Eliminar</a>
+                </div>
+              </div>
+            </div>
+            <div class="pager">
+              <span>Mostrando 1–6 de 18 noticias</span>
+              <div class="pagination" style="padding:0"><span class="on">1</span><span>2</span><span>›</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="sec" id="s-crear-noticia">
+    <div class="sec-head"><span class="num">11</span><h2>Panel — Crear / editar noticia</h2>
+      </div>
+
+    <div class="screen">
+      <div class="screen-tag">
+        <h3>Formulario de noticia</h3>
+      </div>
+      <div class="screen-body">
+        <div class="side">
+          <a class="admin-brand" href="#s-panel"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+          <nav class="admin-links" aria-label="Navegación principal">
+            <a href="#s-panel">Pronósticos</a><a class="active" href="#s-noticias-admin">Noticias</a><a href="#s-portal">Institucional</a>
+          </nav>
+          <details class="user-menu">
+            <summary aria-label="Abrir menú de María González"><span class="user-avatar">MG</span></summary>
+            <div class="user-dropdown"><span class="role">Pronosticador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+          </details>
+        </div>
+        <div class="admin-main">
+          <div class="admin-top">
+            <div><h3>Crear noticia</h3><div class="sub">La noticia se publica en el portal de forma inmediata.</div></div>
+            <div class="toolbar">
+              <a class="btn btn-ghost" href="#">Cancelar</a>
+              <a class="btn btn-navy" href="#">Publicar noticia</a>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h4><span class="n">1</span> Contenido</h4>
+            <div class="field"><label>Título *</label><input value="Nueva estación de medición en La Plata"></div>
+            <div class="field">
+              <label>Cuerpo (texto enriquecido) *</label>
+              <div class="editor">
+                <div class="toolbar-e">
+                  <span><b>B</b></span><span><i>I</i></span><span>U</span><span>H1</span><span>H2</span>
+                  <span>≡</span><span>•</span><span>1.</span><span>🔗</span><span>📷</span><span>❝</span><span>⌫</span>
+                </div>
+                <div class="area">
+                  <b>El Grupo de Pronóstico de la FCAG incorporó nueva instrumentación</b> para el registro de variables
+                  meteorológicas en tiempo real. La estación permite medir temperatura, humedad, presión y viento con
+                  mayor precisión.<br><br>
+                  Los datos recogidos estarán disponibles para la comunidad académica…
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h4><span class="n">2</span> Imagen de portada * (800×800)</h4>
+            <div class="cropper" id="herramienta-recorte">
+              <div class="crop-box">
+                IMAGEN SELECCIONADA PARA RECORTE
+                <div class="crop-grid"></div>
+                              <div class="crop-tools">🔍 Zoom &nbsp;·&nbsp; 🔄 Rotar &nbsp;·&nbsp; 🖱️ Arrastrar encuadre</div>
+              </div>
+              <div>
+                <div class="crop-preview">VISTA PREVIA DEL RECORTE<br>800 × 800 px</div>
+                <div class="hint" style="margin-top:10px">La misma herramienta permite recortar la portada y cualquier imagen opcional cargada. Seleccione “Recortar” en la imagen que quiera ajustar.</div>
+                <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                  <a class="btn btn-outline btn-sm" href="#">Elegir archivo</a>
+                  <a class="btn btn-navy btn-sm" href="#">Aplicar recorte</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h4><span class="n">3</span> Imágenes opcionales (máximo 5)</h4>
+            <div class="thumbs">
+              <div class="thumb-item">
+                <div class="thumb">IMAGEN 1<br>800×800</div>
+                <a class="btn btn-outline btn-sm" href="#herramienta-recorte" aria-label="Recortar imagen 1">Recortar</a>
+              </div>
+              <div class="thumb-item">
+                <div class="thumb">IMAGEN 2<br>800×800</div>
+                <a class="btn btn-outline btn-sm" href="#herramienta-recorte" aria-label="Recortar imagen 2">Recortar</a>
+              </div>
+              <div class="thumb add">＋</div>
+            </div>
+            <div class="hint" style="margin-top:10px">Cada imagen cargada tiene su acceso a la herramienta de recorte. Al alcanzar 5 imágenes, el botón de agregar se deshabilita.</div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;padding:6px 0 20px">
+            <a class="btn btn-ghost" href="#">Cancelar</a>
+            <a class="btn btn-navy" href="#">Publicar noticia</a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="sec" id="s-destacadas">
+    <div class="sec-head"><span class="num">12</span><h2>Panel — Fijas y eliminación de noticias</h2>
+      </div>
+
+    <div class="grid2">
+      <div class="screen">
+        <div class="screen-tag"><h3>Fijar noticia (reemplazo)</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:300px">
+            <div class="modal">
+              <h4>Fijar noticia</h4>
+              <p>¿Confirma la acción?<br><br>
+                 Ya existe una noticia fija: <b>"Inicio del ciclo de pronósticos de invierno"</b>.
+                 Al confirmar, esa noticia dejará de estar fija y la nueva ocupará su lugar.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Desfijar / Eliminar noticia</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:300px;flex-direction:column;gap:18px">
+            <div class="modal">
+              <h4>Desfijar noticia</h4>
+              <p>¿Confirma la acción? La noticia dejará de mostrarse en el banner fijo del portal.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+            <div class="modal" id="confirmar-eliminar-noticia">
+              <h4>🗑️ Eliminar noticia</h4>
+              <p>¿Confirma la acción? Se eliminará <b>"Jornada de puertas abiertas en la Facultad"</b> de forma
+                 definitiva del sistema.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMINISTRACIÓN ================= -->
+  <section class="sec" id="s-pronosticadores">
+    <div class="sec-head"><span class="num">13</span><h2>Administración — Pronosticadores</h2>
+      </div>
+
+    <div class="grid3">
+      <div class="screen">
+        <div class="screen-tag"><h3>Ver pronosticadores</h3></div>
+        <div class="screen-body">
+          <div class="side admin-role-nav">
+            <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+            <nav class="admin-links" aria-label="Navegación principal de administración">
+              <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-institucional">Institucional</a><a class="active" href="#s-pronosticadores">Pronosticadores</a><a href="#s-ciudades">Ciudades</a>
+            </nav>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de administrador"><span class="user-avatar">AD</span></summary>
+              <div class="user-dropdown"><span class="role">Administrador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main" style="min-height:400px">
+            <div class="admin-top">
+              <div><h3>Pronosticadores</h3><div class="sub">Orden por apellido y nombre</div></div>
+              <div class="toolbar"><a class="btn btn-navy" href="#">+ Nuevo pronosticador</a></div>
+            </div>
+            <table class="mock">
+              <tr><th>Nombre</th><th>Apellido</th><th>Correo</th><th class="action-heading">Acciones</th></tr>
+              <tr><td>Ana</td><td>López</td><td>ana.lopez@fcaglp.unlp.edu.ar</td>
+                <td><div class="actions"><a class="btn btn-red btn-sm" href="#">Eliminar</a></div></td></tr>
+              <tr><td>María</td><td>González</td><td>maria.gonzalez@fcaglp.unlp.edu.ar</td>
+                <td><div class="actions"><a class="btn btn-red btn-sm" href="#">Eliminar</a></div></td></tr>
+              <tr><td>Juan</td><td>Pérez</td><td>juan.perez@fcaglp.unlp.edu.ar</td>
+                <td><div class="actions"><a class="btn btn-red btn-sm" href="#">Eliminar</a></div></td></tr>
+            </table>
+            <div class="pager">
+              <span>Mostrando 1–3 de 8 pronosticadores</span>
+              <div class="pagination" style="padding:0"><span class="on">1</span></div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Crear pronosticador</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:400px">
+            <div class="modal" style="width:470px">
+              <h4>👤 Nuevo pronosticador</h4>
+              <div class="field"><label>Nombre *</label><input placeholder="Máx. 50 caracteres"></div>
+              <div class="field"><label>Apellido *</label><input placeholder="Máx. 50 caracteres"></div>
+              <div class="field"><label>Correo electrónico *</label><input type="email" placeholder="nombre@fcaglp.unlp.edu.ar">
+                <div class="hint">Debe ser único, incluso para usuarios dados de baja.</div>
+              </div>
+              <div class="form-msg msg-info">Se generará una contraseña temporal y se enviará por correo al nuevo usuario.</div>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-navy" href="#">Crear pronosticador</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Confirmación de alta y baja</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:400px;flex-direction:column;gap:18px">
+            <div class="modal">
+              <h4>✅ Pronosticador creado</h4>
+              <div class="form-msg msg-ok">Los cambios se guardaron correctamente. Se envió la contraseña temporal al correo del nuevo usuario.</div>
+            </div>
+            <div class="modal">
+              <h4>🗑️ Eliminar pronosticador</h4>
+              <p>¿Confirma la acción? Se dará de baja la cuenta de <b>Juan Pérez</b>: no podrá iniciar sesión y sus
+                 sesiones activas se cerrarán. Sus pronósticos y noticias se conservan mostrando su autor.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-ciudades">
+    <div class="sec-head"><span class="num">14</span><h2>Administración — Ciudades</h2>
+      </div>
+
+    <div class="grid2">
+      <div class="screen">
+        <div class="screen-tag"><h3>Agregar ciudad (mapa interactivo)</h3></div>
+        <div class="screen-body">
+          <div class="side profile-side">
+            <a class="admin-brand" href="#"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+            <details class="hamburger-menu">
+              <summary aria-label="Abrir navegación principal">☰</summary>
+              <nav class="hamburger-links" aria-label="Navegación principal de administración">
+                <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a href="#s-institucional">Institucional</a><a href="#s-pronosticadores">Pronosticadores</a><a href="#s-ciudades" aria-current="page">Ciudades</a>
+              </nav>
+            </details>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de administrador"><span class="user-avatar">AD</span></summary>
+              <div class="user-dropdown"><span class="role">Administrador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main">
+            <div class="form-card">
+              <div class="admin-top">
+                <div><h3>Nueva ciudad</h3><div class="sub">Haga clic en el mapa: el sistema resuelve la ciudad, la provincia y las coordenadas</div></div>
+              </div>
+              <div class="field">
+                <label>Buscar localidad</label>
+                <input id="ciudad-busqueda" list="ciudades-busqueda-list" placeholder="Escribí una ciudad para ubicarla en el mapa…">
+                <datalist id="ciudades-busqueda-list"></datalist>
+              </div>
+              <div class="map" id="ciudad-mapa" style="height:330px;border-radius:12px;border:1px solid var(--line);cursor:crosshair">
+                <div class="zoom"><div>＋</div><div>−</div></div>
+                <div class="pin" id="ciudad-pin" style="top:110px;left:46%"></div>
+                <div class="attr">Leaflet | © OpenStreetMap</div>
+              </div>
+              <div class="hint" id="ciudad-aviso" style="margin-top:10px">Un clic en el mapa resuelve todos los datos de la ciudad.</div>
+            </div>
+            <div class="form-card">
+              <h4>Datos resueltos desde el mapa</h4>
+              <div class="form-grid c2">
+                <div class="field"><label>Nombre provincia *</label>
+                  <select id="ciudad-provincia">
+                    <option>Buenos Aires</option>
+                    <option>Ciudad Autónoma de Buenos Aires</option>
+                    <option>Córdoba</option>
+                    <option>Mendoza</option>
+                    <option>Neuquén</option>
+                    <option>Salta</option>
+                    <option>Santa Fe</option>
+                    <option>Tucumán</option>
+                  </select>
+                </div>
+                <div class="field"><label>Nombre ciudad *</label>
+                  <input id="ciudad-nombre" list="ciudades-datalist" value="Olavarría" placeholder="Elegí una ciudad o escribí una nueva">
+                  <datalist id="ciudades-datalist"></datalist>
+                </div>
+                <div class="field"><label>Latitud * (−90 a 90)</label><input id="ciudad-lat" value="-36.8927"></div>
+                <div class="field"><label>Longitud * (−180 a 180)</label><input id="ciudad-lng" value="-60.3224"></div>
+              </div>
+              <div class="field" style="margin-top:6px">
+                <label>División de temperatura</label>
+                <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:#41586e">
+                  <input type="checkbox" checked style="width:auto">
+                  Divide en zona urbana y suburbana
+                </div>
+                <div class="hint">Se define al crear la ciudad y no puede modificarse luego.</div>
+              </div>
+              <div class="toolbar" style="justify-content:flex-end;margin-top:18px">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-navy" href="#">Guardar ciudad</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="screen">
+        <div class="screen-tag"><h3>Eliminar ciudad — confirmación</h3></div>
+        <div class="screen-body">
+          <div class="modal-overlay" style="min-height:532px">
+            <div class="modal">
+              <h4>🗑️ Eliminar ciudad</h4>
+              <p>¿Confirma la acción?<br><br>
+                 Se dará de baja <b>Olavarría (Buenos Aires)</b>: dejará de aparecer al cargar nuevos pronósticos.
+                 Los pronósticos ya publicados se mantienen visibles en el portal.</p>
+              <div class="m-actions">
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+                <a class="btn btn-red" href="#">Confirmar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-institucional">
+    <div class="sec-head"><span class="num">15</span><h2>Institucional — Datos de contacto</h2>
+      </div>
+
+    <div class="grid2" style="grid-template-columns:1fr">
+      <div class="screen">
+        <div class="screen-tag"><h3>Editar datos institucionales</h3></div>
+        <div class="screen-body">
+                  <div class="side">
+                    <a class="admin-brand" href="#s-panel"><span class="logo-b">✳</span><span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span></a>
+                    <nav class="admin-links" aria-label="Navegación principal">
+                      <a href="#s-panel">Pronósticos</a><a href="#s-noticias-admin">Noticias</a><a class="active" href="#s-institucional" aria-current="page">Institucional</a><a href="#s-pronosticadores">Pronosticadores</a><a href="#s-ciudades">Ciudades</a>
+                    </nav>
+            <details class="user-menu">
+              <summary aria-label="Abrir menú de administrador"><span class="user-avatar">AD</span></summary>
+              <div class="user-dropdown"><span class="role">Administrador</span><a href="#s-perfil">Perfil</a><a href="#s-logout">Cerrar sesión</a></div>
+            </details>
+          </div>
+          <div class="admin-main" style="min-height:400px">
+            <div class="admin-top">
+                <div><h3>Datos institucionales</h3><div class="sub">Información de contacto y redes que se muestran en el portal público</div></div>
+            </div>
+            <div class="form-card">
+              <div class="field"><label>Correo electrónico de contacto</label>
+                <input type="email" value="contacto@fcaglp.unlp.edu.ar">
+                <div class="hint">Formato válido. Independiente del correo institucional de envío.</div>
+              </div>
+              <div class="field"><label>Instagram (link)</label>
+                <input value="https://www.instagram.com/grupopronostico.unlp">
+                <div class="hint">Debe empezar con https://.</div>
+              </div>
+              <div class="field"><label>YouTube (link)</label>
+                <input value="https://www.youtube.com/@grupopronosticounlp">
+                <div class="hint">Debe empezar con https://.</div>
+              </div>
+              <div class="form-msg msg-info">Los campos son opcionales: si están vacíos, no se muestran en el portal.</div>
+              <div style="display:flex;gap:10px">
+                <a class="btn btn-navy" href="#">Guardar cambios</a>
+                <a class="btn btn-ghost" href="#">Cancelar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+    </div>
+  </section>
+
+</div>
+<script>
+(() => {
+  const section = document.querySelector("#s-cargar");
+  const adminMain = section.querySelector(".admin-main");
+  const formCards = Array.from(adminMain.querySelectorAll(".form-card"));
+  const [generalCard, temperaturesCard, dayOneCard, dayTwoCard, daysThreeFourCard] = formCards;
+  const temperatureGroups = Array.from(temperaturesCard.querySelectorAll(".tramo-form"));
+  const combinedDayGroups = Array.from(daysThreeFourCard.querySelectorAll(".tramo-form"));
+  const previewSource = document.querySelector("#s-preview .forecast-preview");
+
+  if (
+    formCards.length !== 5 ||
+    temperatureGroups.length !== 4 ||
+    combinedDayGroups.length !== 4 ||
+    !previewSource
+  ) {
+    throw new Error("No se pudo preparar el asistente de carga del pronóstico.");
+  }
+
+  const adminTop = adminMain.querySelector(".admin-top");
+  const warnings = adminMain.querySelector(".warnings");
+  const validationMessage = adminMain.querySelector(".form-msg");
+  const legacyActions = Array.from(adminMain.children).find(
+    (element) => element.querySelector("a.btn-navy") && element.textContent.includes("Guardar"),
+  );
+  const wizard = document.createElement("div");
+  wizard.className = "forecast-wizard";
+  const flow = document.createElement("div");
+  flow.className = "wizard-flow";
+  const progress = document.createElement("nav");
+  progress.className = "wizard-progress";
+  progress.setAttribute("aria-label", "Pasos para cargar el pronóstico");
+  const panelHost = document.createElement("div");
+  panelHost.setAttribute("aria-live", "polite");
+  const actions = document.createElement("div");
+  actions.className = "wizard-actions";
+  const success = document.createElement("div");
+  success.className = "wizard-success";
+  success.hidden = true;
+  success.setAttribute("role", "status");
+
+  const definitions = [
+    { label: "Datos generales", shortLabel: "Datos", intro: "Definí la ciudad y los datos de publicación." },
+    { label: "Día 1 — Hoy", shortLabel: "Día 1", intro: "Completá las temperaturas y las condiciones para hoy." },
+    { label: "Día 2", shortLabel: "Día 2", intro: "Completá las temperaturas y las condiciones para mañana." },
+    { label: "Día 3", shortLabel: "Día 3", intro: "Revisá las temperaturas y completá los tramos combinados." },
+    { label: "Día 4", shortLabel: "Día 4", intro: "Completá el último día del pronóstico." },
+    { label: "Revisión general", shortLabel: "Revisión", intro: "Revisá el pronóstico completo antes de confirmarlo." },
+  ];
+  const panels = [];
+  const progressButtons = [];
+
+  definitions.forEach((definition, index) => {
+    const progressButton = document.createElement("button");
+    progressButton.type = "button";
+    progressButton.disabled = index > 0;
+    const number = document.createElement("span");
+    number.className = "wizard-number";
+    number.textContent = String(index + 1);
+    const label = document.createElement("span");
+    label.textContent = definition.shortLabel;
+    progressButton.append(number, label);
+    progressButton.addEventListener("click", () => setStep(index, true));
+    progress.append(progressButton);
+    progressButtons.push(progressButton);
+
+    const panel = document.createElement("section");
+    panel.className = "wizard-panel";
+    panel.hidden = index !== 0;
+    panel.setAttribute("aria-label", `Paso ${index + 1}: ${definition.label}`);
+    const heading = document.createElement("h4");
+    heading.className = "wizard-panel-title";
+    heading.tabIndex = -1;
+    heading.textContent = `Paso ${index + 1} de ${definitions.length} · ${definition.label}`;
+    const intro = document.createElement("p");
+    intro.className = "wizard-intro";
+    intro.textContent = definition.intro;
+    panel.append(heading, intro);
+    panelHost.append(panel);
+    panels.push(panel);
+  });
+
+  const livePreview = document.createElement("aside");
+  livePreview.className = "wizard-live-preview";
+  const lpHead = document.createElement("div");
+  lpHead.className = "lp-head";
+  lpHead.innerHTML =
+    "<h4>Placa — vista previa</h4>" +
+    "<p>Se actualiza mientras cargás los datos: siempre ves cómo va quedando la placa.</p>";
+  const livePlate = previewSource.cloneNode(true);
+  livePreview.append(lpHead, livePlate);
+
+  const formColumn = document.createElement("div");
+  formColumn.append(panelHost, actions);
+  const liveLayout = document.createElement("div");
+  liveLayout.className = "wizard-live-layout";
+  liveLayout.append(formColumn, livePreview);
+
+  adminTop.insertAdjacentElement("afterend", wizard);
+  wizard.append(flow, success);
+  flow.append(progress, liveLayout);
+  panels[0].append(generalCard);
+
+  function makeFormHeading(number, text) {
+    const heading = document.createElement("h4");
+    const badge = document.createElement("span");
+    badge.className = "n";
+    badge.textContent = String(number);
+    heading.append(badge, document.createTextNode(` ${text}`));
+    return heading;
+  }
+
+  function addTemperatureCard(panel, number, group) {
+    const card = document.createElement("div");
+    card.className = "form-card";
+    card.append(makeFormHeading(number, "Temperaturas del día"));
+    card.append(group);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.style.marginTop = "10px";
+    hint.textContent = "La mínima debe ser menor o igual a la máxima. Para ciudades sin división, se carga una sola mínima y máxima.";
+    card.append(hint);
+    panel.append(card);
+  }
+
+  function renameFormHeading(card, number, text) {
+    card.querySelector("h4").replaceWith(makeFormHeading(number, text));
+  }
+
+  addTemperatureCard(panels[1], 2, temperatureGroups[0]);
+  renameFormHeading(dayOneCard, 3, "Condiciones del día · mañana, tarde y noche");
+  panels[1].append(dayOneCard);
+
+  addTemperatureCard(panels[2], 2, temperatureGroups[1]);
+  renameFormHeading(dayTwoCard, 3, "Condiciones del día · madrugada, mañana, tarde y noche");
+  panels[2].append(dayTwoCard);
+
+  [2, 3].forEach((dayIndex, index) => {
+    const panel = panels[dayIndex + 1];
+    addTemperatureCard(panel, 2, temperatureGroups[dayIndex]);
+    const conditions = document.createElement("div");
+    conditions.className = "form-card";
+    conditions.append(makeFormHeading(3, "Condiciones del día"));
+    const groups = document.createElement("div");
+    groups.className = "form-grid c2";
+    combinedDayGroups.slice(index * 2, index * 2 + 2).forEach((group) => groups.append(group));
+    conditions.append(groups);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.style.marginTop = "10px";
+    hint.textContent = "En este día no se carga temperatura por tramo.";
+    conditions.append(hint);
+    panel.append(conditions);
+  });
+
+  temperaturesCard.remove();
+  daysThreeFourCard.remove();
+  warnings.remove();
+  validationMessage.remove();
+  legacyActions.remove();
+  adminTop.querySelector(".sub").textContent =
+    "Completá los datos y mirá cómo se va armando la placa en vivo a la derecha. Podés volver a los pasos anteriores y revisar todo antes de confirmar.";
+
+  const review = panels[5];
+  const summary = document.createElement("div");
+  summary.className = "wizard-review-summary";
+
+  function fieldValue(labelPrefix) {
+    const field = Array.from(generalCard.querySelectorAll(".field")).find((item) =>
+      item.querySelector("label").textContent.trim().startsWith(labelPrefix),
+    );
+    const control = field.querySelector("input, select");
+    return control instanceof HTMLSelectElement
+      ? control.options[control.selectedIndex].textContent.trim()
+      : control.value.trim() || "—";
+  }
+
+  const summaryFields = [
+    ["Ciudad", () => fieldValue("Ciudad")],
+    ["Fecha de publicación", () => fieldValue("Fecha de publicación")],
+    ["Hora de publicación", () => fieldValue("Hora de publicación")],
+  ];
+
+  function updateSummary() {
+    summary.replaceChildren();
+    summaryFields.forEach(([label, getValue]) => {
+      const item = document.createElement("div");
+      item.className = "wizard-review-item";
+      const itemLabel = document.createElement("span");
+      itemLabel.textContent = label;
+      const value = document.createElement("b");
+      value.textContent = getValue();
+      item.append(itemLabel, value);
+      summary.append(item);
+    });
+  }
+
+  updateSummary();
+
+  const reviewNote = document.createElement("div");
+  reviewNote.className = "form-msg msg-info";
+  reviewNote.style.marginTop = "14px";
+  reviewNote.textContent = "La placa también podrás previsualizarla desde el listado.";
+  review.append(summary, reviewNote);
+
+  function makeReferenceProgress(activeStep) {
+    const navigation = document.createElement("nav");
+    navigation.className = "wizard-progress";
+    navigation.setAttribute("aria-label", "Vista de referencia de los pasos");
+    definitions.forEach((definition, index) => {
+      const item = document.createElement("div");
+      item.className = "wizard-reference-step";
+      if (index < activeStep) item.classList.add("is-complete");
+      if (index === activeStep) item.setAttribute("aria-current", "step");
+      const number = document.createElement("span");
+      number.className = "wizard-number";
+      number.textContent = String(index + 1);
+      const label = document.createElement("span");
+      label.textContent = definition.shortLabel;
+      item.append(number, label);
+      navigation.append(item);
+    });
+    return navigation;
+  }
+
+  function makeReferenceScreen(title, activeStep, panel, actionLabels) {
+    const screen = document.createElement("div");
+    screen.className = "screen";
+    const screenTag = document.createElement("div");
+    screenTag.className = "screen-tag";
+    const screenTitle = document.createElement("h3");
+    screenTitle.textContent = title;
+    screenTag.append(screenTitle);
+
+    const screenBody = document.createElement("div");
+    screenBody.className = "screen-body";
+    const shell = document.createElement("div");
+    shell.className = "admin-shell";
+    const side = section.querySelector(".side").cloneNode(true);
+    const main = document.createElement("div");
+    main.className = "admin-main";
+    const top = document.createElement("div");
+    top.className = "admin-top";
+    const topText = document.createElement("div");
+    const topTitle = document.createElement("h3");
+    topTitle.textContent = "Cargar pronóstico";
+    const topSub = document.createElement("div");
+    topSub.className = "sub";
+    topSub.textContent = "La Plata · Publicación: 12/NOV/26 · 07:45 hs";
+    topText.append(topTitle, topSub);
+    top.append(topText);
+
+    const panelCopy = panel.cloneNode(true);
+    panelCopy.hidden = false;
+    panelCopy.classList.add("wizard-reference-panel");
+    panelCopy.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+    panelCopy.querySelectorAll("input, select, textarea, button").forEach((control) => {
+      control.disabled = true;
+      control.removeAttribute("aria-controls");
+    });
+
+    const referenceActions = document.createElement("div");
+    referenceActions.className = "wizard-actions wizard-reference-actions";
+    actionLabels.forEach(([label, style]) => {
+      const action = document.createElement("span");
+      action.className = `btn ${style}`;
+      action.textContent = label;
+      referenceActions.append(action);
+    });
+
+    const referenceForm = document.createElement("div");
+    referenceForm.append(panelCopy, referenceActions);
+    const referencePreview = document.createElement("aside");
+    referencePreview.className = "wizard-live-preview";
+    const referenceHead = document.createElement("div");
+    referenceHead.className = "lp-head";
+    referenceHead.innerHTML =
+      "<h4>Placa — vista previa en vivo</h4>" +
+      "<p>Se actualiza mientras se cargan los datos.</p>";
+    referencePreview.append(referenceHead, previewSource.cloneNode(true));
+    const referenceLayout = document.createElement("div");
+    referenceLayout.className = "wizard-live-layout";
+    referenceLayout.append(referenceForm, referencePreview);
+    main.append(top, makeReferenceProgress(activeStep), referenceLayout);
+    shell.append(side, main);
+    screenBody.append(shell);
+    screen.append(screenTag, screenBody);
+    return screen;
+  }
+
+  const referenceViews = document.createElement("div");
+  referenceViews.className = "wizard-reference-views";
+  const referenceHeading = document.createElement("h4");
+  referenceHeading.textContent = "Vistas de referencia";
+  const referenceIntro = document.createElement("p");
+  referenceIntro.className = "wizard-reference-intro";
+  referenceIntro.textContent =
+    "Ejemplos de las pantallas de carga del Día 1 y de revisión final.";
+  referenceViews.append(
+    referenceHeading,
+    referenceIntro,
+    makeReferenceScreen("Paso 2 · Día 1 — Hoy", 1, panels[1], [
+      ["← Anterior", "btn-ghost"],
+      ["Continuar →", "btn-navy"],
+    ]),
+    makeReferenceScreen("Paso 6 · Revisión general", 5, review, [
+      ["← Anterior", "btn-ghost"],
+      ["✓ Confirmar pronóstico", "btn-navy"],
+    ]),
+  );
+  adminMain.append(referenceViews);
+
+  const previous = document.createElement("button");
+  previous.type = "button";
+  previous.className = "btn btn-ghost";
+  previous.textContent = "← Anterior";
+  previous.addEventListener("click", () => setStep(currentStep - 1, true));
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "btn btn-navy wizard-next";
+  next.textContent = "Continuar →";
+  next.addEventListener("click", () => {
+    furthestStep = Math.max(furthestStep, currentStep + 1);
+    setStep(currentStep + 1, true);
+  });
+
+  const confirm = document.createElement("button");
+  confirm.type = "button";
+  confirm.className = "btn btn-navy";
+  confirm.textContent = "Confirmar pronóstico";
+  confirm.hidden = true;
+  confirm.addEventListener("click", () => {
+    flow.hidden = true;
+    success.hidden = false;
+    success.innerHTML =
+      '<div class="success-icon" aria-hidden="true">✓</div>' +
+      "<h4>Pronóstico confirmado correctamente</h4>" +
+      "<p>La carga quedó guardada. Ya podés revisar la previsualización o volver al listado.</p>" +
+      '<a class="btn btn-ghost" href="#s-panel">Volver a pronósticos</a> ' +
+      '<a class="btn btn-navy" href="#s-preview">Ver previsualización</a>';
+  });
+  actions.append(previous, next, confirm);
+
+  let currentStep = 0;
+  let furthestStep = 0;
+
+  function setStep(index, moveFocus) {
+    currentStep = index;
+    if (currentStep === panels.length - 1) updateSummary();
+    panels.forEach((panel, panelIndex) => {
+      panel.hidden = panelIndex !== currentStep;
+    });
+    progressButtons.forEach((button, buttonIndex) => {
+      button.disabled = buttonIndex > furthestStep;
+      button.classList.toggle("is-complete", buttonIndex < currentStep);
+      if (buttonIndex === currentStep) {
+        button.setAttribute("aria-current", "step");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+    previous.disabled = currentStep === 0;
+    next.hidden = currentStep === panels.length - 1;
+    confirm.hidden = currentStep !== panels.length - 1;
+    if (moveFocus) panels[currentStep].querySelector(".wizard-panel-title").focus();
+  }
+
+  function fieldValueIn(container, labelPrefix) {
+    const field = Array.from(container.querySelectorAll(".field")).find((item) =>
+      item.querySelector("label").textContent.trim().startsWith(labelPrefix),
+    );
+    const control = field && field.querySelector("input, select");
+    if (!control) return "—";
+    return control instanceof HTMLSelectElement
+      ? control.options[control.selectedIndex].textContent.trim()
+      : control.value.trim() || "—";
+  }
+
+  function deg(value) {
+    return value === "—" ? "—" : value + "°";
+  }
+
+  function updateLivePreview() {
+    const ciudad = fieldValue("Ciudad");
+    livePlate.querySelector(".city-name").textContent = ciudad.split(" (")[0];
+    livePlate.querySelector(".emision b").textContent = fieldValue("Hora de publicación") + " HS";
+
+    const dayBars = livePlate.querySelectorAll(".day-bar");
+    const dayCards = livePlate.querySelectorAll(".days-row .day-card");
+
+    temperatureGroups.forEach((group, index) => {
+      const minU = fieldValueIn(group, "Mín. urbana");
+      const minS = fieldValueIn(group, "Mín. suburbana");
+      const maxU = fieldValueIn(group, "Máx. urbana");
+      const maxS = fieldValueIn(group, "Máx. suburbana");
+      if (index < 2 && dayBars[index]) {
+        const thermos = dayBars[index].querySelectorAll(".thermo .t-val");
+        thermos[0].querySelector("b").textContent = deg(minU);
+        thermos[0].querySelector("i").textContent = deg(minS) === "—" ? "—" : deg(minS) + "*";
+        thermos[1].querySelector("b").textContent = deg(maxU);
+        thermos[1].querySelector("i").textContent = deg(maxS) === "—" ? "—" : deg(maxS) + "*";
+      } else if (dayCards[index - 2]) {
+        const blocks = dayCards[index - 2].querySelectorAll(".block-white .temps > div");
+        blocks[0].querySelector(".v").textContent = deg(minU);
+        blocks[0].querySelectorAll(".lbl")[1].textContent = deg(minS) === "—" ? "—" : deg(minS) + "*";
+        blocks[1].querySelector(".v").textContent = deg(maxU);
+        blocks[1].querySelectorAll(".lbl")[1].textContent = deg(maxS) === "—" ? "—" : deg(maxS) + "*";
+      }
+    });
+
+    const tramosDias = [
+      [dayOneCard, livePlate.querySelector(".tramos:not(.c4)")],
+      [dayTwoCard, livePlate.querySelector(".tramos.c4")],
+    ];
+    tramosDias.forEach(([card, plateTramos]) => {
+      if (!card || !plateTramos) return;
+      const cells = plateTramos.querySelectorAll(".tramo");
+      Array.from(card.querySelectorAll(".tramo-form")).forEach((group, index) => {
+        const cell = cells[index];
+        if (!cell) return;
+        cell.querySelector(".temp").textContent = deg(fieldValueIn(group, "Temperatura del tramo"));
+        cell.querySelector(".desc").textContent = fieldValueIn(group, "Cielo / fenómeno");
+      });
+    });
+
+    const descLines = livePlate.querySelectorAll(".days-row .desc-lines b");
+    combinedDayGroups.forEach((group, index) => {
+      if (descLines[index]) descLines[index].textContent = fieldValueIn(group, "Cielo / fenómeno");
+    });
+  }
+
+  wizard.addEventListener("input", updateLivePreview);
+  wizard.addEventListener("change", updateLivePreview);
+  updateLivePreview();
+
+  setStep(0, false);
+})();
+
+// === Alta de ciudad: campos seleccionables + mapa sincronizado (demo) ===
+(function () {
+  const provinciaSel = document.getElementById("ciudad-provincia");
+  const ciudadInput = document.getElementById("ciudad-nombre");
+  const datalist = document.getElementById("ciudades-datalist");
+  const latInput = document.getElementById("ciudad-lat");
+  const lngInput = document.getElementById("ciudad-lng");
+  const mapa = document.getElementById("ciudad-mapa");
+  const pin = document.getElementById("ciudad-pin");
+  const busqueda = document.getElementById("ciudad-busqueda");
+  const busquedaList = document.getElementById("ciudades-busqueda-list");
+  const aviso = document.getElementById("ciudad-aviso");
+  if (!provinciaSel || !mapa) return;
+
+  // Ciudades de referencia por provincia [nombre, latitud, longitud] (muestra para el mockup)
+  const CIUDADES = {
+    "Buenos Aires": [["La Plata", -34.921, -57.955], ["Olavarría", -36.893, -60.322], ["Mar del Plata", -38.005, -57.543], ["Bahía Blanca", -38.718, -62.266]],
+    "Ciudad Autónoma de Buenos Aires": [["Ciudad de Buenos Aires", -34.603, -58.382]],
+    "Córdoba": [["Córdoba", -31.420, -64.189], ["Río Cuarto", -33.130, -64.350], ["Villa Carlos Paz", -31.424, -64.498]],
+    "Mendoza": [["Mendoza", -32.890, -68.845], ["San Rafael", -34.618, -68.330]],
+    "Neuquén": [["Neuquén", -38.952, -68.057], ["San Martín de los Andes", -40.157, -71.353]],
+    "Salta": [["Salta", -24.786, -65.412], ["Cafayate", -26.073, -65.976]],
+    "Santa Fe": [["Rosario", -32.944, -60.640], ["Santa Fe", -31.633, -60.700]],
+    "Tucumán": [["San Miguel de Tucumán", -26.824, -65.222], ["Tafí del Valle", -26.850, -65.709]]
+  };
+
+  // Límites del área del mapa (aprox. Argentina continental + Tierra del Fuego)
+  const LIMITES = { lngMin: -73.6, lngMax: -53.6, latMin: -55.2, latMax: -21.8 };
+
+  function cargarDatalist() {
+    datalist.innerHTML = "";
+    (CIUDADES[provinciaSel.value] || []).forEach(function (c) {
+      const opt = document.createElement("option");
+      opt.value = c[0];
+      datalist.appendChild(opt);
+    });
+    if (busquedaList && !busquedaList.childElementCount) {
+      Object.keys(CIUDADES).forEach(function (prov) {
+        CIUDADES[prov].forEach(function (c) {
+          const opt = document.createElement("option");
+          opt.value = c[0];
+          busquedaList.appendChild(opt);
+        });
+      });
+    }
+  }
+
+  function colocarPin(lat, lng) {
+    const x = (lng - LIMITES.lngMin) / (LIMITES.lngMax - LIMITES.lngMin);
+    const y = (LIMITES.latMax - lat) / (LIMITES.latMax - LIMITES.latMin);
+    pin.style.left = "calc(" + (x * 100).toFixed(2) + "% - 10px)";
+    pin.style.top = "calc(" + (y * 100).toFixed(2) + "% - 20px)";
+  }
+
+  function moverPinDesdeCampos() {
+    const lat = parseFloat(latInput.value);
+    const lng = parseFloat(lngInput.value);
+    if (!isNaN(lat) && !isNaN(lng) &&
+        lat >= LIMITES.latMin && lat <= LIMITES.latMax &&
+        lng >= LIMITES.lngMin && lng <= LIMITES.lngMax) {
+      colocarPin(lat, lng);
+    }
+  }
+
+  function ciudadMasCercana(lat, lng) {
+    let mejor = null, distMin = Infinity;
+    Object.keys(CIUDADES).forEach(function (prov) {
+      CIUDADES[prov].forEach(function (c) {
+        const d = Math.hypot(c[1] - lat, c[2] - lng);
+        if (d < distMin) { distMin = d; mejor = { prov: prov, nombre: c[0], lat: c[1], lng: c[2] }; }
+      });
+    });
+    return distMin <= 0.6 ? mejor : null;
+  }
+
+  provinciaSel.addEventListener("change", function () {
+    cargarDatalist();
+    const lista = CIUDADES[provinciaSel.value] || [];
+    const actual = ciudadInput.value.trim().toLowerCase();
+    const sigue = lista.some(function (c) { return c[0].toLowerCase() === actual; });
+    if (actual && !sigue) ciudadInput.value = "";
+  });
+
+  ciudadInput.addEventListener("input", function () {
+    const lista = CIUDADES[provinciaSel.value] || [];
+    const match = lista.find(function (c) { return c[0].toLowerCase() === ciudadInput.value.trim().toLowerCase(); });
+    if (match) {
+      latInput.value = match[1];
+      lngInput.value = match[2];
+      colocarPin(match[1], match[2]);
+    }
+  });
+
+  latInput.addEventListener("input", moverPinDesdeCampos);
+  lngInput.addEventListener("input", moverPinDesdeCampos);
+
+  // Buscador: elegir una localidad la resuelve completa (provincia, ciudad y coordenadas)
+  if (busqueda) {
+    busqueda.addEventListener("input", function () {
+      const nombre = busqueda.value.trim().toLowerCase();
+      if (!nombre) return;
+      Object.keys(CIUDADES).some(function (prov) {
+        const match = CIUDADES[prov].find(function (c) { return c[0].toLowerCase() === nombre; });
+        if (!match) return false;
+        provinciaSel.value = prov;
+        cargarDatalist();
+        ciudadInput.value = match[0];
+        latInput.value = match[1];
+        lngInput.value = match[2];
+        colocarPin(match[1], match[2]);
+        return true;
+      });
+    });
+  }
+
+  mapa.addEventListener("click", function (e) {
+    const r = mapa.getBoundingClientRect();
+    const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+    const y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+    const lng = LIMITES.lngMin + x * (LIMITES.lngMax - LIMITES.lngMin);
+    const lat = LIMITES.latMax - y * (LIMITES.latMax - LIMITES.latMin);
+    const cerca = ciudadMasCercana(lat, lng);
+    const latFin = cerca ? cerca.lat : lat;
+    const lngFin = cerca ? cerca.lng : lng;
+    latInput.value = latFin.toFixed(4);
+    lngInput.value = lngFin.toFixed(4);
+    colocarPin(latFin, lngFin);
+    if (cerca) {
+      provinciaSel.value = cerca.prov;
+      cargarDatalist();
+      ciudadInput.value = cerca.nombre;
+      if (aviso) aviso.textContent = "Resuelto desde el mapa: " + cerca.nombre + " (" + cerca.prov + ").";
+    } else if (aviso) {
+      aviso.textContent = "Coordenadas tomadas del mapa. Escribí el nombre de la ciudad o usá el buscador.";
+    }
+  });
+
+  // Estado inicial coherente con los valores del formulario
+  cargarDatalist();
+  moverPinDesdeCampos();
+})();
+</script>
+</body>
+</html>

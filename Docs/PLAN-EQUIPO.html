@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de desarrollo · Sistema Meteorológico FCAG</title>
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --panel:#ffffff;
+    --ink:#16232f;
+    --ink-2:#4a5b6b;
+    --ink-3:#7b8c9c;
+    --line:#dfe5ec;
+    --line-2:#eef2f6;
+    --brand:#0f3b66;
+    --brand-2:#1b5c96;
+    --accent:#0a8f7d;
+    --warn:#b45309;
+    --weekend:#eef1f5;
+    --holiday:#fdf0e0;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  code,pre{font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+  code{
+    background:#eef2f7;border:1px solid var(--line);
+    border-radius:5px;padding:.08em .38em;font-size:.86em;color:#0b3d6b;
+  }
+  a{color:var(--brand-2)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{
+    background:linear-gradient(160deg,#0d2f52 0%,#0f3b66 45%,#14507f 100%);
+    color:#fff;padding:44px 0 34px;border-bottom:4px solid var(--accent);
+  }
+  header.hero .eyebrow{
+    text-transform:uppercase;letter-spacing:.16em;font-size:11px;
+    font-weight:700;color:#8fc7f0;margin:0 0 10px;
+  }
+  header.hero h1{margin:0 0 6px;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+  header.hero .sub{margin:0 0 20px;color:#c3d9ec;font-size:15px;max-width:760px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);
+    padding:5px 12px;border-radius:100px;font-size:12.5px;color:#e8f2fa;
+  }
+  .chip b{color:#fff;font-weight:600}
+
+  nav.toc{
+    background:var(--panel);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;box-shadow:0 1px 3px rgba(16,35,53,.05);
+  }
+  nav.toc ul{
+    list-style:none;display:flex;flex-wrap:wrap;gap:2px 4px;
+    margin:0;padding:9px 24px;max-width:1180px;margin:0 auto;
+  }
+  nav.toc a{
+    display:block;padding:5px 10px;border-radius:6px;font-size:12.5px;
+    color:var(--ink-2);text-decoration:none;font-weight:500;white-space:nowrap;
+  }
+  nav.toc a:hover{background:#eef3f9;color:var(--brand)}
+
+  main{padding:34px 24px 70px;max-width:1180px;margin:0 auto}
+
+  section{scroll-margin-top:60px;margin-bottom:38px}
+  h2{
+    font-size:21px;margin:0 0 4px;letter-spacing:-.01em;color:var(--brand);
+    display:flex;align-items:baseline;gap:10px;
+  }
+  h2 .n{
+    font-size:12px;font-weight:700;color:#fff;background:var(--brand-2);
+    border-radius:6px;padding:2px 7px;letter-spacing:.04em;flex:none;
+    transform:translateY(-2px);
+  }
+  h3{font-size:15.5px;margin:26px 0 10px;color:var(--brand);letter-spacing:.01em}
+  .lede{color:var(--ink-2);margin:6px 0 18px;font-size:14.5px;max-width:860px}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:0 1px 2px rgba(16,35,53,.04);
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    header.hero h1{font-size:26px}
+    nav.toc ul{overflow-x:auto;flex-wrap:nowrap}
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{
+    font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-3);font-weight:700;border-bottom:1.5px solid var(--line);
+    background:#fafbfd;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fbfcfe}
+  .tbl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+
+  ul.tight,ol.tight{margin:8px 0;padding-left:22px}
+  ul.tight li,ol.tight li{margin:5px 0}
+
+  .scope{border-top:4px solid var(--line);padding:16px 18px}
+  .scope.entra{border-top-color:var(--accent)}
+  .scope.stretch{border-top-color:#c98a12}
+  .scope.fuera{border-top-color:#8b9aa9}
+  .scope h4{margin:0 0 8px;font-size:13.5px;letter-spacing:.02em}
+  .scope.entra h4{color:var(--accent)}
+  .scope.stretch h4{color:#9a6a05}
+  .scope.fuera h4{color:#6b7a89}
+  .scope ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+  .scope li{margin:4px 0}
+
+  .callout{
+    border-left:4px solid var(--brand-2);background:#f2f7fc;
+    padding:12px 16px;border-radius:0 var(--radius) var(--radius) 0;
+    font-size:14px;margin:16px 0;color:var(--ink-2);
+  }
+  .callout b{color:var(--brand)}
+  .callout.warn{border-left-color:var(--warn);background:#fef6ec}
+
+  pre{
+    background:#0f2333;color:#d6e6f2;border-radius:var(--radius);padding:18px 20px;
+    overflow-x:auto;font-size:12.8px;line-height:1.55;margin:0;
+    border:1px solid #1d3a52;
+  }
+  pre .cm{color:#6f93ad}
+
+  /* ---------- lanes ---------- */
+  .lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+    @media(max-width:900px){.lanes{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.lanes{grid-template-columns:1fr}}
+  .lane{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 15px 16px;border-top:4px solid var(--c);position:relative;
+  }
+  .lane .who{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--c)}
+  .lane .car{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:700;margin:2px 0 10px}
+  .lane .obj{font-size:13px;color:var(--ink-2);margin:0 0 10px}
+  .lane .deliv{font-size:12.5px;color:var(--ink);background:#f7f9fc;border:1px solid var(--line-2);border-radius:7px;padding:8px 10px}
+  .lane .deliv b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);margin-bottom:3px}
+    .lane{display:flex;flex-direction:column}
+
+  /* ---------- gantt ---------- */
+  .gantt-shell{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow-x:auto;padding:0 0 4px;
+  }
+  .gantt{min-width:900px;padding:14px 18px 18px}
+  .g-head{display:grid;grid-template-columns:180px 1fr;gap:0;align-items:end;margin-bottom:6px}
+  .g-months{display:flex;font-size:11px;color:var(--ink-3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-left:2px}
+  .g-month{padding-bottom:4px}
+  .g-days{display:grid;grid-template-columns:repeat(22,1fr);border-bottom:1px solid var(--line)}
+  .g-day{
+    text-align:center;font-size:10.5px;color:var(--ink-3);padding:5px 0 6px;
+    border-left:1px solid var(--line-2);line-height:1.2;
+  }
+  .g-day .dow{display:block;font-size:9px;color:#a7b4c2;text-transform:uppercase;letter-spacing:.05em}
+  .g-day.we{background:var(--weekend)}
+  .g-day.hol{background:var(--holiday);color:#a2630b;font-weight:700}
+  .g-day.hol .dow{color:#c99a55}
+
+  .g-rows{position:relative}
+  .g-row{display:grid;grid-template-columns:180px 1fr;align-items:stretch;border-bottom:1px solid var(--line-2)}
+  .g-row:last-child{border-bottom:none}
+  .g-name{
+    font-size:12.5px;font-weight:700;padding:9px 10px 9px 0;color:var(--c);
+    display:flex;align-items:center;gap:7px;
+  }
+  .g-name .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+  .g-track{position:relative;min-height:34px;padding:5px 0}
+  .g-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(to right,#eef2f6 0,#eef2f6 1px,transparent 1px,transparent calc(100%/22));
+    background-position:0 0;
+  }
+  .g-shade{position:absolute;top:0;bottom:0;background:var(--weekend);pointer-events:none}
+  .g-shade.hol{background:var(--holiday)}
+  .g-bar{
+    position:absolute;top:5px;height:24px;border-radius:5px;
+    background:var(--cs);border-left:3px solid var(--c);
+    font-size:11px;line-height:24px;padding:0 8px;color:#22313f;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);
+  }
+  .g-bar b{font-weight:600}
+
+  .g-miles{display:grid;grid-template-columns:180px 1fr;margin-top:2px}
+    .g-mile-track{position:relative;height:38px}
+  .g-mile{
+      position:absolute;top:19px;width:11px;height:11px;background:var(--brand);
+    transform:translateX(-50%) rotate(45deg);border:2px solid #fff;
+    box-shadow:0 0 0 1px var(--brand);cursor:default;
+  }
+  .g-mile-label{
+      position:absolute;top:1px;transform:translateX(-50%);
+    font-size:9.5px;font-weight:700;color:var(--brand);letter-spacing:.03em;
+      z-index:3;background:var(--panel);padding:0 3px;border-radius:2px;
+      line-height:1.4;
+  }
+    .g-mile-label.edge{transform:translateX(-100%)}
+    .g-mile.edge{transform:translateX(-100%) rotate(45deg)}
+  .g-legend{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:11.5px;color:var(--ink-3);
+    border-top:1px solid var(--line-2);padding-top:12px;
+  }
+  .g-legend span{display:flex;align-items:center;gap:5px}
+  .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .sw.we{background:var(--weekend);border:1px solid var(--line)}
+  .sw.hol{background:var(--holiday);border:1px solid #f0d3a8}
+  .sw.mile{background:var(--brand);transform:rotate(45deg);border-radius:0;width:8px;height:8px}
+
+  /* ---------- misc ---------- */
+  .mile-table td:first-child{font-weight:700;color:var(--brand);width:80px}
+  .badge{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+    padding:2px 8px;border-radius:100px;background:#eaf1f8;color:var(--brand-2);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .badge.hard{background:#fdeceb;color:#b3261e}
+  .badge.soft{background:#fef4e4;color:#9a6a05}
+  .checklist{list-style:none;padding:0;margin:0;font-size:13.5px}
+  .checklist li{
+      position:relative;display:block;padding:5px 0 5px 23px;color:var(--ink-2);
+    border-bottom:1px dashed var(--line-2);
+  }
+  .checklist li:last-child{border-bottom:none}
+    .checklist .box{display:none}
+    .checklist li::before{
+      content:'';position:absolute;left:0;top:9px;width:12px;height:12px;
+      border:1.5px solid #a8b6c4;border-radius:3px;background:#fff;
+  }
+  .risk td:nth-child(2){white-space:nowrap}
+  .lvl{font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .lvl.alto{color:#b3261e}
+  .lvl.medio{color:#9a6a05}
+  .lvl.bajo{color:#4d7a52}
+
+  footer{
+    border-top:1px solid var(--line);background:var(--panel);
+    padding:22px 0;color:var(--ink-3);font-size:12.5px;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media print{
+    body{background:#fff;font-size:11px}
+    nav.toc{display:none}
+    header.hero{padding:20px 0}
+    .card,.lane,.tbl-wrap,.gantt-shell{break-inside:avoid;box-shadow:none}
+    section{break-inside:auto;margin-bottom:20px}
+    .gantt{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Grupo de Pronóstico · FCAG · Informática UNLP</p>
+    <h1>Plan de desarrollo · Sistema Meteorológico</h1>
+    <p class="sub">Migración del sistema artesanal en Google Sheets hacia una plataforma web con base de datos relacional. Plan de ejecución de 3 semanas con carriles paralelos independientes.</p>
+    <div class="chips">
+      <span class="chip"><b>Equipo:</b> Agustin · Elian · Gian · Jero · Matita</span>
+      <span class="chip"><b>Ventana:</b> 2 → 23 dic 2026</span>
+      <span class="chip"><b>Días hábiles:</b> 15 <span style="opacity:.75">(8/12 feriado)</span></span>
+      <span class="chip"><b>Stack:</b> Flask · Vue · Postgres · Docker</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#uso">Cómo usar</a></li>
+    <li><a href="#alcance">Alcance</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#repo">Repo</a></li>
+    <li><a href="#contrato">Contrato</a></li>
+    <li><a href="#carriles">Carriles</a></li>
+    <li><a href="#calendario">Calendario</a></li>
+    <li><a href="#reglas">Reglas</a></li>
+    <li><a href="#trazabilidad">Trazabilidad</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#riesgos">Riesgos</a></li>
+    <li><a href="#arranque">Arranque</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="uso">
+  <h2><span class="n">00</span>Cómo usar este documento</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>Cada persona es <b>dueña de un carril</b>. Dentro de su carril decide cómo, con qué librerías y en qué orden interno: este plan fija <b>qué</b> y <b>cuándo</b>, no el cómo.</li>
+      <li>Lo único que <b>no</b> es libre es el <b>contrato entre carriles</b> (<a href="#contrato">§4</a>). Si hay que cambiarlo, se avisa en el daily y se actualiza ese apartado. Nada más se negocia por chat.</li>
+      <li>Los <b>hitos</b> de <a href="#calendario">§6</a> son los únicos compromisos duros. Si un hito se cae, se avisa <b>el mismo día</b>, no el viernes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="alcance">
+  <h2><span class="n">01</span>Alcance de las 3 semanas</h2>
+  <p class="lede">El SRS completo es grande para 15 días hábiles. Se prioriza un <b>MVP demostrable end-to-end</b> y se deja lo accesorio como <i>stretch</i>.</p>
+
+  <div class="grid3">
+    <div class="card scope entra">
+      <h4>ENTRA — compromiso</h4>
+      <ul>
+        <li><b>Infra:</b> <code>docker compose up</code> levanta base, API, front y pgAdmin en cualquier máquina</li>
+        <li><b>Auth:</b> login, logout, perfil, editar, cambiar clave; roles admin y pronosticador aplicados en backend</li>
+        <li><b>Pronósticos:</b> alta con 4 días y tramos, validaciones y advertencias del RF 2.1, listado, edición, baja lógica</li>
+        <li><b>Placas:</b> render de Placa 1 (días 1–2) y Placa 2 (días 3–4), previsualización y JPG</li>
+        <li><b>Publicación:</b> el portal muestra automáticamente lo que ya llegó a su fecha</li>
+        <li><b>Noticias:</b> ABM, paginado 15, detalle, destacadas, fija, carrusel y banner</li>
+        <li><b>Admin:</b> pronosticadores, ciudades, contacto y redes</li>
+        <li><b>Entrega:</b> app instalada en la máquina local definida, con seed y runbook</li>
+      </ul>
+    </div>
+    <div class="card scope stretch">
+      <h4>STRETCH — si va holgado</h4>
+      <ul>
+        <li>Recuperación de contraseña por email real (RF 1.6). En desarrollo se usa MailHog</li>
+        <li>Mapa interactivo (Leaflet) para alta de ciudades; fallback: lat/long validados</li>
+        <li>Editor de recorte 800×800 (Cropper.js); fallback: validar dimensiones y recortar al centro</li>
+        <li>Tests automatizados de los flujos críticos</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--ink-3);margin:12px 0 0">Se recorta sin culpa en el feature freeze (16/12).</p>
+    </div>
+    <div class="card scope fuera">
+      <h4>FUERA — deuda documentada</h4>
+      <ul>
+        <li>Despliegue en servidores <code>unlp.edu.ar</code> — explícitamente fuera de alcance (§2.4 del SRS)</li>
+        <li>Notificaciones, analítica, i18n</li>
+        <li>Accesibilidad avanzada</li>
+        <li>Auditoría histórica completa</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Regla de oro:</b> si algo amenaza un hito, se recorta por <i>stretch</i>, nunca por <i>Entra</i>.
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="stack">
+  <h2><span class="n">02</span>Stack y decisiones de arquitectura</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:150px">Tema</th><th>Decisión</th><th style="width:310px">Motivo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Backend</b></td><td>Flask + Flask-SQLAlchemy + Flask-Migrate (Alembic) + Marshmallow</td><td>Pedido del equipo; migraciones versionadas desde el día 1</td></tr>
+        <tr><td><b>Frontend</b></td><td>Vue 3 + Vite + Pinia + Vue Router</td><td>SPA única con dos zonas: panel privado y portal público</td></tr>
+        <tr><td><b>Base de datos</b></td><td>PostgreSQL 16 + pgAdmin 4</td><td>Relacional con integridad referencial (RNF 1.2)</td></tr>
+        <tr><td><b>Contenedores</b></td><td><code>db</code> · <code>pgadmin</code> · <code>api</code> · <code>web</code></td><td>Un solo comando para todo el equipo</td></tr>
+        <tr><td><b>Auth</b></td><td>Sesión con cookie <code>httpOnly</code> + CSRF</td><td>Evita tokens en localStorage (RNF 1.1)</td></tr>
+        <tr><td><b>Imágenes</b></td><td>Volumen local montado en <code>/media</code>, servido por la API</td><td>Sin servicio externo; el SRS sólo exige SMTP</td></tr>
+        <tr><td><b>Placas JPG</b></td><td>Componente Vue de placa + captura a canvas (<code>html-to-image</code>)</td><td>Evita navegador headless en el contenedor; la placa se reconstruye desde datos (RF 2.3)</td></tr>
+        <tr><td><b>Email</b></td><td>MailHog en desarrollo; SMTP institucional por variables de entorno</td><td>Desbloquea RF 1.6 sin depender de la Facultad</td></tr>
+        <tr><td><b>Estilos</b></td><td>TailwindCSS o CSS propio con variables de marca</td><td>Paleta institucional pendiente de aprobación (§2.4)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lede" style="margin-top:14px">
+    <b>URLs de desarrollo:</b> <code>web</code> en <code>localhost:5173</code> · <code>api</code> en <code>localhost:5000</code> · <code>pgAdmin</code> en <code>localhost:5050</code>
+  </p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="repo">
+  <h2><span class="n">03</span>Estructura del repositorio</h2>
+  <p class="lede">Estado <b>real</b> del repo al 2/12. El backend vive en <code>Admin/</code> con su propio <code>docker-compose.yml</code>. En la raíz hay <code>Admin/</code>, <code>Docs/</code> y <code>.github/</code>, y falta crear <code>Portal/</code> (el frontend Vue). No existen <code>Makefile</code>, <code>backend/</code> ni <code>frontend/</code>.</p>
+  <pre>.
+├─ README.md              <span class="cm"># setup del proyecto</span>
+├─ .github/
+│  └─ skills/team-docs/   <span class="cm"># cómo consultar Docs/ (mapa + extractor)</span>
+├─ Docs/                  <span class="cm"># especificaciones y mockups (fuente de verdad)</span>
+│  ├─ ESPECIFICACIONES.md <span class="cm"># SRS: campos y reglas de cada RF, RNF</span>
+│  ├─ MOCKUPS.html        <span class="cm"># 15 pantallas de referencia</span>
+│  └─ PLAN-EQUIPO.html    <span class="cm"># este plan</span>
+├─ Admin/                 <span class="cm"># backend Flask (hoy es todo el código)</span>
+│  ├─ main.py             <span class="cm"># punto de entrada: create_app() + app.run(PORT)</span>
+│  ├─ pyproject.toml      <span class="cm"># Poetry · Python 3.11</span>
+│  ├─ poetry.lock
+│  ├─ Dockerfile          <span class="cm"># python:3.11-slim + poetry install</span>
+│  ├─ docker-compose.yml  <span class="cm"># servicios: db · web</span>
+│  ├─ .env.example        <span class="cm"># FLASK_ENV · SECRET_KEY · DATABASE_URL · PORT</span>
+│  ├─ .gitignore · .dockerignore
+│  ├─ README.md           <span class="cm"># setup del backend</span>
+│  ├─ src/
+│  │  ├─ core/
+│  │  │  └─ database.py   <span class="cm"># instancia global de SQLAlchemy</span>
+│  │  └─ web/
+│  │     ├─ __init__.py   <span class="cm"># create_app() + GET /api/health</span>
+│  │     └─ config.py     <span class="cm"># Config · Development · Production</span>
+│  └─ tests/
+│     └─ __init__.py      <span class="cm"># vacío: todavía no hay tests</span>
+└─ Portal/                <span class="cm"># frontend Vue 3 — A CREAR</span>
+   ├─ Dockerfile
+   ├─ package.json · vite.config.js
+   └─ src/
+      ├─ views/           <span class="cm"># panel/ (privado) y public/ (portal)</span>
+      ├─ components/      <span class="cm"># placa/ · news/ · ui/</span>
+      ├─ stores/          <span class="cm"># Pinia</span>
+      └─ router/</pre>
+  <div class="callout">
+    <b>A crear por cada carril, sin tocar lo ajeno:</b> <code>Admin/src/core/models/</code> · <code>Admin/src/web/api/&lt;dominio&gt;/</code> (blueprints) · <code>Admin/migrations/</code> (Alembic) · <code>Admin/src/core/seeds/</code> · <code>Admin/tests/</code> reales · <code>Portal/</code> completo · <code>docs/api.md</code>, <code>docs/runbook.md</code> y <code>docs/decisiones.md</code>.
+  </div>
+  <div class="callout warn">
+    <b>No confundir:</b> <code>Docs/</code> (mayúscula) son las especificaciones que ya existen; <code>docs/</code> (minúscula) son los documentos vivos del proyecto, que todavía hay que crear.
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="contrato">
+  <h2><span class="n">04</span>Contrato mínimo entre carriles</h2>
+  <p class="lede">Lo único que hay que respetar sí o sí. Se documenta en <code>docs/api.md</code> el día 1 y se mantiene ahí.</p>
+
+  <h3>4.1 · Convenciones HTTP</h3>
+  <div class="card">
+    <ul class="tight">
+      <li>Prefijo <code>/api/v1</code>; auth por cookie de sesión <code>httpOnly</code>. El front consulta <code>GET /api/v1/auth/me</code> para conocer el rol al arrancar.</li>
+      <li>Errores uniformes:</li>
+    </ul>
+    <pre style="margin:10px 0">{ "error": "validation_error", "message": "Texto para el usuario", "fields": { "campo": "detalle" } }</pre>
+    <ul class="tight">
+      <li>Fechas ISO 8601, horas <code>HH:MM</code>, zona <code>America/Argentina/Buenos_Aires</code>.</li>
+      <li>Listados paginados: <code>?page=1&amp;per_page=15</code> → <code>{ items, total, page, per_page }</code>.</li>
+      <li>Baja lógica: los recursos eliminados no aparecen en listados públicos ni en el panel.</li>
+    </ul>
+  </div>
+
+  <h3>4.2 · Endpoints mínimos</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:90px">Método</th><th>Ruta</th><th style="width:190px">Rol</th><th style="width:110px">Dueño</th></tr></thead>
+      <tbody>
+        <tr><td>POST</td><td><code>/auth/login</code> · <code>/auth/logout</code></td><td>público / autenticado</td><td>Gian</td></tr>
+        <tr><td>GET·PATCH</td><td><code>/auth/me</code> · <code>/auth/password</code></td><td>autenticado</td><td>Gian</td></tr>
+        <tr><td>POST</td><td><code>/auth/password/recover</code></td><td>público</td><td>Gian</td></tr>
+        <tr><td>GET·POST·DEL</td><td><code>/users</code> <span style="color:var(--ink-3)">(solo pronosticadores)</span></td><td>admin</td><td>Gian</td></tr>
+        <tr><td>GET·POST·DEL</td><td><code>/cities</code></td><td>admin <span style="color:var(--ink-3)">(GET público)</span></td><td>Gian</td></tr>
+        <tr><td>GET·PUT</td><td><code>/settings/contact</code></td><td>admin <span style="color:var(--ink-3)">(GET público)</span></td><td>Gian</td></tr>
+        <tr><td>GET·POST</td><td><code>/forecasts</code> · <code>/forecasts/{id}</code> · <code>DELETE</code></td><td>autenticado</td><td>Elian</td></tr>
+        <tr><td>GET</td><td><code>/forecasts/public?city=&amp;date=</code></td><td>público</td><td>Elian</td></tr>
+        <tr><td>GET·POST·PUT·DEL</td><td><code>/news</code> · <code>/news/{id}</code></td><td>autenticado <span style="color:var(--ink-3)">(GET público)</span></td><td>Matita</td></tr>
+        <tr><td>PATCH</td><td><code>/news/{id}/featured</code> · <code>/news/{id}/pinned</code></td><td>pronosticador / admin</td><td>Matita</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    Los <i>payloads</i> exactos los define el dueño del endpoint y los publica en <code>docs/api.md</code> <b>antes</b> de implementarlos.
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="carriles">
+  <h2><span class="n">05</span>Reparto por carril</h2>
+  <p class="lede">Cada uno es dueño de sus carpetas. Se puede leer todo, pero no se edita el carril ajeno sin avisar: se abre un issue o se pide en el daily.</p>
+
+  <div class="lanes">
+    <div class="lane" style="--c:#2563a8">
+      <div class="who">Agustin</div>
+      <div class="car">Infra &amp; Datos</div>
+      <p class="obj">Docker compose, Postgres, pgAdmin, Alembic base, CI, seeds, build de producción, deploy local y runbook.</p>
+      <div class="deliv"><b>Entregable al 23/12</b><code>make up</code> funciona en cualquier máquina; app instalada en la máquina del cliente; runbook.</div>
+    </div>
+
+    <div class="lane" style="--c:#7c4dab">
+      <div class="who">Gian</div>
+      <div class="car">Auth &amp; Administración</div>
+      <p class="obj">Épicas 1 y 3 en backend: usuarios, roles, sesión, perfil, ABM de pronosticadores, ciudades, contacto y redes, mails.</p>
+      <div class="deliv"><b>Entregable al 23/12</b>Panel con login real y administración operativa.</div>
+    </div>
+
+    <div class="lane" style="--c:#0f7b6c">
+      <div class="who">Elian</div>
+      <div class="car">Pronósticos · backend</div>
+      <p class="obj">Épica 2: modelo de pronóstico, validaciones y advertencias, publicación automática por fecha, endpoints públicos, soporte de export JPG.</p>
+      <div class="deliv"><b>Entregable al 23/12</b>API de pronósticos estable + publicación automática verificada.</div>
+    </div>
+
+    <div class="lane" style="--c:#b45309">
+      <div class="who">Jero</div>
+      <div class="car">Panel privado · frontend</div>
+      <p class="obj">Login, layout, guardas de rol, listado de pronósticos, formulario de carga completo, perfil, pantallas de admin, previsualización de placas.</p>
+      <div class="deliv"><b>Entregable al 23/12</b>Flujo completo cargar → previsualizar → publicar desde la UI.</div>
+    </div>
+
+    <div class="lane" style="--c:#b0244a">
+      <div class="who">Matita</div>
+      <div class="car">Portal público + Noticias</div>
+      <p class="obj">Épica 4 completa (backend + UI): CRUD de noticias, imágenes, destacadas, fija, paginado, carrusel, home público responsive.</p>
+      <div class="deliv"><b>Entregable al 23/12</b>Portal público navegable con placas y noticias reales.</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h4 style="margin:0 0 6px;font-size:13px;color:var(--brand)">Libertad explícita</h4>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-2)">Dentro de su carril cada uno elige estructura de componentes, validaciones de UI, librerías auxiliares y orden de trabajo. Las decisiones que afecten a otro carril se anotan en <code>docs/decisiones.md</code> en 5 líneas.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 6px;font-size:13px;color:var(--brand)">Reparto de carga</h4>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-2)">Los carriles de Jero y Matita son los más pesados en UI; el de Gian, el más pesado en reglas. Regla: <b>quien termina su hito antes del viernes toma un ítem del carril más atrasado</b> — se decide en el daily, no se autoasigna.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="calendario">
+  <h2><span class="n">06</span>Calendario</h2>
+
+  <h3>6.1 · Gantt</h3>
+  <div class="gantt-shell">
+    <div class="gantt">
+
+      <div class="g-head">
+        <div class="g-months"><span class="g-month" style="width:9%">Dic</span></div>
+        <div class="g-days">
+          <div class="g-day">2<span class="dow">Mié</span></div>
+          <div class="g-day">3<span class="dow">Jue</span></div>
+          <div class="g-day">4<span class="dow">Vie</span></div>
+          <div class="g-day we">5<span class="dow">Sáb</span></div>
+          <div class="g-day we">6<span class="dow">Dom</span></div>
+          <div class="g-day">7<span class="dow">Lun</span></div>
+          <div class="g-day hol">8<span class="dow">Feriado</span></div>
+          <div class="g-day">9<span class="dow">Mié</span></div>
+          <div class="g-day">10<span class="dow">Jue</span></div>
+          <div class="g-day">11<span class="dow">Vie</span></div>
+          <div class="g-day we">12<span class="dow">Sáb</span></div>
+          <div class="g-day we">13<span class="dow">Dom</span></div>
+          <div class="g-day">14<span class="dow">Lun</span></div>
+          <div class="g-day">15<span class="dow">Mar</span></div>
+          <div class="g-day">16<span class="dow">Mié</span></div>
+          <div class="g-day">17<span class="dow">Jue</span></div>
+          <div class="g-day">18<span class="dow">Vie</span></div>
+          <div class="g-day we">19<span class="dow">Sáb</span></div>
+          <div class="g-day we">20<span class="dow">Dom</span></div>
+          <div class="g-day">21<span class="dow">Lun</span></div>
+          <div class="g-day">22<span class="dow">Mar</span></div>
+          <div class="g-day">23<span class="dow">Mié</span></div>
+        </div>
+      </div>
+
+      <div class="g-rows">
+
+        <!-- Agustin · Infra -->
+        <div class="g-row" style="--c:#2563a8;--cs:#e7eff8">
+          <div class="g-name"><span class="dot"></span>Agustin · Infra</div>
+          <div class="g-track">
+            <div class="g-bg"></div>
+            <div class="g-shade" style="left:13.636%;width:9.091%"></div>
+            <div class="g-shade hol" style="left:27.273%;width:4.545%"></div>
+            <div class="g-shade" style="left:45.455%;width:9.091%"></div>
+            <div class="g-shade" style="left:77.273%;width:9.091%"></div>
+            <div class="g-bar" style="left:0%;width:13.636%" title="2 al 4 de diciembre">Compose · Postgres · pgAdmin · CI</div>
+            <div class="g-bar" style="left:22.727%;width:22.727%" title="7 al 11 de diciembre">Alembic base · seeds · smoke tests</div>
+            <div class="g-bar" style="left:54.545%;width:22.727%" title="14 al 18 de diciembre">Build prod · deploy local · backup</div>
+            <div class="g-bar" style="left:86.364%;width:13.636%" title="21 al 23 de diciembre">Runbook · instalación · soporte</div>
+          </div>
+        </div>
+
+        <!-- Gian · Auth -->
+        <div class="g-row" style="--c:#7c4dab;--cs:#f1eaf8">
+          <div class="g-name"><span class="dot"></span>Gian · Auth/Admin</div>
+          <div class="g-track">
+            <div class="g-bg"></div>
+            <div class="g-shade" style="left:13.636%;width:9.091%"></div>
+            <div class="g-shade hol" style="left:27.273%;width:4.545%"></div>
+            <div class="g-shade" style="left:45.455%;width:9.091%"></div>
+            <div class="g-shade" style="left:77.273%;width:9.091%"></div>
+            <div class="g-bar" style="left:0%;width:13.636%" title="2 al 4 de diciembre">Modelo User · login · roles · sesión</div>
+            <div class="g-bar" style="left:22.727%;width:13.636%" title="7 al 9 de diciembre">Perfil · cambio y recupero de clave</div>
+            <div class="g-bar" style="left:31.818%;width:13.636%" title="9 al 11 de diciembre">ABM pronosticadores · mails</div>
+            <div class="g-bar" style="left:54.545%;width:18.182%" title="14 al 17 de diciembre">Ciudades · contacto y redes</div>
+            <div class="g-bar" style="left:72.727%;width:22.727%" title="18 al 22 de diciembre">Permisos finos y QA</div>
+          </div>
+        </div>
+
+        <!-- Elian -->
+        <div class="g-row" style="--c:#0f7b6c;--cs:#e4f3f0">
+          <div class="g-name"><span class="dot"></span>Elian · Pronósticos</div>
+          <div class="g-track">
+            <div class="g-bg"></div>
+            <div class="g-shade" style="left:13.636%;width:9.091%"></div>
+            <div class="g-shade hol" style="left:27.273%;width:4.545%"></div>
+            <div class="g-shade" style="left:45.455%;width:9.091%"></div>
+            <div class="g-shade" style="left:77.273%;width:9.091%"></div>
+            <div class="g-bar" style="left:0%;width:13.636%" title="2 al 4 de diciembre">Modelo Pronóstico · Ciudad · Tramos</div>
+            <div class="g-bar" style="left:22.727%;width:22.727%" title="7 al 11 de diciembre">CRUD · validaciones RF 2.1</div>
+            <div class="g-bar" style="left:54.545%;width:18.182%" title="14 al 17 de diciembre">Publicación automática · endpoints</div>
+            <div class="g-bar" style="left:72.727%;width:18.182%" title="18 al 22 de diciembre">Export JPG y QA</div>
+          </div>
+        </div>
+
+        <!-- Jero -->
+        <div class="g-row" style="--c:#b45309;--cs:#faeede">
+          <div class="g-name"><span class="dot"></span>Jero · Panel</div>
+          <div class="g-track">
+            <div class="g-bg"></div>
+            <div class="g-shade" style="left:13.636%;width:9.091%"></div>
+            <div class="g-shade hol" style="left:27.273%;width:4.545%"></div>
+            <div class="g-shade" style="left:45.455%;width:9.091%"></div>
+            <div class="g-shade" style="left:77.273%;width:9.091%"></div>
+            <div class="g-bar" style="left:0%;width:13.636%" title="2 al 4 de diciembre">Scaffold Vue · login · guardas</div>
+            <div class="g-bar" style="left:22.727%;width:13.636%" title="7 al 9 de diciembre">Listado y layout del panel</div>
+            <div class="g-bar" style="left:36.364%;width:18.182%" title="10 al 13 de diciembre">Formulario de pronóstico completo</div>
+            <div class="g-bar" style="left:63.636%;width:13.636%" title="16 al 18 de diciembre">Pantallas de admin y pulido</div>
+            <div class="g-bar" style="left:86.364%;width:13.636%" title="21 al 23 de diciembre">QA cruzado</div>
+          </div>
+        </div>
+
+        <!-- Matita -->
+        <div class="g-row" style="--c:#b0244a;--cs:#f9e5eb">
+          <div class="g-name"><span class="dot"></span>Matita · Portal</div>
+          <div class="g-track">
+            <div class="g-bg"></div>
+            <div class="g-shade" style="left:13.636%;width:9.091%"></div>
+            <div class="g-shade hol" style="left:27.273%;width:4.545%"></div>
+            <div class="g-shade" style="left:45.455%;width:9.091%"></div>
+            <div class="g-shade" style="left:77.273%;width:9.091%"></div>
+            <div class="g-bar" style="left:0%;width:13.636%" title="2 al 4 de diciembre">Scaffold público · modelo Noticia</div>
+            <div class="g-bar" style="left:22.727%;width:22.727%" title="7 al 11 de diciembre">CRUD noticias · imágenes</div>
+            <div class="g-bar" style="left:54.545%;width:22.727%" title="14 al 18 de diciembre">Home · carrusel · banner fijo</div>
+            <div class="g-bar" style="left:86.364%;width:13.636%" title="21 al 23 de diciembre">Responsive y QA</div>
+          </div>
+        </div>
+
+        <!-- Hitos -->
+        <div class="g-row" style="--c:#0f3b66">
+          <div class="g-name" style="color:var(--brand)"><span class="dot"></span>Hitos</div>
+          <div class="g-track" style="min-height:30px">
+            <div class="g-bg"></div>
+            <div class="g-mile-track">
+              <div class="g-mile-label" style="left:13.636%">H1</div>
+              <div class="g-mile" style="left:13.636%" title="H1 · 4/12 · Compose + login E2E"></div>
+              <div class="g-mile-label" style="left:36.364%">H2</div>
+              <div class="g-mile" style="left:36.364%" title="H2 · 9/12 · Contrato de pronósticos"></div>
+              <div class="g-mile-label" style="left:45.455%">H3</div>
+              <div class="g-mile" style="left:45.455%" title="H3 · 11/12 · Formulario E2E"></div>
+              <div class="g-mile-label" style="left:68.182%">H4</div>
+              <div class="g-mile" style="left:68.182%" title="H4 · 16/12 · Feature freeze"></div>
+              <div class="g-mile-label" style="left:77.273%">H5</div>
+              <div class="g-mile" style="left:77.273%" title="H5 · 18/12 · Demo interna"></div>
+              <div class="g-mile-label" style="left:97.7%">H6</div>
+                            <div class="g-mile" style="left:97.7%" title="H6 · 23/12 · Entrega"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="g-legend">
+        <span><span class="sw we"></span> Fin de semana</span>
+        <span><span class="sw hol"></span> Feriado (8/12)</span>
+        <span><span class="sw mile"></span> Hito</span>
+        <span style="margin-left:auto;color:var(--ink-3)">Pasá el mouse sobre una barra para ver el rango de fechas</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>6.2 · Hitos</h3>
+  <div class="tbl-wrap">
+    <table class="mile-table">
+      <thead><tr><th>Hito</th><th>Fecha</th><th>Qué tiene que estar funcionando</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td>Vie 4/12</td><td><code>make up</code> levanta los 4 servicios y el login funciona de punta a punta contra Postgres</td></tr>
+        <tr><td>H2</td><td>Mié 9/12</td><td>Contrato de pronósticos congelado en <code>docs/api.md</code>; el front maqueta contra datos mockeados</td></tr>
+        <tr><td>H3</td><td>Vie 11/12</td><td>Se puede cargar un pronóstico completo desde la UI y verlo en el listado</td></tr>
+        <tr><td>H4</td><td>Mié 16/12</td><td><b>Feature freeze.</b> Desde acá sólo bugs, textos y estilos</td></tr>
+        <tr><td>H5</td><td>Vie 18/12</td><td>Demo interna de 30 minutos recorriendo el checklist de <a href="#checklist">§9</a></td></tr>
+        <tr><td>H6</td><td>Mié 23/12</td><td><b>Entrega.</b> Demo final y tag <code>v1.0.0-mvp</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.3 · Semana 1 — Fundaciones (2 al 6 de diciembre)</h3>
+  <p class="lede" style="margin-bottom:12px"><b>Objetivo:</b> que el 4/12 todo el equipo pueda levantar el proyecto y loguearse.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:120px">Persona</th><th>2 al 4 de diciembre</th><th>5 al 6 de diciembre</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:#2563a8">Agustin</b></td><td>Compose (db, pgAdmin, api, web), <code>.env.example</code>, Makefile, CI básico</td><td>Estabilizar compose; documentar setup en <code>docs/runbook.md</code></td></tr>
+        <tr><td><b style="color:#7c4dab">Gian</b></td><td>Modelo <code>User</code>, hash de password, endpoints de login y logout, seeder del admin</td><td><code>GET /auth/me</code>, roles, middleware de autorización</td></tr>
+        <tr><td><b style="color:#0f7b6c">Elian</b></td><td>Modelos <code>City</code>, <code>Forecast</code>, <code>DayBlock</code>, <code>TimeSlot</code> + migración inicial</td><td>Endpoints <code>POST</code> y <code>GET /forecasts</code> sin validaciones finas</td></tr>
+        <tr><td><b style="color:#b45309">Jero</b></td><td>Scaffold Vue + Vite + router + store de sesión + pantalla de login</td><td>Layout del panel, guardas de ruta, manejo de 401</td></tr>
+        <tr><td><b style="color:#b0244a">Matita</b></td><td>Scaffold de la zona pública + layout del home</td><td>Modelo <code>News</code> + endpoints CRUD básicos</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><b>Buffer 5–6/12:</b> nadie tiene tarea asignada; se usa para recuperar H1 si se corrió.</div>
+
+  <h3>6.4 · Semana 2 — Núcleo (7 al 13 de diciembre)</h3>
+  <p class="lede" style="margin-bottom:12px"><b>Objetivo:</b> el formulario de pronóstico y el CRUD de noticias funcionan; la API de pronósticos queda congelada.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:120px">Persona</th><th>7 al 9 de diciembre</th><th>10 al 13 de diciembre</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:#2563a8">Agustin</b></td><td>Alembic ordenado, seed con 5 ciudades y 2 usuarios de prueba</td><td>Smoke tests de los flujos, healthchecks, logs legibles</td></tr>
+        <tr><td><b style="color:#7c4dab">Gian</b></td><td>Perfil, editar perfil, cambiar contraseña</td><td>Recuperación (MailHog), ABM de pronosticadores + mail de credenciales</td></tr>
+        <tr><td><b style="color:#0f7b6c">Elian</b></td><td><b>Contrato de pronósticos</b> en <code>docs/api.md</code>; validaciones y advertencias del RF 2.1</td><td>Reglas de tramos (probabilidad condicional, temperatura del tramo, viento), bloqueo por fecha de publicación</td></tr>
+        <tr><td><b style="color:#b45309">Jero</b></td><td>Listado del panel (fecha de publicación, creación, autor, estado, acciones)</td><td>Formulario de 4 días × tramos, validaciones de UI y advertencias no bloqueantes</td></tr>
+        <tr><td><b style="color:#b0244a">Matita</b></td><td>CRUD de noticias backend + subida de imágenes</td><td>Editor de texto enriquecido, recorte 800×800, paginado de 15</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.5 · Semana 3 — Portal público e integración (14 al 20 de diciembre)</h3>
+  <p class="lede" style="margin-bottom:12px"><b>Objetivo:</b> cerrar el ciclo público y congelar features el miércoles 16.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:120px">Persona</th><th>14 al 16 de diciembre</th><th>17 al 20 de diciembre</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:#2563a8">Agustin</b></td><td>Build multi-stage, Nginx para el front, variables de entorno de producción</td><td>Deploy en la máquina local, backup/restore de Postgres, runbook final</td></tr>
+        <tr><td><b style="color:#7c4dab">Gian</b></td><td>ABM de ciudades (mapa o lat/long), contacto y redes</td><td>Matriz de permisos del §2.3 del SRS aplicada en backend + revisión</td></tr>
+        <tr><td><b style="color:#0f7b6c">Elian</b></td><td>Publicación automática por fecha, endpoints públicos, render de placas</td><td>Export JPG de ambas placas, calidad de imagen, correcciones</td></tr>
+        <tr><td><b style="color:#b45309">Jero</b></td><td>Previsualización de placas en el panel, acciones editar y eliminar</td><td>Permisos en UI, estados de carga y error, pulido</td></tr>
+        <tr><td><b style="color:#b0244a">Matita</b></td><td>Home con placas reales, carrusel de destacadas, banner fijo, detalle</td><td>Responsive móvil, paginado público, detalle de noticia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.6 · Cierre y entrega (21 al 23 de diciembre)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:130px">Día</th><th>Actividad</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lun 21</b></td><td>QA cruzado: cada uno prueba el carril de otro con el checklist de <a href="#checklist">§9</a>. Se arreglan bugs.</td></tr>
+        <tr><td><b>Mar 22</b></td><td>Instalación limpia en la máquina del cliente desde cero (Agustin + 1). Manual de usuario e instalación.</td></tr>
+        <tr><td><b>Mié 23</b></td><td>Demo final y entrega. Congelar tag <code>v1.0.0-mvp</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="reglas">
+  <h2><span class="n">07</span>Reglas de trabajo para no trabarnos</h2>
+  <div class="grid2">
+    <div class="card">
+      <ol class="tight" style="margin:0">
+        <li><b>Contract-first.</b> Antes de implementar un endpoint que otro consume, el dueño escribe la ruta y el JSON de ejemplo en <code>docs/api.md</code>. Los demás avanzan contra ese contrato con datos mockeados.</li>
+        <li><b>Mocks hasta que exista el backend.</b> El front no espera: usa un fixture JSON con la forma del contrato y un flag <code>VITE_USE_MOCKS</code>.</li>
+        <li><b>Daily de 15 minutos</b> a horario fijo: qué hice, qué sigue, qué me bloquea. Un bloqueo se resuelve en el daily o se escala ahí mismo.</li>
+        <li><b>Regla de los 30 minutos.</b> Si estás trabado media hora en algo que no es tu especialidad, pedí ayuda. No se pierde la tarde en un error de Docker.</li>
+        <li><b>Ramas:</b> <code>main</code> siempre desplegable. Cada uno trabaja en <code>feat/&lt;area&gt;-&lt;tema&gt;</code> y abre PR con 1 aprobación de otro integrante.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <ol class="tight" start="6" style="margin:0">
+        <li style="list-style:none"><b>6 · Commits chicos y seguidos.</b> Un PR por unidad de trabajo, no un PR gigante el domingo.</li>
+        <li style="list-style:none"><b>7 · Definition of Done:</b> funciona en <code>docker compose up</code> desde cero · respeta el contrato · tiene estados de carga, vacío y error · un compañero lo probó · el RF asociado está tildado en la <a href="#trazabilidad">§8</a>.</li>
+        <li style="list-style:none"><b>8 · Decisiones:</b> si afecta a otro carril, 5 líneas en <code>docs/decisiones.md</code>. Si no afecta a nadie, no se documenta.</li>
+        <li style="list-style:none"><b>9 · Datos de prueba:</b> Agustin mantiene el seed actualizado. Nadie inventa datos a mano en su base local para demos.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="trazabilidad">
+  <h2><span class="n">08</span>Trazabilidad de requisitos</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:110px">RF</th><th>Descripción</th><th style="width:170px">Carril</th><th style="width:80px">Semana</th></tr></thead>
+      <tbody>
+        <tr><td><b>1.1 – 1.2</b></td><td>Login / logout</td><td>Gian + Jero</td><td>1</td></tr>
+        <tr><td><b>1.3 – 1.5</b></td><td>Perfil, editar, cambiar contraseña</td><td>Gian + Jero</td><td>2</td></tr>
+        <tr><td><b>1.6</b></td><td>Recuperar contraseña</td><td>Gian</td><td>2 <span class="badge soft">stretch SMTP</span></td></tr>
+        <tr><td><b>2.1</b></td><td>Cargar pronóstico + validaciones</td><td>Elian + Jero</td><td>1–2</td></tr>
+        <tr><td><b>2.2</b></td><td>Previsualizar placas</td><td>Elian + Jero</td><td>3</td></tr>
+        <tr><td><b>2.3</b></td><td>Publicar (automático por fecha)</td><td>Elian</td><td>3</td></tr>
+        <tr><td><b>2.4 – 2.5</b></td><td>Editar / eliminar (baja lógica)</td><td>Elian + Jero</td><td>2–3</td></tr>
+        <tr><td><b>2.6</b></td><td>Listar pronósticos</td><td>Jero</td><td>2</td></tr>
+        <tr><td><b>2.7</b></td><td>Descargar JPGs</td><td>Elian + Jero</td><td>3</td></tr>
+        <tr><td><b>2.8</b></td><td>Ver pronósticos (público)</td><td>Matita + Elian</td><td>3</td></tr>
+        <tr><td><b>3.1 – 3.3</b></td><td>Pronosticadores: ver, crear, eliminar</td><td>Gian + Jero</td><td>2</td></tr>
+        <tr><td><b>3.4 – 3.5</b></td><td>Ciudades: agregar, eliminar</td><td>Gian + Jero</td><td>3</td></tr>
+        <tr><td><b>3.6</b></td><td>Redes y contacto</td><td>Gian + Matita</td><td>3</td></tr>
+        <tr><td><b>4.1 – 4.3</b></td><td>Noticias: crear, editar, eliminar</td><td>Matita</td><td>2</td></tr>
+        <tr><td><b>4.4 – 4.5</b></td><td>Ver noticias y detalle (paginado 15)</td><td>Matita</td><td>2–3</td></tr>
+        <tr><td><b>4.6 – 4.7</b></td><td>Destacadas (carrusel) y banner fijo</td><td>Matita</td><td>3</td></tr>
+        <tr><td><b>4.8 – 4.11</b></td><td>Marcar/desmarcar destacada y fija</td><td>Matita</td><td>2–3</td></tr>
+        <tr><td><b>RNF 1.1</b></td><td>Auth individual, sin tokens estáticos</td><td>Gian</td><td>1–3</td></tr>
+        <tr><td><b>RNF 1.2</b></td><td>Integridad referencial</td><td>Agustin + Elian</td><td>1</td></tr>
+        <tr><td><b>RNF 1.3</b></td><td>Responsive del portal público</td><td>Matita</td><td>3</td></tr>
+        <tr><td><b>RNF 1.4</b></td><td>Concurrencia (múltiples usuarios)</td><td>Agustin</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="checklist">
+  <h2><span class="n">09</span>Checklist de entrega</h2>
+  <div class="grid3">
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)">Funcional</h4>
+      <ul class="checklist">
+        <li>Login, logout, perfil, cambio de clave y roles diferenciados</li>
+        <li>Alta de pronóstico con 4 días y tramos; advertencias sin bloquear, errores bloqueantes sí bloquean</li>
+        <li>Edición sólo si no fue publicado; baja lógica invisible en todos los listados</li>
+        <li>Listado del panel con fecha de publicación, creación, autor y estado</li>
+        <li>Previsualización de Placa 1 y Placa 2 + descarga JPG</li>
+        <li>El portal público muestra las placas cuando llega la fecha, sin intervención</li>
+        <li>Noticias: ABM, paginado 15, detalle, destacadas en carrusel, banner fijo único</li>
+        <li>Admin: alta/baja de pronosticadores con mail, alta/baja de ciudades, contacto y redes</li>
+        <li>Portal público usable en celular</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)">Técnico</h4>
+      <ul class="checklist">
+        <li><code>git clone</code> + <code>make up</code> funciona en una máquina limpia</li>
+        <li>Migraciones desde cero sin errores (<code>flask db upgrade</code>)</li>
+        <li>Seed reproducible: 5 ciudades + usuarios de prueba</li>
+        <li>Sin credenciales en el código; todo por <code>.env</code></li>
+        <li>Backup y restore de Postgres documentados y probados</li>
+        <li><code>docs/api.md</code> y <code>docs/runbook.md</code> actualizados</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)">Entrega</h4>
+      <ul class="checklist">
+        <li>App instalada en la máquina del cliente y probada ahí mismo</li>
+        <li>Manual de usuario breve y manual de instalación</li>
+        <li>Tag <code>v1.0.0-mvp</code> y lista de deuda conocida</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="riesgos">
+  <h2><span class="n">10</span>Riesgos</h2>
+  <div class="tbl-wrap">
+    <table class="risk">
+      <thead><tr><th>Riesgo</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+      <tbody>
+        <tr><td>La ventana es de 15 días hábiles para un SRS grande</td><td><span class="lvl alto">Alto</span></td><td>Alcance <i>Entra</i> cerrado en <a href="#alcance">§1</a>; el stretch se recorta sin culpa en el feature freeze</td></tr>
+        <tr><td>El compose no funciona igual en todas las máquinas</td><td><span class="lvl alto">Alto</span></td><td>Agustin lo resuelve en los primeros 3 días; hasta entonces cada uno usa entorno local, nadie espera</td></tr>
+        <tr><td>El front espera al backend</td><td><span class="lvl medio">Medio</span></td><td>Contract-first + mocks; el contrato de pronósticos se congela el 9/12</td></tr>
+        <tr><td>El SMTP institucional no está disponible</td><td><span class="lvl medio">Medio</span></td><td>MailHog en desarrollo; el envío real se configura por <code>.env</code> y se documenta como paso de instalación</td></tr>
+        <tr><td>Placas: diferencias de render entre navegadores</td><td><span class="lvl medio">Medio</span></td><td>Un único componente de placa, probado en Chrome, Firefox y Safari; el export usa ese mismo componente</td></tr>
+        <tr><td>Falta de aprobación de diseño de la Facultad</td><td><span class="lvl bajo">Bajo</span></td><td>Paleta institucional en variables CSS, cambiables en un archivo</td></tr>
+        <tr><td>Alguien se enferma o rinde finales</td><td><span class="lvl medio">Medio</span></td><td>Cada carril deja <code>docs/api.md</code> y notas al día; el viernes se reasigna lo crítico entre todos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="arranque">
+  <h2><span class="n">11</span>Primeras 48 horas</h2>
+  <div class="card">
+    <ol class="tight" style="margin:0">
+      <li><b style="color:#2563a8">Agustin</b> crea el repo, el <code>docker-compose.yml</code> con los 4 servicios y el <code>Makefile</code>. Publica en el chat el instructivo de 5 líneas.</li>
+      <li><b style="color:#7c4dab">Gian</b> sube el modelo <code>User</code> y el endpoint de login con un usuario seedeado.</li>
+      <li><b style="color:#0f7b6c">Elian</b> sube los modelos de pronóstico y la migración inicial; deja <code>POST /forecasts</code> devolviendo 201 con datos de ejemplo.</li>
+      <li><b style="color:#b45309">Jero</b> crea el scaffold Vue con router, store de sesión y pantalla de login apuntando al contrato de Gian.</li>
+      <li><b style="color:#b0244a">Matita</b> crea el layout del portal público con contenido estático y el modelo <code>News</code> en backend.</li>
+      <li><b>Todos</b> el 4/12 a la tarde: levantan el proyecto desde cero siguiendo el runbook y reportan qué falló.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plan de desarrollo · Sistema Meteorológico FCAG · Informática UNLP</span>
+    <span>Basado en <b>ESPECIFICACIONES.md</b> · 2 al 23 de diciembre de 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
