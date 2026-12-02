@@ -1,8 +1,8 @@
 import os
 from flask import Flask, jsonify
 from sqlalchemy import text
-from src.web.config import config
-from src.core.database import db
+from Admin.src.web.config import config
+from Admin.src.core.database import db
 
 
 def create_app(env=None):
