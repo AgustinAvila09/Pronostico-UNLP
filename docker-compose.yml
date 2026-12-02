@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pronostico_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: pronostico
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pronostico"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: pronostico_web
+    restart: always
+    ports:
+      - "5001:5001"
+    environment:
+      FLASK_ENV: development
+      SECRET_KEY: clave-local-desarrollo-unlp-2026
+      DATABASE_URL: postgresql://postgres:postgres_password@db:5432/pronostico
+      PORT: 5001
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -8,9 +8,10 @@ API REST desarrollada en Python con Flask y PostgreSQL para la gestión integral
 
 * **Lenguaje:** Python 3.11
 * **Framework Web:** Flask (API REST)
-* **Base de Datos:** PostgreSQL
+* **Base de Datos:** PostgreSQL 16
 * **ORM:** Flask-SQLAlchemy (`psycopg` v3)
-* **Gestor de Dependencias y Entornos:** Poetry
+* **Contenedores y Orquestación:** Docker & Docker Compose
+* **Gestor de Dependencias:** Poetry
 
 ---
 
@@ -20,6 +21,9 @@ API REST desarrollada en Python con Flask y PostgreSQL para la gestión integral
 ├── main.py                 # Punto de entrada de la aplicación
 ├── pyproject.toml          # Configuración de Poetry y dependencias
 ├── poetry.lock             # Versiones exactas de las dependencias
+├── Dockerfile              # Imagen de la aplicación Flask
+├── docker-compose.yml      # Orquestación de contenedores (web + db)
+├── .dockerignore
 ├── README.md               # Documentación e instrucciones de instalación
 ├── .env                    # Variables de entorno locales (ignorado en Git)
 ├── .env.example            # Plantilla de variables de entorno
@@ -38,57 +42,32 @@ API REST desarrollada en Python con Flask y PostgreSQL para la gestión integral
 
 ---
 
-## 🚀 Guía de Instalación y Puesta en Marcha
+## 🚀 Guía de Instalación y Puesta en Marcha (con Docker)
 
 ### 1. Requisitos previos
-Asegurate de tener instalados y funcionando en tu máquina:
 * **Git**
-* **Python 3.11**
-* **Poetry** (`pip install poetry` o instalador oficial)
-* **PostgreSQL**
+* **Docker Desktop** (Windows/Mac) o **Docker Engine** (Linux) corriendo en tu máquina.
 
 ### 2. Clonar el repositorio
 ```bash
-git clone <https://github.com/AgustinAvila09/Pronostico-UNLP>
-cd <pronostico>
+git clone https://github.com/AgustinAvila09/Pronostico-UNLP
+cd pronostico
 ```
 *(La rama por defecto del repositorio es `development`. Verificalo ejecutando `git branch`).*
 
-### 3. Instalar dependencias con Poetry
-Poetry creará automáticamente el entorno virtual e instalará todas las dependencias exactas del proyecto:
+### 3. Levantar los contenedores
+Ejecutá en la raíz del proyecto:
 ```bash
-poetry install
+docker compose up --build
 ```
+Docker se encargará automáticamente de descargar Python 3.11, instalar las dependencias de Poetry, levantar PostgreSQL 16 con la base `pronostico` creada y arrancar la API en el puerto `5001`.
 
-### 4. Crear la base de datos en PostgreSQL
-Abrí la consola de PostgreSQL (`psql -U postgres`) o pgAdmin 4 y creá la base de datos vacía:
-```sql
-CREATE DATABASE pronostico;
-```
-*(Para salir de `psql`, ejecutá `\q`).*
-
-### 5. Configurar las variables de entorno
-Creá un archivo `.env` en la raíz del proyecto tomando como base `.env.example` y completalo con tus credenciales locales de PostgreSQL:
-
-```env
-FLASK_ENV=development
-SECRET_KEY=clave-local-desarrollo-unlp-2026
-DATABASE_URL=postgresql://postgres:TU_CONTRASEÑA_LOCAL@localhost:5432/pronostico
-PORT=5001
-```
-*(Nota: Si tenés ocupado el puerto `5001`, podés cambiarlo en la variable `PORT`).*
-Cambiamos el puerto al 5001, porque el que viene por defecto 5000, lo tenemos ocupado con PS
-
-### 6. Levantar el servidor y verificar la conexión
-Ejecutá el servidor de desarrollo:
-```bash
-poetry run python main.py
-```
+### 4. Verificar que funciona
 Abrí en tu navegador o cliente HTTP:
 ```text
 http://localhost:5001/api/health
 ```
-Si todo está bien configurado, deberías recibir:
+Deberías recibir:
 ```json
 {
   "base_de_datos": "conectada",
@@ -96,6 +75,11 @@ Si todo está bien configurado, deberías recibir:
   "status": "ok"
 }
 ```
+
+### Comandos útiles de Docker
+* **Detener los contenedores:** `Ctrl + C` en la terminal y luego `docker compose down`
+* **Levantar en segundo plano (sin bloquear la terminal):** `docker compose up -d`
+* **Ver logs en tiempo real:** `docker compose logs -f web`
 
 ---
 
