@@ -1,0 +1,44 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #172b3a;
+  background: #f4f7fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.welcome {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.welcome h1 {
+  margin: 0;
+  color: #153b5b;
+}
+
+.welcome p {
+  color: #526474;
+}
+
+.welcome .eyebrow {
+  margin-bottom: 0.75rem;
+  color: #526474;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
