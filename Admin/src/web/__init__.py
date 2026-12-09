@@ -4,6 +4,7 @@ from sqlalchemy import text
 from src.core import models  # noqa: F401  (registra los modelos para Alembic)
 from src.web.config import config
 from src.core.database import db, migrate
+from src.web.commands import register_commands
 
 
 def create_app(env=None):
@@ -19,7 +20,10 @@ def create_app(env=None):
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # 3. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
+    # 3. Comandos CLI propios (flask seed-admin, etc.)
+    register_commands(app)
+
+    # 4. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
     @app.route("/api/health", methods=["GET"])
     def health_check():
         try:
