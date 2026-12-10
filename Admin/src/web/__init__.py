@@ -5,6 +5,7 @@ from src.core import models  # noqa: F401  (registra los modelos para Alembic)
 from src.web.config import config
 from src.core.database import db, migrate
 from src.web.commands import register_commands
+from src.web.news import news_api, seed_news
 
 
 def create_app(env=None):
@@ -20,10 +21,14 @@ def create_app(env=None):
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # 3. Comandos CLI propios (flask seed-admin, etc.)
-    register_commands(app)
+    # 3. Blueprints de la API
+    app.register_blueprint(news_api)
 
-    # 4. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
+    # 4. Comandos CLI propios (flask seed-admin, flask seed-news)
+    register_commands(app)
+    app.cli.add_command(seed_news)
+
+    # 5. Ruta de prueba (Health Check) para verificar API y conexión a PostgreSQL
     @app.route("/api/health", methods=["GET"])
     def health_check():
         try:

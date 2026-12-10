@@ -9,18 +9,18 @@ class User(db.Model):
     __tablename__ = "usuarios" 
 
     # Roles posibles (SRS §2.3). El público general no tiene usuario.
-    ROL_ADMIN = "ADMIN"
-    ROL_PRONOSTICADOR = "PRONOSTICADOR"
-    ROLES = (ROL_ADMIN, ROL_PRONOSTICADOR)
+    ROLE_ADMIN = "ADMIN"
+    ROLE_FORECASTER = "PRONOSTICADOR"
+    ROLES = (ROLE_ADMIN, ROLE_FORECASTER)
 
     id = db.Column(db.Integer, primary_key=True)
-    nombre = db.Column(db.String(50), nullable=False)
-    apellido = db.Column(db.String(50), nullable=False)
+    first_name = db.Column(db.String(50), nullable=False)
+    last_name = db.Column(db.String(50), nullable=False)
     # Único incluso para usuarios dados de baja (mockup #s-pronosticadores).
     email = db.Column(db.String(255), nullable=False, unique=True, index=True)
     # Nunca se guarda la clave en texto plano: sólo el hash (scrypt + salt).
     password_hash = db.Column(db.String(255), nullable=False)
-    rol = db.Column(db.String(20), nullable=False, default=ROL_PRONOSTICADOR)
+    role = db.Column(db.String(20), nullable=False, default=ROLE_FORECASTER)
     # True cuando la clave es temporal (RF 1.6 y RF 3.2): obliga a cambiarla.
     must_change_password = db.Column(
         db.Boolean, nullable=False, default=False, server_default=db.false()
@@ -40,7 +40,7 @@ class User(db.Model):
 
     __table_args__ = (
         db.CheckConstraint(
-            "rol IN ('ADMIN', 'PRONOSTICADOR')", name="ck_usuarios_rol"
+            "role IN ('ADMIN', 'PRONOSTICADOR')", name="ck_usuarios_role"
         ),
     )
 
@@ -58,18 +58,18 @@ class User(db.Model):
 
     @property
     def is_admin(self) -> bool:
-        return self.rol == self.ROL_ADMIN
+        return self.role == self.ROLE_ADMIN
 
     def to_dict(self) -> dict:
         """Datos públicos del usuario. Nunca incluye password_hash."""
         return {
             "id": self.id,
-            "nombre": self.nombre,
-            "apellido": self.apellido,
+            "first_name": self.first_name,
+            "last_name": self.last_name,
             "email": self.email,
-            "rol": self.rol,
+            "role": self.role,
             "must_change_password": self.must_change_password,
         }
 
     def __repr__(self) -> str:
-        return f"<User {self.id} {self.email} {self.rol}>"
+        return f"<User {self.id} {self.email} {self.role}>"

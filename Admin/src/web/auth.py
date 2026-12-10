@@ -91,7 +91,7 @@ def permiso_requerido(permission):
         @wraps(view)
         @login_required
         def wrapper(*args, **kwargs):
-            if not has_permission(g.user.rol, permission):
+            if not has_permission(g.user.role, permission):
                 return error_response(
                     "forbidden", "No tenés permiso para realizar esta acción.", 403
                 )

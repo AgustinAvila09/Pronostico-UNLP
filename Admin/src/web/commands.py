@@ -18,8 +18,8 @@ def register_commands(app):
         """
         email = (os.getenv("ADMIN_EMAIL") or "").strip().lower()
         password = os.getenv("ADMIN_PASSWORD") or ""
-        nombre = (os.getenv("ADMIN_NOMBRE") or "Administrador").strip()
-        apellido = (os.getenv("ADMIN_APELLIDO") or "FCAG").strip()
+        first_name = (os.getenv("ADMIN_NOMBRE") or "Administrador").strip()
+        last_name = (os.getenv("ADMIN_APELLIDO") or "FCAG").strip()
 
         if not email or not password:
             raise click.ClickException(
@@ -35,10 +35,10 @@ def register_commands(app):
             return
 
         admin = User(
-            nombre=nombre,
-            apellido=apellido,
+            first_name=first_name,
+            last_name=last_name,
             email=email,
-            rol=User.ROL_ADMIN,
+            role=User.ROLE_ADMIN,
         )
         admin.set_password(password)
         db.session.add(admin)
