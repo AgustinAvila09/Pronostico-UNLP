@@ -4,6 +4,7 @@ import click
 
 from src.core.database import db
 from src.core.models import User
+from src.core.seeds import run_all_seeds
 
 
 def register_commands(app):
@@ -44,3 +45,10 @@ def register_commands(app):
         db.session.add(admin)
         db.session.commit()
         click.echo(f"Administrador creado: {email} (id {admin.id})")
+
+    @app.cli.command("seed")
+    def seed():
+        """Carga los datos iniciales de prueba (usuarios, ciudades, etc.)."""
+        messages = run_all_seeds()
+        for msg in messages:
+            click.echo(msg)
