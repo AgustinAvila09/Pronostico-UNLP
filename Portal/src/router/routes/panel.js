@@ -1,3 +1,5 @@
+import { useNewsMocks } from '../../newsApi.js'
+
 export default [
   {
     path: '/panel',
@@ -8,6 +10,26 @@ export default [
         path: '',
         redirect: { name: 'forecasts' },
       },
+      ...(import.meta.env.DEV && useNewsMocks ? [
+        {
+          path: 'noticias',
+          name: 'panel-news',
+          component: () => import('../../views/NewsPanelListView.vue'),
+          meta: { title: 'Gestión de noticias' },
+        },
+        {
+          path: 'noticias/nueva',
+          name: 'panel-news-create',
+          component: () => import('../../views/NewsFormDemoView.vue'),
+          meta: { title: 'Crear noticia' },
+        },
+        {
+          path: 'noticias/:id/editar',
+          name: 'panel-news-edit',
+          component: () => import('../../views/NewsFormDemoView.vue'),
+          meta: { title: 'Editar noticia' },
+        },
+      ] : []),
       {
         path: 'pronosticos',
         name: 'forecasts',

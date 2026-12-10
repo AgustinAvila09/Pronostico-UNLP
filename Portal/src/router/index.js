@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useSessionStore } from '../stores/session'
 import HomeView from '../views/HomeView.vue'
+import NewsListView from '../views/NewsListView.vue'
+import NewsDetailView from '../views/NewsDetailView.vue'
+import { useNewsMocks } from '../newsApi.js'
 import authRoutes from './routes/auth'
 import accountRoutes from './routes/account'
 import panelRoutes from './routes/panel'
@@ -25,6 +28,16 @@ const router = createRouter({
       component: () => import('../views/NotFoundView.vue'),
       meta: { title: 'Página no encontrada' },
     },
+    { path: '/noticias', name: 'news', component: NewsListView },
+    { path: '/noticias/:id', name: 'news-detail', component: NewsDetailView },
+    ...(import.meta.env.DEV && useNewsMocks ? [{
+      path: '/dev/noticias/formulario/:id?',
+      name: 'news-form-demo',
+      component: () => import('../views/NewsFormDemoView.vue'),
+    }, {
+      path: '/dev/panel-noticias',
+      component: () => import('../views/NewsPanelPreviewView.vue'),
+    }] : []),
   ],
 })
 

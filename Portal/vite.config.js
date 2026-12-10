@@ -7,5 +7,8 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
+    proxy: {
+      '/api/v1/news': 'http://127.0.0.1:5001',
+    },
   },
 })
