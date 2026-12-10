@@ -2,12 +2,18 @@
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { formatNewsDate } from '../newsFixture.js'
-import { getNews, useNewsRequest } from '../newsApi.js'
+import { getNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
+import { watchDemoNews } from '../newsDrafts.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
+import NewsDemoActions from './NewsDemoActions.vue'
+import NewsRichBody from './NewsRichBody.js'
 
 const route = useRoute()
-const { data: item, loading, error } = useNewsRequest(() => route.params.id, getNews)
+const { data: item, loading, error } = useNewsRequest(
+  () => [route.params.id, useNewsMocks ? watchDemoNews() : null],
+  ([id], signal) => getNews(id, signal),
+)
 const imageIndex = ref(0)
 watch(item, () => { imageIndex.value = 0 })
 </script>
@@ -25,7 +31,11 @@ watch(item, () => { imageIndex.value = 0 })
         Última modificación por {{ item.updatedBy }} ·
         <time :datetime="item.updatedAt">{{ formatNewsDate(item.updatedAt) }}</time>
       </p>
-      <p v-for="(paragraph, index) in item.body.split(/\r?\n\s*\r?\n/)" :key="index">{{ paragraph }}</p>
+      <NewsDemoActions :item="item" />
+      <NewsRichBody v-if="useNewsMocks && item.bodyHtml" :html="item.bodyHtml" />
+      <template v-else>
+        <p v-for="(paragraph, index) in item.body.split(/\r?\n\s*\r?\n/)" :key="index">{{ paragraph }}</p>
+      </template>
       <section v-if="item.gallery.length" class="news-gallery" aria-label="Imágenes de la noticia">
         <ul v-if="item.gallery.length <= 3" class="news-gallery-row">
           <li v-for="(image, index) in item.gallery" :key="index" class="news-gallery-image">

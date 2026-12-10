@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, DateTime, Integer, JSON, String, Text
+from sqlalchemy import Boolean, DateTime, Index, Integer, JSON, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.core.database import db
@@ -19,3 +19,8 @@ class News(db.Model):
     featured: Mapped[bool] = mapped_column(Boolean, default=False)
     pinned: Mapped[bool] = mapped_column(Boolean, default=False)
     seed_key: Mapped[str | None] = mapped_column(String(60), unique=True)
+
+    __table_args__ = (
+        Index("uq_news_pinned", "pinned", unique=True,
+              postgresql_where=text("pinned"), sqlite_where=text("pinned")),
+    )

@@ -1,5 +1,6 @@
 import { ref, shallowRef, watch } from 'vue'
-import { news, summarizeNews } from './newsFixture.js'
+import { summarizeNews } from './newsFixture.js'
+import { getDemoNews } from './newsDrafts.js'
 
 export const useNewsMocks = import.meta.env.VITE_USE_MOCKS === undefined
   ? import.meta.env.DEV
@@ -26,7 +27,8 @@ function normalize(item) {
 
 export async function listNews({ page = 1, perPage = 15, filter } = {}, signal) {
   if (useNewsMocks) {
-    const matching = filter ? news.filter(item => item[filter]) : news
+    const itemsByDate = getDemoNews()
+    const matching = filter ? itemsByDate.filter(item => item[filter]) : itemsByDate
     const start = (page - 1) * perPage
     const items = matching.slice(start, start + perPage).map(item => ({
       ...item,
@@ -41,10 +43,10 @@ export async function listNews({ page = 1, perPage = 15, filter } = {}, signal) 
 }
 
 export async function getNews(id, signal) {
-  if (!/^[0-9]+$/.test(id)) return null
   if (useNewsMocks) {
-    return news.find(item => item.id === id) ?? null
+    return getDemoNews().find(item => item.id === id) ?? null
   }
+  if (!/^[0-9]+$/.test(id)) return null
   const result = await fetchNews('/' + id, signal)
   return result && normalize(result)
 }

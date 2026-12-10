@@ -1,3 +1,5 @@
+import { useNewsMocks } from '../../newsApi.js'
+
 export default [
   {
     path: '/panel',
@@ -8,7 +10,7 @@ export default [
         path: '',
         redirect: { name: 'forecasts' },
       },
-      ...(import.meta.env.DEV ? [
+      ...(import.meta.env.DEV && useNewsMocks ? [
         {
           path: 'noticias',
           name: 'panel-news',

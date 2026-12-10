@@ -1,6 +1,6 @@
-# API pública de noticias
+# API de noticias
 
-Contrato de lectura del carril Portal público + Noticias (Matita). Cubre RF 4.4 a 4.7. Las rutas son públicas y usan el prefijo `/api/v1`.
+Carril Portal público + Noticias (Matita). Las operaciones de lectura de los RF 4.4 a 4.7 son públicas y usan el prefijo `/api/v1`. La escritura se describe al final como propuesta pendiente de integración.
 
 ## GET /api/v1/news
 
@@ -49,7 +49,7 @@ Devuelve los campos de la tarjeta y agrega:
 }
 ```
 
-La lectura inicial devuelve el cuerpo como texto, con párrafos separados por líneas en blanco. El formato enriquecido y la administración de imágenes se definirán con el editor de noticias.
+La lectura actual devuelve el cuerpo como texto, con párrafos separados por líneas en blanco.
 
 El ID inexistente devuelve 404 con `{"error":"not_found","message":"La noticia no está disponible.","fields":{}}`. Los filtros o parámetros de paginación inválidos devuelven 422 con el mismo formato y el detalle por campo.
 
@@ -65,3 +65,42 @@ flask --app src.web:create_app seed-news
 Para PostgreSQL con psycopg 3, configurar `DATABASE_URL` con el esquema `postgresql+psycopg://`. El comando de carga es optativo y se vuelve a ejecutar sin duplicar las noticias de muestra.
 
 Vue usa la API con `VITE_USE_MOCKS=false` y los datos simulados con `VITE_USE_MOCKS=true` (valor por defecto para desarrollo). Reiniciar Vite después de cambiarlo.
+
+## Prueba de gestión
+
+En desarrollo con mocks, `/dev/panel-noticias` permite probar los roles de pronosticador y administrador. Los cambios de alta, edición, destacada y fija se reflejan de inmediato en el portal simulado de la misma pestaña. Al recargar se recuperan los datos originales.
+
+La gestión persistente queda pendiente de integrar la sesión y el contrato de CSRF del carril de autenticación. Según el SRS, los pronosticadores y administradores pueden destacar. Solo administración puede fijar o desfijar. La base de noticias admite una única fija y el reemplazo requiere confirmación. El borrado queda pendiente de la decisión sobre el RF 4.3.
+
+## Propuesta de escritura
+
+Pendiente de acordar con el equipo e implementar. Toda escritura requiere la sesión del panel por cookie y el mecanismo CSRF que defina Autenticación. El servidor verifica el rol y obtiene el autor o editor de la sesión. No se reciben esos datos del formulario.
+
+### POST /api/v1/news y PUT /api/v1/news/{id}
+
+Disponibles para pronosticadores y administradores. Enviar `multipart/form-data` con una parte de texto `data` que contiene JSON y los archivos en partes separadas. Ejemplo de alta:
+
+```json
+{
+  "title": "Nueva estación meteorológica",
+  "body_html": "<p>Empezamos a registrar <strong>precipitaciones</strong>.</p>",
+  "gallery": [
+    { "file": "gallery_0", "alt": "Pluviómetro en la estación" }
+  ]
+}
+```
+
+Adjuntar la portada como `cover` y el archivo de la galería como `gallery_0`. La lista `gallery` admite hasta cinco elementos y define su orden. En edición, omitir `cover` conserva la portada actual. Una imagen existente puede conservarse con `{"existing_index":0,"alt":"Pluviómetro en la estación"}`. El índice corresponde a la galería de la noticia que se edita. Una lista vacía elimina todas las imágenes adicionales de la noticia.
+
+- El servidor valida los archivos por contenido y publica la portada en **800 × 800**. Si no se usa el recortador interactivo, el recorte centrado es la alternativa acordada en el plan. Las imágenes se sirven desde el volumen de medios del equipo.
+- El validador de escritura admite JPG, PNG y WebP estáticos de hasta 10 MiB y 25 megapíxeles por archivo. Normaliza las imágenes a JPEG de 800 × 800. El título admite hasta 200 caracteres y el cuerpo enriquecido hasta 50.000 caracteres de HTML.
+- `body_html` representa el cuerpo enriquecido. El servidor debe conservar únicamente el formato admitido por el editor, sin contenido ejecutable ni atributos activos. La respuesta de detalle agregaría `body_html` saneado y conservaría `body` como texto plano para los resúmenes y las noticias ya guardadas.
+- El alta responde `201` con el detalle y publica de inmediato. Registra autor y fecha de creación, con los campos de última edición vacíos. La edición responde `200` con el detalle, conserva autor y fecha de creación y registra el editor y la fecha de edición.
+
+### PATCH /api/v1/news/{id}/featured y /pinned
+
+- `/featured` acepta `{"featured":true}` o `{"featured":false}` para pronosticadores y administradores.
+- `/pinned` acepta `{"pinned":true}` o `{"pinned":false}` solo para administradores. Si hay otra fija, fijar devuelve `409` con el ID actual en `fields.pinned_id`. Después de confirmar, el cliente reenvía `{"pinned":true,"replace_pinned_id":2}`. El servidor verifica que el ID siga siendo el de la noticia fija y cambia ambas marcas en una sola transacción.
+- Ambas rutas responden `200` con el detalle actualizado. Los errores conservan el formato `{error, message, fields}`: `401` sin sesión, `403` sin permiso, `404` para noticia inexistente y `422` para datos inválidos.
+
+`DELETE /api/v1/news/{id}` se definirá cuando el equipo acuerde la baja del RF 4.3.

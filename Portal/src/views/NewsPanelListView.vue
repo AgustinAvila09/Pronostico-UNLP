@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getDemoNews } from '../newsDrafts.js'
-import { formatNewsDate } from '../newsFixture.js'
+import { formatNewsDate, summarizeNews } from '../newsFixture.js'
 import NewsCover from './NewsCover.vue'
+import NewsDemoActions from './NewsDemoActions.vue'
 
 const items = computed(getDemoNews)
 const route = useRoute()
@@ -18,19 +19,28 @@ const pageItems = computed(() => items.value.slice((page.value - 1) * pageSize, 
 
 <template>
   <main class="news-page">
-    <h1>Gestión de noticias</h1>
-    <p class="news-intro">Datos de prueba. Los cambios se guardan en esta sesión.</p>
-    <RouterLink class="news-back" :to="{ name: 'panel-news-create' }">Crear noticia</RouterLink>
+    <header class="news-panel-toolbar">
+      <div>
+        <h1>Gestión de noticias</h1>
+        <p class="news-intro">Orden cronológico inverso · Datos de prueba</p>
+      </div>
+      <RouterLink class="news-back" :to="{ name: 'panel-news-create' }">+ Crear noticia</RouterLink>
+    </header>
     <ul class="news-grid">
       <li v-for="item in pageItems" :key="item.id" class="news-card">
         <NewsCover :src="item.cover" :featured="item.featured" :pinned="item.pinned" />
         <div class="news-card-body">
           <h2>{{ item.title }}</h2>
+          <p>{{ summarizeNews(item.body, 150) }}</p>
           <p class="news-meta">Por {{ item.author }} · {{ formatNewsDate(item.date) }}</p>
-          <RouterLink class="news-back" :to="{ name: 'panel-news-edit', params: { id: item.id }, query: { page } }">Editar</RouterLink>
+          <RouterLink class="news-outline" :to="{ name: 'panel-news-edit', params: { id: item.id }, query: { page } }">Editar</RouterLink>
+          <NewsDemoActions :item="item" />
         </div>
       </li>
     </ul>
+    <p v-if="items.length" class="news-meta">
+      Mostrando {{ (page - 1) * pageSize + 1 }}–{{ (page - 1) * pageSize + pageItems.length }} de {{ items.length }} noticias
+    </p>
     <nav v-if="lastPage > 1" class="news-pagination" aria-label="Páginas de gestión de noticias">
       <RouterLink v-if="page > 1" :to="{ name: 'panel-news', query: { page: page - 1 } }">Anterior</RouterLink>
       <RouterLink v-for="number in lastPage" :key="number"

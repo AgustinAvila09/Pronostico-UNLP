@@ -38,8 +38,8 @@ const tools = [
 
 onMounted(() => {
   if (!editor.value) return
-  if (saved) editor.value.innerHTML = saved.body
-  else editor.value.textContent = sample?.body ?? ''
+  if (saved?.bodyHtml) editor.value.innerHTML = saved.bodyHtml
+  else editor.value.textContent = saved?.body ?? sample?.body ?? ''
 })
 
 function format({ command, value }) {
@@ -110,7 +110,8 @@ function save() {
     ...original,
     id,
     title: title.value.trim(),
-    body: editor.value.innerHTML,
+    body: editor.value.innerText.trim(),
+    bodyHtml: editor.value.innerHTML,
     cover: cover.value,
     gallery: [...gallery.value],
     author: original?.author ?? editorName,
@@ -131,7 +132,11 @@ function save() {
     <p><RouterLink :to="returnRoute">{{ insidePanel ? '← Gestión de noticias' : '← Noticias públicas' }}</RouterLink></p>
     <template v-if="!editing || saved || sample">
       <h1>{{ editing ? 'Editar noticia' : 'Crear noticia' }}</h1>
-      <p class="news-intro">Formulario de prueba. Los cambios se guardan en esta sesión y no se publican.</p>
+      <p class="news-intro">
+        {{ insidePanel
+          ? 'Los cambios aparecen en el portal simulado de esta sesión.'
+          : 'Formulario de prueba. Los cambios se guardan en esta sesión.' }}
+      </p>
       <form class="news-form" @submit.prevent="save">
         <section class="news-form-card" aria-labelledby="news-content-title">
           <h2 id="news-content-title">Contenido</h2>

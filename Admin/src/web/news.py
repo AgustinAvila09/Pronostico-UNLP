@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from src.core.database import db
 from src.core.news import News
+from src.core.news_validation import summarize_news
 
 news_api = Blueprint("news", __name__, url_prefix="/api/v1/news")
 
@@ -30,11 +31,10 @@ def format_date(value):
 
 
 def serialize_card(news):
-    text = " ".join(news.body.split())
     return {
         "id": news.id,
         "title": news.title,
-        "summary": text if len(text) <= 150 else text[:149].rstrip() + "…",
+        "summary": summarize_news(news.body),
         "cover_url": news.cover_url,
         "author": news.author,
         "created_at": format_date(news.created_at),
@@ -126,6 +126,7 @@ def seed_news():
     fixed_sample = existing.get(fixed_key)
     if fixed_sample is not None and fixed_sample.cover_url == station_cover:
         fixed_sample.cover_url = fixed_cover
+    has_pinned = db.session.scalar(select(News.id).where(News.pinned.is_(True)).limit(1)) is not None
     for index in range(1, 17):
         key = f"{prefix}-{index}"
         if key in existing:
@@ -140,7 +141,7 @@ def seed_news():
             author="Grupo de Pronóstico",
             created_at=datetime(2026, 12, 8, 12, tzinfo=timezone.utc) - timedelta(days=index - 1),
             featured=index in (1, 3),
-            pinned=index == 2,
+            pinned=key == fixed_key and not has_pinned,
         ))
     db.session.commit()
     click.echo(f"Noticias de muestra agregadas: {len(keys - existing.keys())}")

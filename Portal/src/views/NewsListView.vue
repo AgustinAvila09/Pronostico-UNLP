@@ -3,8 +3,10 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { formatNewsDate } from '../newsFixture.js'
 import { listNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
+import { watchDemoNews } from '../newsDrafts.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
+import NewsDemoActions from './NewsDemoActions.vue'
 
 const route = useRoute()
 const page = computed(() => {
@@ -13,7 +15,10 @@ const page = computed(() => {
     ? requested
     : 1
 })
-const { data, loading, error } = useNewsRequest(page, (page, signal) => listNews({ page }, signal))
+const { data, loading, error } = useNewsRequest(
+  () => [page.value, useNewsMocks ? watchDemoNews() : null],
+  ([page], signal) => listNews({ page }, signal),
+)
 const lastPage = computed(() => Math.max(1, Math.ceil((data.value?.total ?? 0) / 15)))
 const pageNumbers = computed(() => {
   const center = Math.min(page.value, lastPage.value)
@@ -49,6 +54,7 @@ const pageNumbers = computed(() => {
             Por {{ item.author }}<br />
             <time :datetime="item.date">{{ formatNewsDate(item.date) }}</time>
           </p>
+          <NewsDemoActions :item="item" />
         </div>
       </li>
     </ul>

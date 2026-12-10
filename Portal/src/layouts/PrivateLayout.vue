@@ -1,5 +1,7 @@
 <script setup>
-const showNews = import.meta.env.DEV
+import { useNewsMocks } from '../newsApi.js'
+
+const showNews = import.meta.env.DEV && useNewsMocks
 </script>
 
 <template>
