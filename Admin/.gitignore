@@ -11,3 +11,5 @@ __pycache__/
 # IDEs
 .vscode/
 .idea/
+# Cookies de pruebas con curl
+cookies.txt

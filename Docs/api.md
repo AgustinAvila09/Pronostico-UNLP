@@ -104,3 +104,58 @@ Adjuntar la portada como `cover` y el archivo de la galería como `gallery_0`. L
 - Ambas rutas responden `200` con el detalle actualizado. Los errores conservan el formato `{error, message, fields}`: `401` sin sesión, `403` sin permiso, `404` para noticia inexistente y `422` para datos inválidos.
 
 `DELETE /api/v1/news/{id}` se definirá cuando el equipo acuerde la baja del RF 4.3.
+
+# API de autenticación
+
+Carril Auth & Administración (Gian). RF 1.1 y 1.2. Implementado en `Admin/src/web/api/auth.py`.
+
+## Convenciones de sesión
+
+- Sesión de Flask en la cookie `pronostico_session` (`HttpOnly`, `SameSite=Lax`, `Secure` sólo en producción). El navegador la envía sola; el front no la lee ni la guarda.
+- La sesión vence tras **2 h sin actividad**. Al vencer, cualquier ruta privada responde `401` y el front debe volver al login.
+- **CSRF:** el login y `GET /auth/me` devuelven `csrf_token`. El front lo guarda en memoria (Pinia, nunca en `localStorage`) y lo envía en el header `X-CSRF-Token` en todo `POST`, `PUT`, `PATCH` y `DELETE` de rutas privadas. Si falta o no coincide: `403 csrf_failed`. Tras recargar la página, se recupera con `GET /auth/me`.
+- En el backend, la sesión guarda `usuario_id` y `csrf_token` (claves acordadas con el carril de Pronósticos).
+- Rutas privadas: decorador `@login_required` (sólo sesión) o `@permiso_requerido("modulo_accion")` (sesión + permiso del rol), definidos en `Admin/src/web/auth.py`. Permisos por rol en `Admin/src/core/permissions.py` (SRS §2.3).
+- Usuario con contraseña temporal (`must_change_password: true`): sólo puede usar `/auth/me`, `/auth/logout` y el cambio de contraseña; el resto responde `403 password_change_required`.
+- Usuario dado de baja: su sesión deja de valer en la siguiente request (`401`).
+
+Errores comunes de rutas privadas: `401 unauthorized` (sin sesión), `403 csrf_failed`, `403 forbidden` (rol sin permiso), `403 password_change_required`.
+
+## POST /api/v1/auth/login
+
+Público.
+
+```json
+{ "email": "admin@fcaglp.unlp.edu.ar", "password": "..." }
+```
+
+- El email se compara sin distinguir mayúsculas ni espacios al inicio o al final.
+- `200`: datos del usuario y `csrf_token` (ver `GET /auth/me`). Setea la cookie de sesión.
+- `422 validation_error`: falta `email` o `password`, con detalle en `fields`.
+- `401 invalid_credentials`: email inexistente, contraseña incorrecta o usuario dado de baja. El mensaje es siempre el mismo para no revelar qué emails existen.
+
+## POST /api/v1/auth/logout
+
+Autenticado. Requiere `X-CSRF-Token`.
+
+- `204`: sesión cerrada (la cookie se borra).
+- `401` sin sesión · `403 csrf_failed`.
+
+## GET /api/v1/auth/me
+
+Autenticado. El front lo llama al arrancar para saber si hay sesión y qué rol tiene.
+
+```json
+{
+  "id": 1,
+  "first_name": "Administrador",
+  "last_name": "FCAG",
+  "email": "admin@fcaglp.unlp.edu.ar",
+  "role": "ADMIN",
+  "must_change_password": false,
+  "csrf_token": "agUJip2HNNH74_z3cTDpnivAmMoLyjZEMgaUFFjlQdU"
+}
+```
+
+- `role`: `ADMIN` o `PRONOSTICADOR`.
+- `401` sin sesión.
