@@ -1,16 +1,20 @@
-<script>
-const drafts = new Map()
-</script>
-
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { newsDrafts } from '../newsDrafts.js'
 import { news } from '../newsFixture.js'
+import { useSessionStore } from '../stores/session.js'
 
 const route = useRoute()
+const router = useRouter()
+const session = useSessionStore()
+const insidePanel = route.name !== 'news-form-demo'
+const returnRoute = insidePanel
+  ? { name: 'panel-news', query: { page: route.query.page } }
+  : { name: 'news' }
 const demoId = route.params.id || 'new'
 const sample = news.find(item => item.id === demoId)
-const saved = drafts.get(demoId)
+const saved = newsDrafts.get(demoId)
 const editing = demoId !== 'new'
 const editor = ref(null)
 const title = ref(saved?.title ?? sample?.title ?? '')
@@ -98,20 +102,34 @@ function save() {
     formError.value = 'Completá el título, el cuerpo y la portada.'
     return
   }
-  drafts.set(demoId, {
+  const original = saved ?? sample
+  const id = !editing && insidePanel ? crypto.randomUUID() : demoId
+  const now = new Date().toISOString()
+  const editorName = session.user?.name ?? 'Pronosticador de prueba'
+  newsDrafts.set(id, {
+    ...original,
+    id,
     title: title.value.trim(),
     body: editor.value.innerHTML,
     cover: cover.value,
     gallery: [...gallery.value],
+    author: original?.author ?? editorName,
+    date: original?.date ?? now,
+    updatedAt: editing ? now : null,
+    updatedBy: editing ? editorName : null,
   })
+  if (insidePanel) {
+    router.push(returnRoute)
+    return
+  }
   status.value = 'Cambios guardados en esta sesión de prueba.'
 }
 </script>
 
 <template>
   <main class="news-page news-form-page">
-    <p><RouterLink :to="{ name: 'news' }">← Noticias públicas</RouterLink></p>
-    <template v-if="!editing || sample">
+    <p><RouterLink :to="returnRoute">{{ insidePanel ? '← Gestión de noticias' : '← Noticias públicas' }}</RouterLink></p>
+    <template v-if="!editing || saved || sample">
       <h1>{{ editing ? 'Editar noticia' : 'Crear noticia' }}</h1>
       <p class="news-intro">Formulario de prueba. Los cambios se guardan en esta sesión y no se publican.</p>
       <form class="news-form" @submit.prevent="save">
@@ -159,7 +177,7 @@ function save() {
         <p v-if="formError" role="alert">{{ formError }}</p>
         <p v-if="status" role="status">{{ status }}</p>
         <div class="news-form-actions">
-          <RouterLink :to="{ name: 'news' }">Cancelar</RouterLink>
+          <RouterLink :to="returnRoute">Cancelar</RouterLink>
           <button class="news-back" type="submit" :disabled="busy">
             {{ editing ? 'Guardar cambios de prueba' : 'Guardar noticia de prueba' }}
           </button>
