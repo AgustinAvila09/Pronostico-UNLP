@@ -6,7 +6,7 @@ from src.web.config import config
 from src.core.database import db, migrate
 from src.web.api.auth import auth_bp
 from src.web.commands import register_commands
-from src.web.news import news_api, seed_news
+from src.web.news import news_api, news_media, seed_news
 from src.web.errors import register_error_handlers
 
 
@@ -27,6 +27,7 @@ def create_app(env=None):
     register_error_handlers(app)
     app.register_blueprint(auth_bp, url_prefix="/api/v1")
     app.register_blueprint(news_api)
+    app.register_blueprint(news_media)
 
     # 4. Comandos CLI propios (flask seed-admin, flask seed-news)
     register_commands(app)

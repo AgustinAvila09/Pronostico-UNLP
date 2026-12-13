@@ -9,6 +9,8 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api/v1/news': 'http://127.0.0.1:5001',
+      '/api/v1/auth': 'http://127.0.0.1:5001',
+      '/media/news': 'http://127.0.0.1:5001',
     },
   },
 })

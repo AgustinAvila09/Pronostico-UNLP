@@ -542,6 +542,11 @@ body {
   background: #a12635;
 }
 
+.news-page .news-confirm-positive {
+  border-color: #216a42;
+  background: #216a42;
+}
+
 .news-form-thumbs img {
   width: 6rem;
 }
