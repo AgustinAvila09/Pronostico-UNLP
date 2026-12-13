@@ -6,7 +6,7 @@ import { listNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
 import { watchDemoNews } from '../newsDrafts.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
-import NewsDemoActions from './NewsDemoActions.vue'
+import NewsActions from './NewsActions.vue'
 
 const route = useRoute()
 const page = computed(() => {
@@ -15,7 +15,7 @@ const page = computed(() => {
     ? requested
     : 1
 })
-const { data, loading, error } = useNewsRequest(
+const { data, loading, error, reload } = useNewsRequest(
   () => [page.value, useNewsMocks ? watchDemoNews() : null],
   ([page], signal) => listNews({ page }, signal),
 )
@@ -54,7 +54,7 @@ const pageNumbers = computed(() => {
             Por {{ item.author }}<br />
             <time :datetime="item.date">{{ formatNewsDate(item.date) }}</time>
           </p>
-          <NewsDemoActions :item="item" />
+          <NewsActions :item="item" @changed="reload" />
         </div>
       </li>
     </ul>

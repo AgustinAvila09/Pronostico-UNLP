@@ -10,6 +10,7 @@ class News(db.Model):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
     body: Mapped[str] = mapped_column(Text)
+    body_html: Mapped[str | None] = mapped_column(Text)
     cover_url: Mapped[str] = mapped_column(String(500))
     gallery: Mapped[list] = mapped_column(JSON, default=list)
     author: Mapped[str] = mapped_column(String(200))

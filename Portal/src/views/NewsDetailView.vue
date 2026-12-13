@@ -6,11 +6,11 @@ import { getNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
 import { watchDemoNews } from '../newsDrafts.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
-import NewsDemoActions from './NewsDemoActions.vue'
+import NewsActions from './NewsActions.vue'
 import NewsRichBody from './NewsRichBody.js'
 
 const route = useRoute()
-const { data: item, loading, error } = useNewsRequest(
+const { data: item, loading, error, reload } = useNewsRequest(
   () => [route.params.id, useNewsMocks ? watchDemoNews() : null],
   ([id], signal) => getNews(id, signal),
 )
@@ -31,8 +31,8 @@ watch(item, () => { imageIndex.value = 0 })
         Última modificación por {{ item.updatedBy }} ·
         <time :datetime="item.updatedAt">{{ formatNewsDate(item.updatedAt) }}</time>
       </p>
-      <NewsDemoActions :item="item" />
-      <NewsRichBody v-if="useNewsMocks && item.bodyHtml" :html="item.bodyHtml" />
+      <NewsActions :item="item" @changed="reload" />
+      <NewsRichBody v-if="item.bodyHtml" :html="item.bodyHtml" />
       <template v-else>
         <p v-for="(paragraph, index) in item.body.split(/\r?\n\s*\r?\n/)" :key="index">{{ paragraph }}</p>
       </template>

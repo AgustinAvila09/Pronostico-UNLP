@@ -1,5 +1,6 @@
 # Entornos y secretos
 .env
+/instance/media/news/
 .venv/
 venv/
 

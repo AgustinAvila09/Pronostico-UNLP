@@ -13,11 +13,58 @@ async function fetchNews(path, signal) {
   return response.json()
 }
 
+export async function saveNews({ id, title, bodyHtml, coverFile, gallery, csrfToken }) {
+  const form = new FormData()
+  if (coverFile) form.append('cover', coverFile)
+  const images = gallery.map((image, index) => {
+    if (!image.file) return { existing_index: image.existingIndex, alt: image.alt }
+    const part = `gallery_${index}`
+    form.append(part, image.file)
+    return { file: part, alt: image.alt }
+  })
+  form.append('data', JSON.stringify({ title, body_html: bodyHtml, gallery: images }))
+  const response = await fetch(id ? `/api/v1/news/${encodeURIComponent(id)}` : '/api/v1/news', {
+    method: id ? 'PUT' : 'POST',
+    credentials: 'include',
+    headers: { 'X-CSRF-Token': csrfToken ?? '' },
+    body: form,
+  })
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    const error = new Error(payload?.message ?? 'No pudimos guardar la noticia.')
+    error.fields = payload?.fields ?? {}
+    throw error
+  }
+}
+
+export async function changeNews(id, action, csrfToken, payload) {
+  const path = `/api/v1/news/${encodeURIComponent(id)}`
+  const deleting = action === 'delete'
+  const response = await fetch(deleting ? path : `${path}/${action}`, {
+    method: deleting ? 'DELETE' : 'PATCH',
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': csrfToken ?? '',
+      ...(deleting ? {} : { 'Content-Type': 'application/json' }),
+    },
+    body: deleting ? undefined : JSON.stringify(payload),
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    if (response.status === 409 && result?.error === 'pinned_conflict') {
+      return { conflict: result.fields }
+    }
+    throw new Error(result?.message ?? 'No pudimos actualizar la noticia.')
+  }
+  return {}
+}
+
 function normalize(item) {
   return {
     ...item,
     id: String(item.id),
     cover: item.cover_url,
+    bodyHtml: item.body_html,
     date: item.created_at,
     gallery: item.gallery ?? [],
     updatedBy: item.updated_by,
@@ -68,8 +115,9 @@ export function useNewsRequest(source, load) {
   const data = shallowRef(null)
   const loading = ref(true)
   const error = ref(false)
+  const revision = ref(0)
 
-  watch(source, async (value, previous, onCleanup) => {
+  watch([source, revision], async ([value], previous, onCleanup) => {
     const controller = new AbortController()
     onCleanup(() => controller.abort())
     data.value = null
@@ -85,5 +133,5 @@ export function useNewsRequest(source, load) {
     }
   }, { immediate: true })
 
-  return { data, loading, error }
+  return { data, loading, error, reload: () => { revision.value++ } }
 }

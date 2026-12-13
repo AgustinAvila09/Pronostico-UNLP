@@ -33,7 +33,7 @@ const router = createRouter({
     ...(import.meta.env.DEV && useNewsMocks ? [{
       path: '/dev/noticias/formulario/:id?',
       name: 'news-form-demo',
-      component: () => import('../views/NewsFormDemoView.vue'),
+      component: () => import('../views/NewsFormView.vue'),
     }, {
       path: '/dev/panel-noticias',
       component: () => import('../views/NewsPanelPreviewView.vue'),
