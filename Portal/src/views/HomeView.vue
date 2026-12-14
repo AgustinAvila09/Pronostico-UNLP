@@ -1,11 +1,32 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { summarizeNews } from '../newsFixture.js'
-import { getHomeNews, useNewsRequest } from '../newsApi.js'
+import { getHomeNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
+import PortalFooter from './PortalFooter.vue'
+import ForecastPlate from './ForecastPlate.vue'
+import ForecastCityMap from './ForecastCityMap.vue'
+import { forecastCities, sampleForecasts } from '../forecastFixture.js'
+
+const sampleContact = {
+  email: 'contacto@fcaglp.unlp.edu.ar',
+  instagramUrl: 'https://www.instagram.com/grupopronostico.unlp',
+  youtubeUrl: 'https://www.youtube.com/@grupopronosticounlp',
+}
+
+const selectedCity = ref(forecastCities[0].id)
+const city = computed(() => forecastCities.find(option => option.id === selectedCity.value))
+const forecast = computed(() => sampleForecasts[selectedCity.value])
 
 const { data, loading, error } = useNewsRequest(() => true, (_, signal) => getHomeNews(signal))
+const route = useRoute()
+watch([() => route.hash, loading], ([hash, pending]) => {
+  if (hash === '#institucional' && !pending) {
+    document.getElementById('institucional')?.scrollIntoView()
+  }
+}, { flush: 'post' })
 const featured = computed(() => data.value?.featured ?? [])
 const pinned = computed(() => data.value?.pinned)
 const index = ref(0)
@@ -31,7 +52,20 @@ onUnmounted(() => window.clearInterval(timer))
   <main class="news-page">
     <section aria-labelledby="forecasts-title">
       <h1 id="forecasts-title">Pronósticos</h1>
-      <p class="news-intro">Todavía no hay placas de pronóstico disponibles.</p>
+      <div v-if="useNewsMocks" class="forecast-layout">
+        <div class="forecast-city-card">
+          <div class="forecast-city-selector">
+            <label for="forecast-city"><span aria-hidden="true">📍</span> Ciudad</label>
+            <select id="forecast-city" v-model="selectedCity">
+              <option v-for="option in forecastCities" :key="option.id" :value="option.id">{{ option.name }}</option>
+            </select>
+          </div>
+          <ForecastCityMap v-if="city" :city="city" />
+        </div>
+        <ForecastPlate v-if="forecast && city" :city-name="city.name" :forecast="forecast" />
+        <p v-else-if="city" class="news-intro" role="status">No hay un pronóstico disponible para {{ city.name }}.</p>
+      </div>
+      <p v-else class="news-intro">Todavía no hay placas de pronóstico disponibles.</p>
     </section>
     <p v-if="loading" role="status">Cargando noticias…</p>
     <p v-else-if="error" role="alert">No pudimos cargar las noticias del inicio.</p>
@@ -53,7 +87,7 @@ onUnmounted(() => window.clearInterval(timer))
         <div class="news-card-body">
           <h3>{{ active.title }}</h3>
           <p>{{ summarizeNews(active.summary, 70) }}</p>
-          <span class="news-back">Leer más →</span>
+          <span class="news-back">Leer más</span>
         </div>
       </RouterLink>
       <div v-if="featured.length > 1" class="home-featured-dots" role="group" aria-label="Elegir noticia destacada">
@@ -76,6 +110,6 @@ onUnmounted(() => window.clearInterval(timer))
         </div>
       </RouterLink>
     </section>
-    <RouterLink class="news-back" :to="{ name: 'news' }">Ver todas las noticias</RouterLink>
   </main>
+  <PortalFooter v-bind="useNewsMocks ? sampleContact : {}" />
 </template>

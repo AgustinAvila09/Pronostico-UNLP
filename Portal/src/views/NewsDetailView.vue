@@ -72,7 +72,7 @@ watch(item, () => { imageIndex.value = 0 })
         </div>
       </section>
       <p v-if="item.closing"><strong>Observaciones meteorológicas.</strong> {{ item.closing }}</p>
-      <RouterLink class="news-back" :to="{ name: 'news', query: { page: route.query.page } }">← Volver a noticias</RouterLink>
+      <RouterLink class="news-back" :to="{ name: 'news', query: { page: route.query.page } }">Volver a noticias</RouterLink>
     </article>
     <section v-else class="news-unavailable">
       <h1>La noticia no está disponible</h1>

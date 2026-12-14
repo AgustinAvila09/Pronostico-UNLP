@@ -180,7 +180,7 @@ async function save() {
 
 <template>
   <main class="news-page news-form-page">
-    <p><RouterLink class="news-back" :to="returnRoute">{{ insidePanel ? '← Gestión de noticias' : '← Noticias públicas' }}</RouterLink></p>
+    <p><RouterLink class="news-back" :to="returnRoute">{{ insidePanel ? '← Gestión de noticias' : 'Noticias públicas' }}</RouterLink></p>
     <p v-if="loading" role="status">Cargando noticia…</p>
     <p v-else-if="loadError" role="alert">No pudimos cargar la noticia.</p>
     <template v-else-if="!editing || original">
@@ -243,7 +243,7 @@ async function save() {
         <div class="news-form-actions">
           <RouterLink v-if="!saving" class="news-back" :to="returnRoute">Cancelar</RouterLink>
           <button class="news-back" type="submit" :disabled="busy || saving">
-            {{ editing ? 'Guardar' : (simulated ? 'Guardar noticia de prueba' : 'Publicar noticia') }}
+            {{ editing ? 'Guardar' : (simulated ? 'Guardar noticia' : 'Publicar noticia') }}
           </button>
         </div>
       </form>
