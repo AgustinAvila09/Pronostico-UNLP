@@ -20,7 +20,7 @@ export default [
         path: 'institucional',
         name: 'admin-institutional',
         component: () => import('../../views/admin/InstitutionalView.vue'),
-        meta: { title: 'Datos institucionales' },
+        meta: { requiresAuth: true, requiresAdmin: false, title: 'Datos institucionales' },
       },
     ],
   },
