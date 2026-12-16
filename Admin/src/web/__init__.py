@@ -5,6 +5,8 @@ from src.core import models  # noqa: F401  (registra los modelos para Alembic)
 from src.web.config import config
 from src.core.database import db, migrate
 from src.web.api.auth import auth_bp
+from src.web.api.cities import cities_bp
+from src.web.api.forecasts import forecasts_bp
 from src.web.commands import register_commands
 from src.web.news import news_api, news_media, seed_news
 from src.web.errors import register_error_handlers
@@ -26,6 +28,8 @@ def create_app(env=None):
     # 3. Errores con formato uniforme y blueprints de la API
     register_error_handlers(app)
     app.register_blueprint(auth_bp, url_prefix="/api/v1")
+    app.register_blueprint(cities_bp, url_prefix="/api/v1")
+    app.register_blueprint(forecasts_bp, url_prefix="/api/v1")
     app.register_blueprint(news_api)
     app.register_blueprint(news_media)
 
