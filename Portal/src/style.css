@@ -1705,6 +1705,407 @@ body {
   overflow-x: auto;
 }
 
+.forecast-form-page {
+  max-width: 76rem;
+}
+
+.wizard-live-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.125rem;
+}
+
+.wizard-live-preview {
+  position: sticky;
+  top: 0.875rem;
+  min-width: 0;
+}
+
+.wizard-live-preview .lp-head {
+  margin-bottom: 0.625rem;
+}
+
+.wizard-live-preview .lp-head h2 {
+  margin: 0 0 0.25rem;
+  color: #153b5b;
+  font-size: 0.8125rem;
+  letter-spacing: 0.0625rem;
+  text-transform: uppercase;
+}
+
+.wizard-live-preview .lp-head p {
+  margin: 0;
+  color: #74879a;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.forecast-live-plate {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid #dce5ed;
+  border-radius: 0.875rem;
+  background: white;
+}
+
+.wizard-live-layout .forecast-form-general {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.forecast-live-plate .forecast-wind-arrow:empty {
+  visibility: hidden;
+}
+
+.forecast-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.forecast-step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: #526474;
+  font-size: 0.875rem;
+}
+
+.forecast-step-nav ol {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forecast-step-nav button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #cbd8e3;
+  border-radius: 50%;
+  color: #153b5b;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.forecast-step-nav button[aria-current="step"] {
+  border-color: #153b5b;
+  color: white;
+  background: #153b5b;
+}
+
+.forecast-step-nav button:disabled:not([aria-current="step"]) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.forecast-form-section,
+.forecast-day-section,
+.forecast-form-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #dce5ed;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.forecast-form-section h2 {
+  margin: 0 0 0.75rem;
+  color: #153b5b;
+  font-size: 1.125rem;
+}
+
+.forecast-form-section > p {
+  color: #526474;
+  font-size: 0.875rem;
+}
+
+.forecast-form-general {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.forecast-form label {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  color: #172b3a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.forecast-form input,
+.forecast-form select,
+.forecast-form textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #aebdc9;
+  border-radius: 0.375rem;
+  color: #172b3a;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+}
+
+.forecast-form input:focus,
+.forecast-form select:focus,
+.forecast-form textarea:focus {
+  border-color: #153b5b;
+  outline: 3px solid rgb(21 59 91 / 16%);
+}
+
+.forecast-form input:disabled,
+.forecast-form select:disabled,
+.forecast-form textarea:disabled {
+  color: #526474;
+  background: #f4f7fa;
+}
+
+.forecast-form-description {
+  margin-top: 1rem;
+}
+
+.forecast-form-description span {
+  color: #7b8fa2;
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-align: right;
+}
+
+.forecast-temperature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.forecast-form-card {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.forecast-form-card legend,
+.forecast-day-section legend {
+  padding: 0 0.35rem;
+  color: #153b5b;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.forecast-day-section {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.forecast-day-temperatures {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-block: 1rem;
+}
+
+.forecast-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.forecast-slot-card {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.forecast-slot-card legend {
+  grid-column: 1 / -1;
+}
+
+.forecast-form-hint {
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+}
+
+.forecast-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.forecast-form-actions button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #216a42;
+  border-radius: 0.375rem;
+  color: white;
+  background: #216a42;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.forecast-form-actions button:hover:not(:disabled) {
+  background: #185233;
+}
+
+.forecast-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.forecast-secondary-button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #9bb2c6;
+  border-radius: 0.375rem;
+  color: #153b5b;
+  background: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.forecast-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.forecast-review-general {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.forecast-review-general div,
+.forecast-review-day {
+  padding: 0.875rem;
+  border: 1px solid #dce5ed;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+}
+
+.forecast-review-general dt {
+  color: #526474;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.forecast-review-general dd {
+  margin: 0.25rem 0 0;
+}
+
+.forecast-review-day {
+  margin-top: 0.75rem;
+}
+
+.forecast-review-day h3 {
+  margin: 0 0 0.5rem;
+  color: #153b5b;
+}
+
+.forecast-review-day p {
+  margin: 0.25rem 0;
+}
+
+.forecast-review-day ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.forecast-form-retry {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #153b5b;
+  border-radius: 0.375rem;
+  color: #153b5b;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.forecast-form-message,
+.forecast-form-field-errors,
+.forecast-form-warnings {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #dce5ed;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.forecast-form-error,
+.forecast-form-field-errors {
+  border-color: #e4a6ac;
+  color: #8f1d2c;
+  background: #fff0f2;
+}
+
+.forecast-form-success {
+  border-color: #9ac9ac;
+  color: #175c35;
+  background: #eaf5ed;
+}
+
+.forecast-form-warnings {
+  border-color: #e6c982;
+  color: #76500b;
+  background: #fff8e7;
+}
+
+.forecast-form-field-errors,
+.forecast-form-warnings {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 2rem;
+}
+
+.forecast-form-field-errors li,
+.forecast-form-warnings li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 58rem) {
+  .wizard-live-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wizard-live-preview {
+    position: static;
+  }
+
+  .forecast-temperature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .forecast-form-general,
+  .forecast-temperature-grid,
+  .forecast-slot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-review-general {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-slot-card {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-slot-card legend {
+    grid-column: auto;
+  }
+}
+
 /* Ancho fijo: el JPG sale igual desde cualquier pantalla. */
 .forecast-export {
   width: 50rem;

@@ -1,24 +1,33 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
-import { listMockForecasts } from '../../forecasts/forecastListMock'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { deleteForecast, listForecasts } from '../../forecasts/forecastPanelApi.js'
+import { useNewsMocks } from '../../newsApi.js'
+import { useSessionStore } from '../../stores/session.js'
 
 const forecasts = ref([])
+const total = ref(0)
 const loading = ref(true)
 const error = ref('')
+const deleteError = ref('')
 const selectedForecast = ref(null)
+const deleting = ref(false)
 const page = ref(1)
 const pageSize = 4
+const session = useSessionStore()
+let requestController
 
 const sortedForecasts = computed(() => [...forecasts.value].sort(
   (first, second) => Date.parse(second.publicationAt) - Date.parse(first.publicationAt),
 ))
-const totalPages = computed(() => Math.max(1, Math.ceil(sortedForecasts.value.length / pageSize)))
-const visibleForecasts = computed(() => {
-  const start = (page.value - 1) * pageSize
-  return sortedForecasts.value.slice(start, start + pageSize)
+const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize)))
+const visibleForecasts = computed(() => sortedForecasts.value)
+const firstVisible = computed(() => total.value ? (page.value - 1) * pageSize + 1 : 0)
+const lastVisible = computed(() => Math.min(page.value * pageSize, total.value))
+const pageNumbers = computed(() => {
+  const start = Math.max(1, Math.min(page.value - 2, pageCount.value - 4))
+  const end = Math.min(pageCount.value, start + 4)
+  return Array.from({ length: end - start + 1 }, (_, index) => start + index)
 })
-const firstVisible = computed(() => sortedForecasts.value.length ? (page.value - 1) * pageSize + 1 : 0)
-const lastVisible = computed(() => Math.min(page.value * pageSize, sortedForecasts.value.length))
 
 const publicationDateFormatter = new Intl.DateTimeFormat('es-AR', {
   day: '2-digit',
@@ -54,27 +63,56 @@ function formatCreationDate(value) {
 }
 
 async function loadForecasts() {
+  requestController?.abort()
+  requestController = new AbortController()
+  const { signal } = requestController
   loading.value = true
   error.value = ''
 
   try {
-    forecasts.value = await listMockForecasts()
-  } catch {
-    error.value = 'No pudimos cargar los pronósticos. Intentá nuevamente.'
+    const result = await listForecasts({ page: page.value, perPage: pageSize }, signal)
+    if (signal.aborted) return
+    forecasts.value = result.items
+    total.value = result.total
+    if (page.value > pageCount.value) {
+      page.value = pageCount.value
+      return
+    }
+  } catch (failure) {
+    if (!signal.aborted) {
+      error.value = failure.message || 'No pudimos cargar los pronósticos. Intentá nuevamente.'
+    }
   } finally {
-    loading.value = false
+    if (!signal.aborted) loading.value = false
   }
 }
 
-function removeMockForecast() {
-  if (!selectedForecast.value) return
+async function confirmDelete() {
+  if (!selectedForecast.value || deleting.value) return
 
-  forecasts.value = forecasts.value.filter(({ id }) => id !== selectedForecast.value.id)
-  selectedForecast.value = null
-  if (page.value > totalPages.value) page.value = totalPages.value
+  deleting.value = true
+  deleteError.value = ''
+  try {
+    await deleteForecast(selectedForecast.value.id, session.csrfToken)
+    if (useNewsMocks) {
+      forecasts.value = forecasts.value.filter(({ id }) => id !== selectedForecast.value.id)
+      total.value = Math.max(0, total.value - 1)
+      if (page.value > pageCount.value) page.value = pageCount.value
+    } else {
+      total.value = Math.max(0, total.value - 1)
+      if (page.value > pageCount.value) page.value = pageCount.value
+      else await loadForecasts()
+    }
+    selectedForecast.value = null
+  } catch (failure) {
+    deleteError.value = failure.message || 'No pudimos eliminar el pronóstico. Intentá nuevamente.'
+  } finally {
+    deleting.value = false
+  }
 }
 
-onMounted(loadForecasts)
+watch(page, loadForecasts, { immediate: true })
+onBeforeUnmount(() => requestController?.abort())
 </script>
 
 <template>
@@ -102,7 +140,7 @@ onMounted(loadForecasts)
       Todavía no hay pronósticos cargados.
     </div>
 
-    <template v-else>
+    <template v-else-if="visibleForecasts.length">
       <div class="forecast-table-wrap">
         <table class="forecast-table">
           <thead>
@@ -132,31 +170,58 @@ onMounted(loadForecasts)
               <td data-label="Acciones">
                 <div class="forecast-row-actions">
                   <RouterLink
+                    v-if="!useNewsMocks"
                     class="forecast-action forecast-action-muted"
                     :to="{ name: 'forecast-preview', params: { id: forecast.id } }"
                   >
                     Previsualizar
                   </RouterLink>
+                  <button
+                    v-else
+                    class="forecast-action forecast-action-muted"
+                    type="button"
+                    disabled
+                    title="Disponible cuando VITE_USE_MOCKS=false."
+                  >
+                    Previsualizar
+                  </button>
                   <RouterLink
-                    v-if="!forecast.published"
+                    v-if="!useNewsMocks && !forecast.published"
                     class="forecast-action"
                     :to="{ name: 'forecast-edit', params: { id: forecast.id } }"
                   >
                     Editar
                   </RouterLink>
                   <button
-                    v-if="!forecast.published"
+                    v-else-if="useNewsMocks && !forecast.published"
+                    class="forecast-action"
+                    type="button"
+                    disabled
+                    title="Disponible cuando VITE_USE_MOCKS=false."
+                  >
+                    Editar
+                  </button>
+                  <button
                     class="forecast-action forecast-action-danger"
                     type="button"
                     @click="selectedForecast = forecast"
                   >
                     Eliminar
                   </button>
+                  <RouterLink
+                    v-if="!useNewsMocks"
+                    class="forecast-action"
+                    :to="{ name: 'forecast-preview', params: { id: forecast.id } }"
+                    title="Abrí la previsualización para descargar las placas JPG."
+                  >
+                    Descargar JPGs
+                  </RouterLink>
                   <button
+                    v-else
                     class="forecast-action"
                     type="button"
                     disabled
-                    title="La descarga se habilitará al integrar la generación de placas."
+                    title="Disponible cuando VITE_USE_MOCKS=false."
                   >
                     Descargar JPGs
                   </button>
@@ -168,10 +233,34 @@ onMounted(loadForecasts)
       </div>
 
       <footer class="forecast-list-footer">
-        <span>Mostrando {{ firstVisible }}–{{ lastVisible }} de {{ sortedForecasts.length }} pronósticos</span>
+        <span>Mostrando {{ firstVisible }}–{{ lastVisible }} de {{ total }} pronósticos</span>
         <nav class="forecast-pagination" aria-label="Paginación de pronósticos">
-          <button type="button" aria-current="page" disabled>{{ page }}</button>
-          <button type="button" aria-label="Página siguiente" disabled>›</button>
+          <button
+            type="button"
+            aria-label="Página anterior"
+            :disabled="page <= 1 || loading"
+            @click="page -= 1"
+          >
+            ‹
+          </button>
+          <button
+            v-for="number in pageNumbers"
+            :key="number"
+            type="button"
+            :aria-current="number === page ? 'page' : undefined"
+            :disabled="loading"
+            @click="page = number"
+          >
+            {{ number }}
+          </button>
+          <button
+            type="button"
+            aria-label="Página siguiente"
+            :disabled="page >= pageCount || loading"
+            @click="page += 1"
+          >
+            ›
+          </button>
         </nav>
       </footer>
     </template>
@@ -189,14 +278,20 @@ onMounted(loadForecasts)
           ¿Confirmás la eliminación del pronóstico de
           <strong>{{ selectedForecast.city }}</strong> con fecha de publicación
           <strong>{{ formatPublicationDate(selectedForecast.publicationAt) }}</strong>?
-          En esta vista de prueba sólo se quitará de la lista actual.
+          El pronóstico se dará de baja y dejará de aparecer en el portal.
         </p>
+        <p v-if="deleteError" class="forecast-list-error" role="alert">{{ deleteError }}</p>
         <div class="forecast-dialog-actions">
-          <button class="forecast-action" type="button" @click="selectedForecast = null">
+          <button class="forecast-action" type="button" :disabled="deleting" @click="selectedForecast = null">
             Cancelar
           </button>
-          <button class="forecast-action forecast-action-danger" type="button" @click="removeMockForecast">
-            Confirmar
+          <button
+            class="forecast-action forecast-action-danger"
+            type="button"
+            :disabled="deleting"
+            @click="confirmDelete"
+          >
+            {{ deleting ? 'Eliminando…' : 'Confirmar' }}
           </button>
         </div>
       </section>
