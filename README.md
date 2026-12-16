@@ -50,7 +50,7 @@ python .github/skills/team-docs/scripts/docs_index.py show Docs/ESPECIFICACIONES
 │   │       ├── __init__.py      # create_app() + GET /api/health
 │   │       └── config.py        # configuración por entorno
 │   └── tests/
-└── Portal/                      # frontend Vue 3 — A CREAR
+└── Portal/                      # frontend Vue 3 + Vite + Pinia + Vue Router
     ├── Dockerfile
     ├── package.json
     ├── vite.config.js
@@ -74,7 +74,16 @@ python .github/skills/team-docs/scripts/docs_index.py show Docs/ESPECIFICACIONES
 * **Contenedores:** Docker · Docker Compose
 * **Dependencias:** Poetry
 
-**Pendiente de incorporar:** Flask-Migrate (Alembic) para migraciones versionadas, Marshmallow para serialización, y el frontend Vue 3 + Vite + Pinia + Vue Router en `Portal/`.
+**Pendiente de incorporar:** Flask-Migrate (Alembic) para migraciones versionadas y Marshmallow para serialización.
+
+El frontend Vue 3 está en `Portal/`. Para ejecutarlo en desarrollo, desde esa carpeta:
+
+```bash
+npm ci
+npm run dev
+```
+
+Vite lo sirve en `http://localhost:5173`.
 
 ---
 
@@ -137,7 +146,7 @@ http://localhost:5001/api/health
 | API | `localhost:5001` |
 | PostgreSQL | `localhost:5433` (dentro del contenedor, `5432`) |
 | Health check | `GET /api/health` |
-| Portal (Vue, al crearse) | `localhost:5173` |
+| Portal (Vue + Vite) | `localhost:5173` |
 
 ### Comandos útiles
 

@@ -1,4 +1,4 @@
-﻿from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify
 
 forecasts_bp = Blueprint("forecasts", __name__)
 
