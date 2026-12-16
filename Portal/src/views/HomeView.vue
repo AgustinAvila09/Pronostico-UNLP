@@ -8,7 +8,7 @@ import NewsCover from './NewsCover.vue'
 import PortalFooter from './PortalFooter.vue'
 import ForecastPlate from './ForecastPlate.vue'
 import ForecastCityMap from './ForecastCityMap.vue'
-import { forecastCities, sampleForecasts } from '../forecastFixture.js'
+import { getHomeForecasts } from '../forecastApi.js'
 
 const sampleContact = {
   email: 'contacto@fcaglp.unlp.edu.ar',
@@ -16,9 +16,19 @@ const sampleContact = {
   youtubeUrl: 'https://www.youtube.com/@grupopronosticounlp',
 }
 
-const selectedCity = ref(forecastCities[0].id)
-const city = computed(() => forecastCities.find(option => option.id === selectedCity.value))
-const forecast = computed(() => sampleForecasts[selectedCity.value])
+const {
+  data: forecastData, loading: forecastsLoading, error: forecastsError,
+} = useNewsRequest(() => true, (_, signal) => getHomeForecasts(signal))
+const cities = computed(() => forecastData.value?.cities ?? [])
+const chosenCity = ref(null)
+// Al entrar se muestra la primera ciudad que ya tenga un pronóstico publicado.
+const selectedCity = computed({
+  get: () => chosenCity.value
+    ?? (cities.value.find(option => forecastData.value.forecasts[option.id]) ?? cities.value[0])?.id,
+  set: (id) => { chosenCity.value = id },
+})
+const city = computed(() => cities.value.find(option => option.id === selectedCity.value))
+const forecast = computed(() => forecastData.value?.forecasts[selectedCity.value])
 
 const { data, loading, error } = useNewsRequest(() => true, (_, signal) => getHomeNews(signal))
 const route = useRoute()
@@ -52,12 +62,14 @@ onUnmounted(() => window.clearInterval(timer))
   <main class="news-page">
     <section aria-labelledby="forecasts-title">
       <h1 id="forecasts-title">Pronósticos</h1>
-      <div v-if="useNewsMocks" class="forecast-layout">
+      <p v-if="forecastsLoading" role="status">Cargando pronósticos…</p>
+      <p v-else-if="forecastsError" role="alert">No pudimos cargar los pronósticos.</p>
+      <div v-else-if="cities.length" class="forecast-layout">
         <div class="forecast-city-card">
           <div class="forecast-city-selector">
             <label for="forecast-city"><span aria-hidden="true">📍</span> Ciudad</label>
             <select id="forecast-city" v-model="selectedCity">
-              <option v-for="option in forecastCities" :key="option.id" :value="option.id">{{ option.name }}</option>
+              <option v-for="option in cities" :key="option.id" :value="option.id">{{ option.name }}</option>
             </select>
           </div>
           <ForecastCityMap v-if="city" :city="city" />

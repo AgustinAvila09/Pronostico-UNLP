@@ -1046,3 +1046,18 @@ body {
 .news-form-preview {
   width: min(12rem, 100%);
 }
+
+.forecast-preview-plates {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+/* Ancho fijo: el JPG sale igual desde cualquier pantalla. */
+.forecast-export {
+  width: 50rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+  background: #f4f7fa;
+}

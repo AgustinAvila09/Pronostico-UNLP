@@ -2,7 +2,7 @@
 import secrets
 from functools import wraps
 
-from flask import g, request, session
+from flask import current_app, g, request, session
 
 from src.core.database import db
 from src.core.models import User
@@ -31,11 +31,21 @@ def logout_user():
     session.clear()
 
 
+def _open_demo_session():
+    """TEMPORAL: abre sesión como el primer pronosticador activo (DEMO_WITHOUT_LOGIN)."""
+    user = User.query.filter_by(
+        role=User.ROLE_FORECASTER, deleted_at=None
+    ).order_by(User.id).first()
+    if user is not None:
+        login_user(user)
+    return user
+
+
 def get_current_user():
     """Devuelve el usuario logueado y activo, o None."""
     user_id = session.get("usuario_id")
     if user_id is None:
-        return None
+        return _open_demo_session() if current_app.config["DEMO_WITHOUT_LOGIN"] else None
     user = db.session.get(User, user_id)
     if user is None or not user.is_active:
         # Usuario borrado o dado de baja: su sesión deja de valer (RF 3.3).

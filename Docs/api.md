@@ -167,32 +167,21 @@ Autenticado. El front lo llama al arrancar para saber si hay sesión y qué rol 
 
 # API de pronósticos
 
-Estado: borrador del carril de Pronósticos, pendiente de revisión con Panel y Auth/Admin.
+Carril Pronósticos (Elian). RF 2.1 a 2.6 y 2.8. Implementado en `Admin/src/web/api/forecasts.py`; las reglas están en `Admin/src/core/forecast_validation.py`.
 
-## Convenciones
+Las rutas privadas usan la sesión, el CSRF y los errores comunes descriptos en la API de autenticación. Pueden usarlas pronosticadores y administradores. Fechas `YYYY-MM-DD` y horas `HH:MM`, en hora de Buenos Aires. Los números viajan como números.
 
-- Prefijo `/api/v1`.
-- Las rutas privadas usan la cookie de sesión `httpOnly`; el autor se obtiene de la sesión y no se recibe en el cuerpo de la solicitud.
-- Las rutas privadas prevén el uso de `@permiso_requerido(...)` (aún comentado) para autenticación y permisos: `forecasts_index` al listar, `forecasts_create` al crear, `forecasts_show` al consultar y `forecasts_update` al editar.
-- Integración provisional de Auth: el identificador de sesión se lee de `usuario_id`; las solicitudes `POST` envían `X-CSRF-Token`, que debe coincidir con `csrf_token` en la sesión. Confirmar estas claves con Gian al integrar su carril.
-- Fechas `YYYY-MM-DD`, horas `HH:MM` y zona horaria `America/Argentina/Buenos_Aires`.
-- Errores de validación: `{ "error": "validation_error", "message": "...", "fields": { "campo": "detalle" } }`.
-- Listados: `?page=1&per_page=15` y respuesta `{ "items": [], "total": 0, "page": 1, "per_page": 15 }`.
-- Mientras dure la etapa de modelos y endpoints, los valores numéricos de las respuestas de ejemplo se serializan como strings.
+| Método | Ruta | Permiso |
+|---|---|---|
+| GET | `/api/v1/forecasts` | `forecasts_index` |
+| POST | `/api/v1/forecasts` | `forecasts_create` |
+| GET | `/api/v1/forecasts/{id}` | `forecasts_show` |
+| PUT | `/api/v1/forecasts/{id}` | `forecasts_update` |
+| DELETE | `/api/v1/forecasts/{id}` | `forecasts_destroy` |
+| GET | `/api/v1/forecasts/public` | público |
+| GET | `/api/v1/cities` | público |
 
-## Pronósticos
-
-### Estado temporal para desarrollo
-
-- `GET /forecasts`, `GET /forecasts/{id}`, `POST /forecasts` y `PUT /forecasts/{id}` devuelven el JSON de ejemplo de este documento; no consultan ni modifican la base de datos.
-- El `POST` y el `PUT` no procesan el cuerpo enviado.
-- Todos los valores del ejemplo se serializan como string, incluidas fechas y números, para chequear el formato del JSON.
-- Esta implementación provisoria no aplica autenticación ni CSRF ni validaciones. No representa el contrato final ni debe exponerse como funcionalidad de producción.
-
-### POST `/api/v1/forecasts`
-
-- Dueño: Elian · Rol: autenticado · RF: 2.1.
-- Solicitud JSON:
+## POST /api/v1/forecasts
 
 ```json
 {
@@ -300,61 +289,135 @@ Estado: borrador del carril de Pronósticos, pendiente de revisión con Panel y 
 }
 ```
 
-`days` debe contener los cuatro días, cada uno con sus tramos en el orden establecido en RF 2.1:
+`days` y `daily_temperatures` llevan los cuatro días. Tramos de cada día:
 
-| Día | Valores válidos de `period` |
-|---|---|
-| 1 | `manana`, `tarde`, `noche` |
-| 2 | `madrugada`, `manana`, `tarde`, `noche` |
-| 3 | `madrugada_manana`, `tarde_noche` |
-| 4 | `madrugada_manana`, `tarde_noche` |
+| Día | Valores de `period` | `temperature` del tramo |
+|---|---|---|
+| 1 | `manana`, `tarde`, `noche` | obligatoria |
+| 2 | `madrugada`, `manana`, `tarde`, `noche` | obligatoria |
+| 3 y 4 | `madrugada_manana`, `tarde_noche` | no se usa: si se envía, se ignora |
 
-Para una ciudad con división urbana/suburbana, cada elemento de `daily_temperatures` usa `min_urban`, `min_suburban`, `max_urban` y `max_suburban` en lugar de `min` y `max`.
+Si la ciudad tiene `splits_urban_suburban: true`, cada elemento de `daily_temperatures` lleva `min_urban`, `max_urban`, `min_suburban` y `max_suburban` en lugar de `min` y `max`.
 
 Valores permitidos:
 
 - `condition`: `despejado`, `ligeramente nublado`, `algo nublado`, `parcialmente nublado`, `cubierto`, `neblinas`, `nieblas`, `lluvias`, `lluvias aisladas`, `lloviznas`, `lluvias y tormentas`, `lluvias y tormentas aisladas`, `tormentas aisladas`.
-- `precipitation_probability`: `sin_probabilidad`, `0`, `0-10`, `10-40`, `40-70`, `70-100`.
+- `precipitation_probability`: `sin_probabilidad`, `0`, `0-10`, `10-40`, `40-70`, `70-100` (siempre texto). Obligatoria con lluvias, lloviznas o tormentas; opcional en el resto.
 - `wind.intensity`: `leves`, `moderados`, `regulares`, `fuertes`.
 - `wind.direction`: `norte`, `noreste`, `este`, `sudeste`, `sur`, `sudoeste`, `oeste`, `noroeste`.
+- `wind.gusts_kmh`: número opcional. El ícono de viento se muestra cuando hay ráfagas.
+- `description`: texto opcional de hasta 2000 caracteres, uno por pronóstico.
 
-La probabilidad es obligatoria para condiciones con lluvia, llovizna o tormenta. `temperature` es obligatoria sólo en los tramos de los días 1 y 2; `gusts_kmh` es opcional. El ícono de viento se deriva de la presencia de ráfagas.
-`city_id` debe identificar una ciudad habilitada. El servidor obtiene el creador de la sesión autenticada.
+Responde `201` con el detalle y el encabezado `Location`.
 
-- `201`: devuelve el pronóstico creado.
-- `422`: error de validación con la estructura uniforme definida arriba. Las advertencias del RF 2.1 no bloquean la creación y se incluirán en `warnings` con `code`, `field` y `message`.
-- `401`: falta una sesión autenticada.
-- `403`: falta el token CSRF o no coincide con el de la sesión.
-- La respuesta `201` contiene `id`, los datos enviados normalizados, `created_by` obtenido de la sesión y `warnings`.
+### Errores que bloquean
 
-### GET `/api/v1/forecasts`
+`422 validation_error`. `fields` informa todos los problemas juntos; si la ciudad falta o no es válida, informa solo `city_id`. Las claves indican el lugar por número de día y tramo:
 
-- Dueño: Elian · Rol: autenticado · RF: 2.6 (integración con Panel).
-- Respuesta paginada según las convenciones del contrato.
-- Los pronósticos eliminados lógicamente no aparecen.
-- Cada elemento devuelve los datos del pronóstico, incluidos `created_by` y `created_at`.
+```json
+{
+  "error": "validation_error",
+  "message": "Revisá los datos del pronóstico.",
+  "fields": {
+    "daily_temperatures.3.min": "La mínima no puede superar a la máxima.",
+    "days.1.slots.manana.precipitation_probability": "Este campo es obligatorio.",
+    "days.4": "Este campo es obligatorio."
+  }
+}
+```
 
-### GET `/api/v1/forecasts/{id}`
+Además de los campos obligatorios y las listas, se valida que la mínima no supere a la máxima y que la temperatura del tramo esté entre ambas. En ciudades divididas, el rango va de la menor de las mínimas a la mayor de las máximas.
 
-- Dueño: Elian · Rol: autenticado.
-- Devuelve el pronóstico solicitado; un pronóstico inexistente o eliminado no se expone.
+### Advertencias que no bloquean
 
-### DELETE `/api/v1/forecasts/{id}`
+El detalle trae `warnings`, vacío si no hay ninguna. El pronóstico se guarda igual.
 
-- Dueño: Elian · Rol: autenticado · RF: 2.5.
-- Realiza baja lógica; no elimina físicamente el registro.
+```json
+[
+  {
+    "code": "low_temperature",
+    "field": "daily_temperatures.3.min",
+    "message": "La temperatura mínima del Día 3 (-12 °C) es inferior a -10 °C."
+  }
+]
+```
 
-### GET `/api/v1/forecasts/public?city={city_id}&date={YYYY-MM-DD}`
+| `code` | Cuándo |
+|---|---|
+| `low_temperature` | Mínima inferior a -10 °C |
+| `high_temperature` | Máxima superior a 45 °C |
+| `negative_gusts` | Ráfagas negativas |
+| `high_gusts` | Ráfagas superiores a 150 km/h |
 
-- Dueño: Elian · Rol: público · RF: 2.3 y 2.8.
-- Sólo expone pronósticos no eliminados cuya fecha de publicación ya llegó.
+## GET /api/v1/forecasts
 
-## Pendiente de confirmar antes de congelar
+Listado del panel. Acepta `page` y `per_page` (de 1 a 15, 15 por defecto). Ordena por fecha y hora de publicación, de la más reciente a la más antigua. No incluye los eliminados.
 
-- RF 2.4 requiere edición, pero la tabla de endpoints del plan no indica el método HTTP para esa operación. Confirmar con el equipo si será `PUT /api/v1/forecasts/{id}` antes de incorporarlo.
-- El mockup muestra validación mínima ≤ máxima, mientras que el SRS no la especifica. No se bloquea por esa regla hasta confirmarla.
-- El SRS menciona advertir si el ícono no coincide con el texto, pero el formulario deriva ambos de `condition` y no define campos separados. Confirmar el comportamiento con Panel.
-- El SRS menciona advertencias para valores negativos de viento, pero el formulario sólo captura intensidad categórica y ráfagas numéricas. Confirmar si falta un campo acordado; por ahora sólo se puede revisar el valor de ráfagas.
-- El SRS menciona una descripción extendida opcional, pero no especifica si pertenece al pronóstico o a cada tramo.
-- Acordar con Panel los campos de salida que necesita para autor y estado del listado; el SRS pide mostrar fecha de publicación, fecha de creación, autor y estado, pero no define el formato del autor ni los valores de estado.
-- El listado implementado aún no incluye `status`; acordar sus valores antes de completar la integración con Panel.
+```json
+{
+  "items": [
+    {
+      "id": 1,
+      "city": { "id": 3, "name": "La Plata", "province": "Buenos Aires", "splits_urban_suburban": true },
+      "publication_date": "2026-12-17",
+      "publication_time": "07:45",
+      "created_at": "2026-12-16T18:20:00-03:00",
+      "updated_at": null,
+      "created_by": { "id": 2, "name": "María González" },
+      "updated_by": null,
+      "status": "unpublished"
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "per_page": 15
+}
+```
+
+`status` es `published` cuando ya llegaron la fecha y la hora de publicación, y `unpublished` en caso contrario.
+
+## GET /api/v1/forecasts/{id}
+
+Devuelve los campos del listado y agrega `city_id`, `description`, `daily_temperatures`, `days` y `warnings`. `days` y `daily_temperatures` tienen la misma forma que en el alta, así que sirven para precargar la edición. Cada día agrega su `date` (el día 1 es la fecha de publicación) y los opcionales sin valor vuelven como `null`. Responde `404 not_found` si no existe o fue eliminado.
+
+## PUT /api/v1/forecasts/{id}
+
+Recibe el mismo cuerpo que el alta, completo, y responde `200` con el detalle. Conserva el autor y registra `updated_by` y `updated_at`. Si ya fue publicado responde `409 already_published`.
+
+## DELETE /api/v1/forecasts/{id}
+
+Baja lógica: responde `204` y el pronóstico deja de aparecer en el panel y en el portal. También se puede eliminar un pronóstico publicado.
+
+## GET /api/v1/forecasts/public
+
+Devuelve `{ "items": [...] }` con el último pronóstico publicado de cada ciudad habilitada, ordenado por ciudad. Cada elemento tiene los campos del detalle, sin `created_by`, `updated_by`, `status`, `city_id` ni `warnings`.
+
+- `city`: filtra por ID de ciudad.
+- `date`: filtra por fecha de publicación. Sin este parámetro se muestran solo los pronósticos vigentes, cuyos cuatro días incluyen el actual.
+
+La publicación es automática: cada consulta compara la fecha y hora de publicación con la actual. No hay tareas programadas.
+
+## GET /api/v1/cities
+
+Ciudades habilitadas, por orden alfabético. `flask seed` carga las cinco iniciales y pronósticos de muestra: uno publicado hoy por ciudad y, para La Plata y Tandil, otro para mañana sin publicar. Se puede volver a correr otro día para tener pronósticos vigentes. El alta y la baja (RF 3.4 y 3.5) corresponden al carril Auth & Administración.
+
+```json
+{
+  "items": [
+    {
+      "id": 3,
+      "name": "La Plata",
+      "province": "Buenos Aires",
+      "latitude": -34.92135,
+      "longitude": -57.9545,
+      "splits_urban_suburban": true
+    }
+  ]
+}
+```
+
+## Pendiente de confirmar
+
+- El SRS pide advertir si el ícono no coincide con el texto del tiempo. Como ambos salen de `condition`, no pueden diferir y esa advertencia no existe.
+- El SRS admite un rango para las ráfagas. La API acepta un único valor.
+- El mockup no muestra la acción de eliminar en los pronósticos publicados. El RF 2.5 no lo restringe y la API lo permite.

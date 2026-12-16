@@ -1,8 +1,15 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   cityName: { type: String, required: true },
   forecast: { type: Object, required: true },
+  // Placa 1: días 1 y 2. Placa 2: días 3 y 4. Sin valor se muestran los cuatro.
+  plate: { type: Number, default: null },
 })
+
+const mainDays = computed(() => props.plate === 2 ? [] : props.forecast.days.slice(0, 2))
+const outlookDays = computed(() => props.plate === 1 ? [] : props.forecast.days.slice(2, 4))
 
 const dateFormat = new Intl.DateTimeFormat('es-AR', {
   day: '2-digit', month: '2-digit', timeZone: 'UTC',
@@ -28,7 +35,7 @@ function formatDate(date) {
       </div>
     </header>
 
-    <section v-for="(day, index) in forecast.days.slice(0, 2)" :key="day.date" class="forecast-day">
+    <section v-for="(day, index) in mainDays" :key="day.date" class="forecast-day">
       <header class="forecast-day-header" :class="{ 'forecast-next-day': index > 0 }">
         <div>
           <h3>{{ day.label }}</h3>
@@ -58,8 +65,8 @@ function formatDate(date) {
         </li>
       </ul>
     </section>
-    <div v-if="forecast.days.length > 2" class="forecast-outlook" aria-label="Pronóstico de los días 3 y 4">
-      <section v-for="(day, index) in forecast.days.slice(2, 4)" :key="day.date" class="forecast-day">
+    <div v-if="outlookDays.length" class="forecast-outlook" aria-label="Pronóstico de los días 3 y 4">
+      <section v-for="(day, index) in outlookDays" :key="day.date" class="forecast-day">
         <header class="forecast-day-header" :class="{ 'forecast-next-day': index === 0 }">
           <div>
             <h3>{{ day.label }}</h3>
@@ -93,6 +100,6 @@ function formatDate(date) {
         </div>
       </section>
     </div>
-    <p v-if="forecast.days.some(day => day.suburban)" class="forecast-note">* Temperatura en zona suburbana</p>
+    <p v-if="[...mainDays, ...outlookDays].some(day => day.suburban)" class="forecast-note">* Temperatura en zona suburbana</p>
   </article>
 </template>
