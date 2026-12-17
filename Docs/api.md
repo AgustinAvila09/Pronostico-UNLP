@@ -187,6 +187,18 @@ Autenticado. Requiere `X-CSRF-Token`. RF 1.5. Disponible también con contraseñ
 - `200`: contraseña cambiada; devuelve el usuario con `must_change_password: false`.
 - `422 validation_error`: contraseña actual incorrecta, nueva de menos de 8 caracteres o igual a la actual, o la confirmación no coincide (detalle en `fields`).
 
+## POST /api/v1/auth/password/recover
+
+Público. RF 1.6.
+
+```json
+{ "email": "ana@fcaglp.unlp.edu.ar" }
+```
+
+- Si el email es de un usuario activo, genera una contraseña temporal que **reemplaza a la actual**, marca `must_change_password: true` y la envía por mail.
+- `200` siempre, con `{ "message": "Si el correo corresponde a una cuenta, se envió una contraseña temporal." }`, exista o no el email, para no revelar qué cuentas hay.
+- `422 validation_error`: falta `email`.
+
 # API de pronósticos
 
 Carril Pronósticos (Elian). RF 2.1 a 2.6 y 2.8. Implementado en `Admin/src/web/api/forecasts.py`; las reglas están en `Admin/src/core/forecast_validation.py`.

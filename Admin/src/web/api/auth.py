@@ -1,10 +1,11 @@
-"""Endpoints de autenticación y perfil (RF 1.1 a 1.5). Contrato en Docs/api.md."""
-from flask import Blueprint, g, jsonify, request, session
+"""Endpoints de autenticación y perfil (RF 1.1 a 1.6). Contrato en Docs/api.md."""
+from flask import Blueprint, current_app, g, jsonify, request, session
 from werkzeug.security import generate_password_hash
 
 from src.core.database import db
 from src.core.models import User
-from src.core.passwords import validate_password
+from src.core.mail import send_mail
+from src.core.passwords import generate_temp_password, validate_password
 from src.web.auth import login_required, login_user, logout_user
 from src.web.errors import error_response
 
@@ -121,3 +122,41 @@ def change_password():
     g.user.must_change_password = False
     db.session.commit()
     return jsonify(_user_with_csrf(g.user)), 200
+
+
+RECOVER_MESSAGE = "Si el correo corresponde a una cuenta, se envió una contraseña temporal."
+
+
+@auth_bp.post("/auth/password/recover")
+def recover_password():
+    """RF 1.6: envía una contraseña temporal que reemplaza a la actual.
+
+    La respuesta es siempre la misma para no revelar qué emails existen.
+    """
+    payload = request.get_json(silent=True) or {}
+    email = str(payload.get("email") or "").strip().lower()
+    if not email:
+        return error_response(
+            "validation_error", "Completá los campos obligatorios.", 422,
+            {"email": "El correo electrónico es obligatorio."},
+        )
+
+    user = User.query.filter_by(email=email).first()
+    if user is not None and user.is_active:
+        temp_password = generate_temp_password()
+        user.set_password(temp_password)
+        user.must_change_password = True
+        try:
+            send_mail(
+                email,
+                "Recuperación de contraseña · Sistema de Pronóstico FCAG",
+                f"Hola {user.first_name}:\n\n"
+                f"Tu contraseña temporal es: {temp_password}\n\n"
+                "Al iniciar sesión vas a tener que definir una contraseña nueva.\n",
+            )
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+            current_app.logger.exception("No se pudo enviar el mail de recuperación")
+
+    return jsonify(message=RECOVER_MESSAGE), 200
