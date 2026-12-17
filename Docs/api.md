@@ -450,6 +450,22 @@ Ciudades habilitadas, por orden alfabético. `flask seed` carga las cinco inicia
 }
 ```
 
+## POST /api/v1/cities
+
+Sólo administradores (`cities_create`). Requiere `X-CSRF-Token`. RF 3.4. Implementado en `Admin/src/web/api/cities_admin.py`.
+
+```json
+{ "name": "Tandil", "province": "Buenos Aires", "latitude": -37.32, "longitude": -59.13, "splits_urban_suburban": true }
+```
+
+- `201`: la ciudad creada (mismo formato que los ítems de `GET /cities`).
+- Nombre + provincia son únicos, sin distinguir mayúsculas. Si esa ciudad existía dada de baja, se vuelve a habilitar con los datos nuevos.
+- `422 validation_error`: nombre o provincia vacíos (máx. 120), latitud fuera de [-90, 90], longitud fuera de [-180, 180], `splits_urban_suburban` no booleano, o ciudad repetida.
+
+## DELETE /api/v1/cities/{id}
+
+Sólo administradores (`cities_destroy`). Requiere `X-CSRF-Token`. RF 3.5: baja lógica (`enabled = false`). Deja de aparecer en `GET /cities`; los pronósticos existentes se conservan. `204` OK · `404` si no existe o ya está dada de baja.
+
 ## Pendiente de confirmar
 
 - El SRS pide advertir si el ícono no coincide con el texto del tiempo. Como ambos salen de `condition`, no pueden diferir y esa advertencia no existe.
