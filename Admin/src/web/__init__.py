@@ -6,6 +6,7 @@ from src.web.config import config
 from src.core.database import db, migrate
 from src.web.api.auth import auth_bp
 from src.web.api.cities import cities_bp
+from src.web.api.cities_admin import cities_admin_bp
 from src.web.api.forecasts import forecasts_bp
 from src.web.api.export import export_bp
 from src.web.api.users import users_bp
@@ -32,6 +33,7 @@ def create_app(env=None):
     register_error_handlers(app)
     app.register_blueprint(auth_bp, url_prefix="/api/v1")
     app.register_blueprint(cities_bp, url_prefix="/api/v1")
+    app.register_blueprint(cities_admin_bp, url_prefix="/api/v1")
     app.register_blueprint(forecasts_bp, url_prefix="/api/v1")
     app.register_blueprint(users_bp, url_prefix="/api/v1")
     app.register_blueprint(news_api)
