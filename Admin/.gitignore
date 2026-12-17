@@ -14,3 +14,5 @@ __pycache__/
 .idea/
 # Cookies de pruebas con curl
 cookies.txt
+
+backups/

@@ -4,6 +4,7 @@ import click
 
 from src.core.database import db
 from src.core.models import User
+from src.core.passwords import validate_password
 from src.core.seeds import run_all_seeds
 
 
@@ -26,10 +27,9 @@ def register_commands(app):
             raise click.ClickException(
                 "Faltan ADMIN_EMAIL y/o ADMIN_PASSWORD en el entorno (.env)."
             )
-        if len(password) < 8:
-            raise click.ClickException(
-                "ADMIN_PASSWORD debe tener al menos 8 caracteres."
-            )
+        error = validate_password(password)
+        if error:
+            raise click.ClickException(f"ADMIN_PASSWORD: {error}")
 
         if User.query.filter_by(email=email).first():
             click.echo(f"El usuario {email} ya existe. No se hizo nada.")

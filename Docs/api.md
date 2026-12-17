@@ -165,6 +165,40 @@ Autenticado. El front lo llama al arrancar para saber si hay sesión y qué rol 
 - `role`: `ADMIN` o `PRONOSTICADOR`.
 - `401` sin sesión.
 
+## PATCH /api/v1/auth/me
+
+Autenticado. Requiere `X-CSRF-Token`. RF 1.4: edita nombre y apellido (el email no se edita).
+
+```json
+{ "first_name": "Ana", "last_name": "Gómez" }
+```
+
+- `200`: el usuario actualizado (mismo formato que `GET /auth/me`).
+- `422 validation_error`: nombre o apellido vacíos o de más de 50 caracteres.
+
+## PATCH /api/v1/auth/password
+
+Autenticado. Requiere `X-CSRF-Token`. RF 1.5. Disponible también con contraseña temporal.
+
+```json
+{ "current_password": "...", "new_password": "...", "new_password_confirmation": "..." }
+```
+
+- `200`: contraseña cambiada; devuelve el usuario con `must_change_password: false`.
+- `422 validation_error`: contraseña actual incorrecta, nueva de menos de 8 caracteres o igual a la actual, o la confirmación no coincide (detalle en `fields`).
+
+## POST /api/v1/auth/password/recover
+
+Público. RF 1.6.
+
+```json
+{ "email": "ana@fcaglp.unlp.edu.ar" }
+```
+
+- Si el email es de un usuario activo, genera una contraseña temporal que **reemplaza a la actual**, marca `must_change_password: true` y la envía por mail.
+- `200` siempre, con `{ "message": "Si el correo corresponde a una cuenta, se envió una contraseña temporal." }`, exista o no el email, para no revelar qué cuentas hay.
+- `422 validation_error`: falta `email`.
+
 # API de pronósticos
 
 Carril Pronósticos (Elian). RF 2.1 a 2.6 y 2.8. Implementado en `Admin/src/web/api/forecasts.py`; las reglas están en `Admin/src/core/forecast_validation.py`.
@@ -416,8 +450,49 @@ Ciudades habilitadas, por orden alfabético. `flask seed` carga las cinco inicia
 }
 ```
 
+## POST /api/v1/cities
+
+Sólo administradores (`cities_create`). Requiere `X-CSRF-Token`. RF 3.4. Implementado en `Admin/src/web/api/cities_admin.py`.
+
+```json
+{ "name": "Tandil", "province": "Buenos Aires", "latitude": -37.32, "longitude": -59.13, "splits_urban_suburban": true }
+```
+
+- `201`: la ciudad creada (mismo formato que los ítems de `GET /cities`).
+- Nombre + provincia son únicos, sin distinguir mayúsculas. Si esa ciudad existía dada de baja, se vuelve a habilitar con los datos nuevos.
+- `422 validation_error`: nombre o provincia vacíos (máx. 120), latitud fuera de [-90, 90], longitud fuera de [-180, 180], `splits_urban_suburban` no booleano, o ciudad repetida.
+
+## DELETE /api/v1/cities/{id}
+
+Sólo administradores (`cities_destroy`). Requiere `X-CSRF-Token`. RF 3.5: baja lógica (`enabled = false`). Deja de aparecer en `GET /cities`; los pronósticos existentes se conservan. `204` OK · `404` si no existe o ya está dada de baja.
+
 ## Pendiente de confirmar
 
 - El SRS pide advertir si el ícono no coincide con el texto del tiempo. Como ambos salen de `condition`, no pueden diferir y esa advertencia no existe.
 - El SRS admite un rango para las ráfagas. La API acepta un único valor.
 - El mockup no muestra la acción de eliminar en los pronósticos publicados. El RF 2.5 no lo restringe y la API lo permite.
+
+# API de pronosticadores
+
+Carril Auth & Administración (Gian). RF 3.1 a 3.3. Sólo administradores (`users_index`, `users_create`, `users_destroy`). Implementado en `Admin/src/web/api/users.py`.
+
+Regla de contraseñas del sistema: mínimo 8 caracteres (`Admin/src/core/passwords.py`).
+
+## GET /api/v1/users
+
+Pronosticadores activos, ordenados por apellido. `?page=1&per_page=15` → `{ items, total, page, per_page }`. Cada ítem: `id`, `first_name`, `last_name`, `email`, `role`, `must_change_password`, `created_at`.
+
+## POST /api/v1/users
+
+```json
+{ "first_name": "Ana", "last_name": "Gómez", "email": "ana@fcaglp.unlp.edu.ar" }
+```
+
+- Crea un `PRONOSTICADOR` con contraseña temporal aleatoria y `must_change_password: true`, y se la envía por mail (MailHog en desarrollo: `http://localhost:8025`).
+- `201`: el usuario creado.
+- `422 validation_error`: nombre o apellido vacíos o de más de 50 caracteres, email inválido o ya registrado (incluso dado de baja).
+- `502 mail_error`: no se pudo enviar el mail; el usuario no se crea.
+
+## DELETE /api/v1/users/{id}
+
+Baja lógica de un pronosticador. Requiere `X-CSRF-Token`. `204` OK · `404` si no existe, ya fue dado de baja o es un administrador. Sus sesiones dejan de valer en la próxima request; sus pronósticos y noticias se conservan.
