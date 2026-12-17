@@ -1,8 +1,10 @@
-"""Endpoints de autenticación (RF 1.1 y RF 1.2). Contrato en Docs/api.md."""
+"""Endpoints de autenticación y perfil (RF 1.1 a 1.5). Contrato en Docs/api.md."""
 from flask import Blueprint, g, jsonify, request, session
 from werkzeug.security import generate_password_hash
 
+from src.core.database import db
 from src.core.models import User
+from src.core.passwords import validate_password
 from src.web.auth import login_required, login_user, logout_user
 from src.web.errors import error_response
 
@@ -65,4 +67,57 @@ def logout():
 @auth_bp.get("/auth/me")
 @login_required
 def me():
+    return jsonify(_user_with_csrf(g.user)), 200
+
+
+@auth_bp.patch("/auth/me")
+@login_required
+def update_me():
+    """RF 1.4: el usuario edita su nombre y apellido (el email no se edita)."""
+    payload = request.get_json(silent=True) or {}
+    first_name = str(payload.get("first_name") or "").strip()
+    last_name = str(payload.get("last_name") or "").strip()
+
+    fields = {}
+    for key, value, label in (("first_name", first_name, "El nombre"), ("last_name", last_name, "El apellido")):
+        if not value:
+            fields[key] = f"{label} es obligatorio."
+        elif len(value) > 50:
+            fields[key] = f"{label} admite hasta 50 caracteres."
+    if fields:
+        return error_response("validation_error", "Revisá los datos ingresados.", 422, fields)
+
+    g.user.first_name = first_name
+    g.user.last_name = last_name
+    db.session.commit()
+    return jsonify(_user_with_csrf(g.user)), 200
+
+
+@auth_bp.patch("/auth/password")
+@login_required
+def change_password():
+    """RF 1.5: cambia la contraseña validando la actual. Apaga la clave temporal."""
+    payload = request.get_json(silent=True) or {}
+    current = str(payload.get("current_password") or "")
+    new = str(payload.get("new_password") or "")
+    confirmation = str(payload.get("new_password_confirmation") or "")
+
+    fields = {}
+    if not current:
+        fields["current_password"] = "La contraseña actual es obligatoria."
+    elif not g.user.check_password(current):
+        fields["current_password"] = "La contraseña actual no es correcta."
+    error = validate_password(new)
+    if error:
+        fields["new_password"] = error
+    elif new == current:
+        fields["new_password"] = "La contraseña nueva debe ser distinta de la actual."
+    if new != confirmation:
+        fields["new_password_confirmation"] = "Las contraseñas no coinciden."
+    if fields:
+        return error_response("validation_error", "Revisá los datos ingresados.", 422, fields)
+
+    g.user.set_password(new)
+    g.user.must_change_password = False
+    db.session.commit()
     return jsonify(_user_with_csrf(g.user)), 200
