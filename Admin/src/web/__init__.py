@@ -7,9 +7,11 @@ from src.core.database import db, migrate
 from src.web.api.auth import auth_bp
 from src.web.api.cities import cities_bp
 from src.web.api.forecasts import forecasts_bp
+from src.web.api.export import export_bp
 from src.web.commands import register_commands
 from src.web.news import news_api, news_media, seed_news
 from src.web.errors import register_error_handlers
+
 
 
 def create_app(env=None):
@@ -32,6 +34,7 @@ def create_app(env=None):
     app.register_blueprint(forecasts_bp, url_prefix="/api/v1")
     app.register_blueprint(news_api)
     app.register_blueprint(news_media)
+    app.register_blueprint(export_bp)
 
     # 4. Comandos CLI propios (flask seed-admin, flask seed-news)
     register_commands(app)
