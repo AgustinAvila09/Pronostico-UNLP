@@ -88,3 +88,23 @@ Cada vez que se crea o modifica un modelo en `src/core/`, se debe generar y apli
   ```bash
   docker compose exec web bash
   ```
+
+
+
+
+---
+
+## 5. Backup y restauración de PostgreSQL
+
+Los respaldos se guardan localmente en la carpeta `backups/` (ignorada por Git).
+
+* **Generar un backup (dump SQL):**
+  ```powershell
+  docker compose exec -T db pg_dump -U postgres -d pronostico > backups/pronostico_backup.sql
+  ```
+
+* **Restaurar un backup sobre la base `pronostico`:**
+  ```powershell
+  Get-Content backups/pronostico_backup.sql | docker compose exec -T db psql -U postgres -d pronostico
+  ```
+  *(Si querés restaurar desde cero sin conflictos con tablas existentes, primero podés recrear la base o usar `--clean --if-exists` al generar el dump).*
