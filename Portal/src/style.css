@@ -152,7 +152,6 @@ body {
 }
 
 .auth-submit {
-  width: 100%;
   min-height: 2.75rem;
   border: 0;
   border-radius: 0.375rem;
@@ -161,6 +160,36 @@ body {
   font: inherit;
   font-weight: bold;
   cursor: pointer;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.auth-actions .auth-submit,
+.auth-actions .auth-cancel {
+  flex: 1;
+}
+
+.auth-cancel {
+  min-height: 2.75rem;
+  border: 1px solid #dce5ed;
+  border-radius: 0.375rem;
+  color: #153b5b;
+  background: transparent;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-cancel:hover:not(:disabled) {
+  background: #eef4f8;
+}
+
+.auth-cancel:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .auth-submit:hover:not(:disabled) {
@@ -255,16 +284,13 @@ body {
   margin-left: auto;
 }
 
-.private-header .user-menu summary {
+.private-header .user-menu-button {
   padding: 2px;
+  border: 0;
   border-radius: 50%;
-  list-style: none;
+  background: transparent;
   outline-offset: 3px;
   cursor: pointer;
-}
-
-.private-header .user-menu summary::-webkit-details-marker {
-  display: none;
 }
 
 .private-header .user-avatar {
