@@ -89,6 +89,22 @@ export const useSessionStore = defineStore('session', {
       }
     },
 
+    async updateProfile(profile) {
+      this.loading = true
+      this.error = null
+
+      try {
+        const user = await apiRequest('/auth/me', {
+          method: 'PATCH',
+          body: profile,
+          csrfToken: this.csrfToken,
+        })
+        this.setUser(user)
+      } finally {
+        this.loading = false
+      }
+    },
+
     async logout() {
       if (!this.isAuthenticated) {
         this.clearUser()

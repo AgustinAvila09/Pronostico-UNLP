@@ -1,15 +1,25 @@
 <script setup>
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSessionStore } from '../stores/session'
 
 const router = useRouter()
 const session = useSessionStore()
+const logoutConfirmationOpen = ref(false)
 
 async function logout() {
   const loggedOut = await session.logout()
   if (loggedOut) {
     await router.replace({ name: 'home' })
   }
+}
+
+function openLogoutConfirmation() {
+  logoutConfirmationOpen.value = true
+}
+
+function closeLogoutConfirmation() {
+  if (!session.loading) logoutConfirmationOpen.value = false
 }
 </script>
 
@@ -40,7 +50,7 @@ async function logout() {
         <div class="user-dropdown">
           <span class="role">{{ session.roleLabel }}</span>
           <RouterLink :to="{ name: 'profile' }">Perfil</RouterLink>
-          <button type="button" :disabled="session.loading" @click="logout">
+          <button type="button" :disabled="session.loading" @click="openLogoutConfirmation">
             {{ session.loading ? 'Cerrando sesión…' : 'Cerrar sesión' }}
           </button>
         </div>
@@ -53,5 +63,39 @@ async function logout() {
         <component :is="Component" :key="route.name === 'panel-news-edit' ? route.path : undefined" />
       </RouterView>
     </main>
+
+    <div v-if="logoutConfirmationOpen" class="forecast-dialog-backdrop">
+      <section
+        class="forecast-delete-dialog logout-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="logout-title"
+        aria-describedby="logout-description"
+      >
+        <h2 id="logout-title">🚪 Cerrar sesión</h2>
+        <p id="logout-description">
+          ¿Confirma la acción? Se cerrará su sesión actual y deberá iniciar sesión nuevamente
+          para acceder al panel.
+        </p>
+        <div class="forecast-dialog-actions">
+          <button
+            class="forecast-action"
+            type="button"
+            :disabled="session.loading"
+            @click="closeLogoutConfirmation"
+          >
+            Cancelar
+          </button>
+          <button
+            class="forecast-action forecast-action-danger"
+            type="button"
+            :disabled="session.loading"
+            @click="logout"
+          >
+            {{ session.loading ? 'Cerrando…' : 'Confirmar' }}
+          </button>
+        </div>
+      </section>
+    </div>
   </div>
 </template>
