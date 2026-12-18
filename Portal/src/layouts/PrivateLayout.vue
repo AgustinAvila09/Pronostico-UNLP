@@ -8,7 +8,7 @@ const session = useSessionStore()
 async function logout() {
   const loggedOut = await session.logout()
   if (loggedOut) {
-    await router.replace({ name: 'login' })
+    await router.replace({ name: 'home' })
   }
 }
 </script>
