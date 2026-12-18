@@ -459,7 +459,7 @@ body {
 }
 
 .forecast-actions-heading {
-  text-align: right !important;
+  text-align: left !important;
 }
 
 .forecast-status {
@@ -484,7 +484,7 @@ body {
 
 .forecast-row-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 0.35rem;
   max-width: 22rem;
