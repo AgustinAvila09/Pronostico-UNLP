@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getForecast, toPlate } from '../../forecastApi.js'
 import { listCities, saveForecast } from '../../forecasts/forecastPanelApi.js'
-import { useNewsMocks } from '../../newsApi.js'
 import { useSessionStore } from '../../stores/session.js'
 import ForecastPlate from '../ForecastPlate.vue'
 
@@ -230,12 +229,6 @@ async function loadForm() {
   saved.value = false
   stepIndex.value = 0
 
-  if (useNewsMocks) {
-    error.value = 'El formulario requiere la API real. Configurá VITE_USE_MOCKS=false y reiniciá Vite.'
-    loading.value = false
-    return
-  }
-
   resetForm()
   try {
     cities.value = await listCities(signal)
@@ -350,7 +343,6 @@ onBeforeUnmount(() => loadController?.abort())
     </header>
 
     <p v-if="loading" role="status">Cargando formulario…</p>
-    <p v-else-if="error && useNewsMocks" class="forecast-form-message" role="status">{{ error }}</p>
     <div v-else-if="error && !ready" class="forecast-form-message forecast-form-error" role="alert">
       {{ error }}
       <button class="forecast-form-retry" type="button" @click="loadForm">Reintentar</button>
@@ -592,7 +584,7 @@ onBeforeUnmount(() => loadController?.abort())
             v-else
             class="news-confirm-positive"
             type="submit"
-            :disabled="saving || saved || useNewsMocks"
+            :disabled="saving || saved"
           >
             {{ saving ? 'Guardando…' : isEditing ? 'Guardar cambios' : 'Guardar pronóstico' }}
           </button>

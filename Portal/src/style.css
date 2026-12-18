@@ -585,6 +585,33 @@ body {
   box-shadow: 0 1rem 2.5rem rgb(9 30 48 / 25%);
 }
 
+.forecast-download-dialog {
+  width: min(100%, 30rem);
+  padding: 1.5rem;
+  border: 1px solid #dce5ed;
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 1rem 2.5rem rgb(9 30 48 / 25%);
+}
+
+.forecast-download-dialog h2 {
+  margin: 0;
+  color: #153b5b;
+  font-size: 1.125rem;
+}
+
+.forecast-download-dialog p {
+  color: #526474;
+  line-height: 1.6;
+}
+
+.forecast-download-source {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
+}
+
 .forecast-delete-dialog h2 {
   margin: 0;
   color: #153b5b;

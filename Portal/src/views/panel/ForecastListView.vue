@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { deleteForecast, listForecasts } from '../../forecasts/forecastPanelApi.js'
-import { useNewsMocks } from '../../newsApi.js'
 import { useSessionStore } from '../../stores/session.js'
+import ForecastDownloadDialog from './ForecastDownloadDialog.vue'
 
 const forecasts = ref([])
 const total = ref(0)
@@ -11,8 +11,10 @@ const error = ref('')
 const deleteError = ref('')
 const selectedForecast = ref(null)
 const deleting = ref(false)
+const downloadDialogOpen = ref(false)
+const downloadForecastId = ref(null)
 const page = ref(1)
-const pageSize = 4
+const pageSize = 15
 const session = useSessionStore()
 let requestController
 
@@ -94,21 +96,25 @@ async function confirmDelete() {
   deleteError.value = ''
   try {
     await deleteForecast(selectedForecast.value.id, session.csrfToken)
-    if (useNewsMocks) {
-      forecasts.value = forecasts.value.filter(({ id }) => id !== selectedForecast.value.id)
-      total.value = Math.max(0, total.value - 1)
-      if (page.value > pageCount.value) page.value = pageCount.value
-    } else {
-      total.value = Math.max(0, total.value - 1)
-      if (page.value > pageCount.value) page.value = pageCount.value
-      else await loadForecasts()
-    }
+    total.value = Math.max(0, total.value - 1)
+    if (page.value > pageCount.value) page.value = pageCount.value
+    else await loadForecasts()
     selectedForecast.value = null
   } catch (failure) {
     deleteError.value = failure.message || 'No pudimos eliminar el pronóstico. Intentá nuevamente.'
   } finally {
     deleting.value = false
   }
+}
+
+function openDownloadDialog(id) {
+  downloadForecastId.value = String(id)
+  downloadDialogOpen.value = true
+}
+
+function closeDownloadDialog() {
+  downloadDialogOpen.value = false
+  downloadForecastId.value = null
 }
 
 watch(page, loadForecasts, { immediate: true })
@@ -170,37 +176,18 @@ onBeforeUnmount(() => requestController?.abort())
               <td data-label="Acciones">
                 <div class="forecast-row-actions">
                   <RouterLink
-                    v-if="!useNewsMocks"
                     class="forecast-action forecast-action-muted"
                     :to="{ name: 'forecast-preview', params: { id: forecast.id } }"
                   >
                     Previsualizar
                   </RouterLink>
-                  <button
-                    v-else
-                    class="forecast-action forecast-action-muted"
-                    type="button"
-                    disabled
-                    title="Disponible cuando VITE_USE_MOCKS=false."
-                  >
-                    Previsualizar
-                  </button>
                   <RouterLink
-                    v-if="!useNewsMocks && !forecast.published"
+                    v-if="!forecast.published"
                     class="forecast-action"
                     :to="{ name: 'forecast-edit', params: { id: forecast.id } }"
                   >
                     Editar
                   </RouterLink>
-                  <button
-                    v-else-if="useNewsMocks && !forecast.published"
-                    class="forecast-action"
-                    type="button"
-                    disabled
-                    title="Disponible cuando VITE_USE_MOCKS=false."
-                  >
-                    Editar
-                  </button>
                   <button
                     class="forecast-action forecast-action-danger"
                     type="button"
@@ -208,20 +195,11 @@ onBeforeUnmount(() => requestController?.abort())
                   >
                     Eliminar
                   </button>
-                  <RouterLink
-                    v-if="!useNewsMocks"
-                    class="forecast-action"
-                    :to="{ name: 'forecast-preview', params: { id: forecast.id } }"
-                    title="Abrí la previsualización para descargar las placas JPG."
-                  >
-                    Descargar JPGs
-                  </RouterLink>
                   <button
-                    v-else
                     class="forecast-action"
                     type="button"
-                    disabled
-                    title="Disponible cuando VITE_USE_MOCKS=false."
+                    title="Descargar las placas JPG."
+                    @click="openDownloadDialog(forecast.id)"
                   >
                     Descargar JPGs
                   </button>
@@ -296,5 +274,12 @@ onBeforeUnmount(() => requestController?.abort())
         </div>
       </section>
     </div>
+
+    <ForecastDownloadDialog
+      v-if="downloadForecastId"
+      :id="downloadForecastId"
+      :open="downloadDialogOpen"
+      @close="closeDownloadDialog"
+    />
   </section>
 </template>
