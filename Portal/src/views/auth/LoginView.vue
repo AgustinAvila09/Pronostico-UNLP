@@ -54,6 +54,10 @@ async function submitLogin() {
     formError.value = 'No pudimos iniciar sesión. Intentá nuevamente.'
   }
 }
+
+async function cancelLogin() {
+  await router.push({ name: 'home' })
+}
 </script>
 
 <template>
@@ -107,9 +111,14 @@ async function submitLogin() {
           <p v-if="fields.password" id="password-error" class="field-error">{{ fields.password }}</p>
         </div>
 
-        <button class="auth-submit" type="submit" :disabled="session.loading">
-          {{ session.loading ? 'Ingresando…' : 'Ingresar' }}
-        </button>
+        <div class="auth-actions">
+          <button class="auth-cancel" type="button" :disabled="session.loading" @click="cancelLogin">
+            Cancelar
+          </button>
+          <button class="auth-submit" type="submit" :disabled="session.loading">
+            {{ session.loading ? 'Ingresando…' : 'Ingresar' }}
+          </button>
+        </div>
       </form>
     </section>
   </main>

@@ -15,7 +15,6 @@ const fields = reactive({
   last_name: '',
 })
 const formError = ref('')
-const status = ref('')
 const saving = ref(false)
 
 watch(
@@ -32,7 +31,6 @@ function resetErrors() {
   fields.first_name = ''
   fields.last_name = ''
   formError.value = ''
-  status.value = ''
 }
 
 function validate() {
@@ -59,7 +57,10 @@ async function submitProfile() {
       first_name: form.first_name.trim(),
       last_name: form.last_name.trim(),
     })
-    status.value = 'Los datos del perfil se actualizaron correctamente.'
+    await router.replace({
+      name: 'profile',
+      query: { updated: '1' },
+    })
   } catch (error) {
     if (error instanceof ApiError) {
       fields.first_name = error.fields.first_name || ''
@@ -88,10 +89,6 @@ async function cancel() {
         <p v-if="formError" class="form-message form-message-error" role="alert">
           {{ formError }}
         </p>
-        <p v-if="status" class="form-message form-message-success" role="status">
-          {{ status }}
-        </p>
-
         <div class="form-grid c2">
           <div class="field">
             <label for="first-name">Nombre *</label>

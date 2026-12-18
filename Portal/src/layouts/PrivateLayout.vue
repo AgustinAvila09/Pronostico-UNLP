@@ -6,6 +6,7 @@ import { useSessionStore } from '../stores/session'
 const router = useRouter()
 const session = useSessionStore()
 const logoutConfirmationOpen = ref(false)
+const userMenuOpen = ref(false)
 
 async function logout() {
   const loggedOut = await session.logout()
@@ -15,11 +16,20 @@ async function logout() {
 }
 
 function openLogoutConfirmation() {
+  closeUserMenu()
   logoutConfirmationOpen.value = true
 }
 
 function closeLogoutConfirmation() {
   if (!session.loading) logoutConfirmationOpen.value = false
+}
+
+function closeUserMenu() {
+  userMenuOpen.value = false
+}
+
+function toggleUserMenu() {
+  userMenuOpen.value = !userMenuOpen.value
 }
 </script>
 
@@ -43,18 +53,24 @@ function closeLogoutConfirmation() {
         </RouterLink>
       </nav>
 
-      <details class="user-menu">
-        <summary :aria-label="`Abrir menú de ${session.fullName || session.user?.email}`">
+      <div class="user-menu">
+        <button
+          class="user-menu-button"
+          type="button"
+          :aria-label="`Abrir menú de ${session.fullName || session.user?.email}`"
+          :aria-expanded="userMenuOpen"
+          @click="toggleUserMenu"
+        >
           <span class="user-avatar" aria-hidden="true">{{ session.initials }}</span>
-        </summary>
-        <div class="user-dropdown">
+        </button>
+        <div v-if="userMenuOpen" class="user-dropdown">
           <span class="role">{{ session.roleLabel }}</span>
-          <RouterLink :to="{ name: 'profile' }">Perfil</RouterLink>
+          <RouterLink :to="{ name: 'profile' }" @click="closeUserMenu">Perfil</RouterLink>
           <button type="button" :disabled="session.loading" @click="openLogoutConfirmation">
             {{ session.loading ? 'Cerrando sesión…' : 'Cerrar sesión' }}
           </button>
         </div>
-      </details>
+      </div>
     </header>
 
     <main class="private-content">
