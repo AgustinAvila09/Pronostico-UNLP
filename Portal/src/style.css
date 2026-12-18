@@ -1859,6 +1859,22 @@ body {
   gap: 0.875rem;
 }
 
+.forecast-date-display,
+.forecast-time-display {
+  cursor: pointer;
+  user-select: none;
+  caret-color: transparent;
+}
+
+.forecast-date-picker,
+.forecast-time-picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .forecast-form label {
   display: grid;
   align-content: start;

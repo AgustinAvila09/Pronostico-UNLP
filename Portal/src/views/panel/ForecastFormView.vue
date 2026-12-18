@@ -16,10 +16,25 @@ const saving = ref(false)
 const error = ref('')
 const fieldErrors = ref({})
 const serverWarnings = ref([])
+const generalErrors = reactive({
+  cityId: '',
+  publicationDate: '',
+  publicationTime: '',
+})
 const saved = ref(false)
 const stepIndex = ref(0)
 const formElement = ref(null)
+const publicationDateInput = ref(null)
+const publicationTimeInput = ref(null)
 let loadController
+
+function localDateString(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+  }).format(date)
+}
+
+const minimumPublicationDate = localDateString()
 
 const days = [
   { number: 1, title: 'Día 1 — hoy', periods: ['manana', 'tarde', 'noche'] },
@@ -80,7 +95,6 @@ function blankForm() {
     cityId: '',
     publicationDate: '',
     publicationTime: '',
-    description: '',
     temperatures: Object.fromEntries(days.map(({ number }) => [
       number,
       { min: '', max: '', min_urban: '', max_urban: '', min_suburban: '', max_suburban: '' },
@@ -97,10 +111,14 @@ const isEditing = computed(() => Boolean(route.params.id))
 const selectedCity = computed(() => cities.value.find(({ id }) => String(id) === form.cityId))
 const splitTemperatures = computed(() => selectedCity.value?.splits_urban_suburban === true)
 const previewCityName = computed(() => selectedCity.value?.name || 'Seleccioná una ciudad')
+const publicationDateDisplay = computed(() => {
+  if (!form.publicationDate) return 'Seleccioná una fecha'
+  const [year, month, day] = form.publicationDate.split('-')
+  return `${day}/${month}/${year}`
+})
+const publicationTimeDisplay = computed(() => form.publicationTime || 'Seleccioná una hora')
 const previewForecast = computed(() => {
-  const baseDate = form.publicationDate || new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Argentina/Buenos_Aires',
-  }).format(new Date())
+  const baseDate = form.publicationDate || localDateString()
   const [year, month, day] = baseDate.split('-').map(Number)
   const previewNow = new Date(`${baseDate}T12:00:00-03:00`)
 
@@ -109,22 +127,22 @@ const previewForecast = computed(() => {
       name: previewCityName.value,
       splits_urban_suburban: splitTemperatures.value,
     },
-    publication_time: form.publicationTime || '—',
+    publication_time: form.publicationTime,
     updated_at: null,
     daily_temperatures: days.map(({ number }) => {
       const temperatures = form.temperatures[number]
       return splitTemperatures.value
         ? {
             day: number,
-            min_urban: temperatures.min_urban || '—',
-            max_urban: temperatures.max_urban || '—',
-            min_suburban: temperatures.min_suburban || '—',
-            max_suburban: temperatures.max_suburban || '—',
+            min_urban: temperatures.min_urban === '' ? '' : Number(temperatures.min_urban),
+            max_urban: temperatures.max_urban === '' ? '' : Number(temperatures.max_urban),
+            min_suburban: temperatures.min_suburban === '' ? '' : Number(temperatures.min_suburban),
+            max_suburban: temperatures.max_suburban === '' ? '' : Number(temperatures.max_suburban),
           }
         : {
             day: number,
-            min: temperatures.min || '—',
-            max: temperatures.max || '—',
+            min: temperatures.min === '' ? '' : Number(temperatures.min),
+            max: temperatures.max === '' ? '' : Number(temperatures.max),
           }
     }),
     days: days.map(({ number, periods }) => ({
@@ -134,14 +152,14 @@ const previewForecast = computed(() => {
         const slot = form.slots[number][period]
         return {
           period,
-          condition: slot.condition || '—',
-          temperature: slot.temperature === '' ? '—' : Number(slot.temperature),
+          condition: slot.condition,
+          temperature: slot.temperature === '' ? '' : Number(slot.temperature),
           precipitation_probability: slot.probability && slot.probability !== 'sin_probabilidad'
             ? slot.probability
             : null,
           wind: {
-            intensity: slot.intensity || '—',
-            direction: slot.direction || '—',
+            intensity: slot.intensity,
+            direction: slot.direction,
             gusts_kmh: slot.gusts === '' ? null : Number(slot.gusts),
           },
         }
@@ -197,7 +215,6 @@ function populateForm(forecast) {
   form.cityId = String(forecast.city_id)
   form.publicationDate = forecast.publication_date
   form.publicationTime = forecast.publication_time
-  form.description = forecast.description || ''
 
   for (const temperature of forecast.daily_temperatures) {
     Object.assign(form.temperatures[temperature.day], temperature)
@@ -263,7 +280,6 @@ function makePayload() {
     city_id: Number(form.cityId),
     publication_date: form.publicationDate,
     publication_time: form.publicationTime,
-    description: form.description,
     daily_temperatures: days.map(({ number }) => ({
       day: number,
       ...Object.fromEntries(temperatureFields.value.map(({ key }) => [
@@ -320,12 +336,43 @@ async function submitForecast() {
 }
 
 function nextStep() {
-  if (!formElement.value?.reportValidity()) return
+  if (stepIndex.value === 0) {
+    if (!validateGeneralStep()) return
+  } else if (!formElement.value?.reportValidity()) {
+    return
+  }
   stepIndex.value = Math.min(stepIndex.value + 1, finalStep)
+}
+
+function validateGeneralStep() {
+  generalErrors.cityId = form.cityId ? '' : 'Seleccioná una ciudad.'
+  generalErrors.publicationDate = !form.publicationDate
+    ? 'Seleccioná una fecha de publicación.'
+    : form.publicationDate < minimumPublicationDate
+      ? 'La fecha no puede ser anterior a hoy.'
+      : ''
+  generalErrors.publicationTime = form.publicationTime
+    ? ''
+    : 'Seleccioná una hora de publicación.'
+  return !generalErrors.cityId && !generalErrors.publicationDate && !generalErrors.publicationTime
 }
 
 function previousStep() {
   stepIndex.value = Math.max(stepIndex.value - 1, 0)
+}
+
+function openDatePicker() {
+  const input = publicationDateInput.value
+  if (!input || saving.value || saved.value) return
+  if (typeof input.showPicker === 'function') input.showPicker()
+  else input.click()
+}
+
+function openTimePicker() {
+  const input = publicationTimeInput.value
+  if (!input || saving.value || saved.value) return
+  if (typeof input.showPicker === 'function') input.showPicker()
+  else input.click()
 }
 
 watch(() => route.params.id, loadForm, { immediate: true })
@@ -379,39 +426,94 @@ onBeforeUnmount(() => loadController?.abort())
       </nav>
 
       <div class="wizard-live-layout">
-        <form ref="formElement" class="forecast-form" @submit.prevent="submitForecast">
+        <form ref="formElement" class="forecast-form" novalidate @submit.prevent="submitForecast">
         <section v-if="stepIndex === 0" class="forecast-form-section">
           <h2>Información general</h2>
           <p>Pronosticador: <strong>{{ session.fullName || 'Usuario autenticado' }}</strong></p>
           <div class="forecast-form-general">
             <label>
               Ciudad *
-              <select v-model="form.cityId" required :disabled="saving || saved">
+              <select
+                v-model="form.cityId"
+                required
+                :aria-invalid="Boolean(generalErrors.cityId)"
+                :aria-describedby="generalErrors.cityId ? 'city-error' : undefined"
+                :disabled="saving || saved"
+                @change="generalErrors.cityId = ''"
+              >
                 <option value="" disabled>Seleccioná una ciudad</option>
                 <option v-for="city in cities" :key="city.id" :value="String(city.id)">
                   {{ city.name }}{{ city.splits_urban_suburban ? ' (urbana y suburbana)' : '' }}
                 </option>
               </select>
+              <p v-if="generalErrors.cityId" id="city-error" class="field-error">
+                {{ generalErrors.cityId }}
+              </p>
             </label>
             <label>
               Fecha de publicación *
-              <input v-model="form.publicationDate" type="date" required :disabled="saving || saved">
+              <input
+                class="forecast-date-display"
+                type="text"
+                :value="publicationDateDisplay"
+                readonly
+                aria-readonly="true"
+                :aria-invalid="Boolean(generalErrors.publicationDate)"
+                :aria-describedby="generalErrors.publicationDate ? 'publication-date-error' : undefined"
+                :disabled="saving || saved"
+                @mousedown.prevent
+                @click="openDatePicker"
+                @keydown.enter.prevent="openDatePicker"
+                @keydown.space.prevent="openDatePicker"
+              >
+              <input
+                ref="publicationDateInput"
+                v-model="form.publicationDate"
+                class="forecast-date-picker"
+                type="date"
+                :min="minimumPublicationDate"
+                required
+                tabindex="-1"
+                aria-hidden="true"
+                :disabled="saving || saved"
+                @change="generalErrors.publicationDate = ''"
+              >
+              <p v-if="generalErrors.publicationDate" id="publication-date-error" class="field-error">
+                {{ generalErrors.publicationDate }}
+              </p>
             </label>
             <label>
               Hora de publicación *
-              <input v-model="form.publicationTime" type="time" required :disabled="saving || saved">
+              <input
+                class="forecast-time-display"
+                type="text"
+                :value="publicationTimeDisplay"
+                readonly
+                aria-readonly="true"
+                :aria-invalid="Boolean(generalErrors.publicationTime)"
+                :aria-describedby="generalErrors.publicationTime ? 'publication-time-error' : undefined"
+                :disabled="saving || saved"
+                @mousedown.prevent
+                @click="openTimePicker"
+                @keydown.enter.prevent="openTimePicker"
+                @keydown.space.prevent="openTimePicker"
+              >
+              <input
+                ref="publicationTimeInput"
+                v-model="form.publicationTime"
+                class="forecast-time-picker"
+                type="time"
+                required
+                tabindex="-1"
+                aria-hidden="true"
+                :disabled="saving || saved"
+                @change="generalErrors.publicationTime = ''"
+              >
+              <p v-if="generalErrors.publicationTime" id="publication-time-error" class="field-error">
+                {{ generalErrors.publicationTime }}
+              </p>
             </label>
           </div>
-          <label class="forecast-form-description">
-            Descripción extendida (opcional)
-            <textarea
-              v-model="form.description"
-              maxlength="2000"
-              rows="3"
-              :disabled="saving || saved"
-            />
-            <span>{{ form.description.length }}/2000</span>
-          </label>
         </section>
 
         <section v-else-if="currentDay" class="forecast-form-section">
@@ -557,7 +659,6 @@ onBeforeUnmount(() => loadController?.abort())
             <li v-for="warning in warningMessages" :key="warning">{{ warning }}</li>
           </ul>
           <p v-else class="forecast-form-hint">No hay advertencias para los valores ingresados.</p>
-          <p v-if="form.description"><strong>Descripción:</strong> {{ form.description }}</p>
         </section>
 
         <div class="forecast-form-actions">
@@ -597,7 +698,10 @@ onBeforeUnmount(() => loadController?.abort())
             <p>Se actualiza mientras cargás los datos, para que veas cómo va quedando el pronóstico.</p>
           </div>
           <div class="forecast-live-plate">
-            <ForecastPlate :city-name="previewCityName" :forecast="previewForecast" />
+            <ForecastPlate
+              :city-name="previewCityName"
+              :forecast="previewForecast"
+            />
           </div>
         </aside>
       </div>
