@@ -105,6 +105,22 @@ export const useSessionStore = defineStore('session', {
       }
     },
 
+    async changePassword(passwords) {
+      this.loading = true
+      this.error = null
+
+      try {
+        const user = await apiRequest('/auth/password', {
+          method: 'PATCH',
+          body: passwords,
+          csrfToken: this.csrfToken,
+        })
+        this.setUser(user)
+      } finally {
+        this.loading = false
+      }
+    },
+
     async logout() {
       if (!this.isAuthenticated) {
         this.clearUser()

@@ -1537,6 +1537,54 @@ body {
   background: #eef2f6;
 }
 
+.profile-page .password-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.profile-page .password-input input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.profile-page .password-input button {
+  display: grid;
+  width: 44px;
+  min-height: 41px;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid #dce5ed;
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+  color: #153b5b;
+  background: #eef2f6;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-page .password-input button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.profile-page .password-input button:hover:not(:disabled),
+.profile-page .password-input button:focus-visible {
+  background: #e0eaf2;
+}
+
+.profile-page .password-input button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 .profile-page .field .hint {
   margin-top: 5px;
   color: #7b8fa2;
