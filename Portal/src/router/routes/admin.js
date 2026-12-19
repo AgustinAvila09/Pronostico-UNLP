@@ -17,6 +17,12 @@ export default [
         meta: { title: 'Ciudades' },
       },
       {
+        path: 'ciudades/nueva',
+        name: 'admin-city-create',
+        component: () => import('../../views/admin/CityCreateView.vue'),
+        meta: { title: 'Nueva ciudad' },
+      },
+      {
         path: 'institucional',
         name: 'admin-institutional',
         component: () => import('../../views/admin/InstitutionalView.vue'),
