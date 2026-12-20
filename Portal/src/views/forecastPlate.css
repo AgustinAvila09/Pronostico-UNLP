@@ -1,0 +1,381 @@
+@font-face {
+  font-family: 'Montserrat Plate';
+  src: url('../assets/forecast/montserrat-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* El ancho de la placa es la unidad de escala en el portal, el panel y el JPG. */
+.forecast-plate {
+  --plate-brand: #003f6b;
+  --plate-navy: #003c60;
+  --plate-blue: #528fc5;
+  --plate-light: #6ba5d7;
+  --plate-ice: #d8e9f1;
+  --plate-period: #d4e2eb;
+  --plate-band: #245687;
+  --plate-paper: #efefef;
+  --plate-issue: #cae1f1;
+  container-type: inline-size;
+  min-width: 0;
+  font-family: 'Montserrat Plate', Arial, sans-serif;
+  text-align: center;
+  line-height: 1.1;
+  color: white;
+}
+
+.plate-sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--plate-paper);
+  font-size: 2.25cqi;
+  font-weight: 800;
+}
+
+.plate-sheet + .plate-sheet { margin-top: 2cqi; }
+
+.plate-sheet :is(h2, h3, h4, dl, dd) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.forecast-plate-header {
+  position: absolute;
+  inset: 2.6% 1.875% auto;
+  height: 8.9%;
+  border: .39cqi solid;
+  border-radius: 10cqi;
+  color: var(--plate-brand);
+  background: white;
+  text-transform: uppercase;
+}
+
+.forecast-plate-title {
+  position: absolute;
+  top: -2.35cqi;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--plate-brand);
+  color: white;
+  border: .28cqi solid;
+  border-radius: 4cqi;
+  font-size: 1.82cqi;
+  line-height: 3.68cqi;
+  padding-inline: 5.5cqi;
+}
+
+.forecast-plate-header img {
+  position: absolute;
+  height: auto;
+}
+
+.plate-faculty { width: 17.4%; left: 3.9%; top: 19%; }
+.plate-group { width: 9.45%; left: 24.7%; top: 17%; }
+.plate-university { width: 15.85%; right: 3%; top: 16.5%; }
+
+.forecast-plate-header h2 {
+  position: absolute;
+  inset: 15% 20.5% 0 34.5%;
+  display: grid;
+  place-items: center;
+  letter-spacing: -.025em;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.forecast-issue {
+  position: absolute;
+  z-index: 1;
+  top: 13.7%;
+  left: 19.3%;
+  width: 61.4%;
+  height: 4.85%;
+  border-radius: 6cqi;
+  border: .3cqi solid white;
+  display: grid;
+  grid-template-columns: 40.5% 23.5% 36%;
+  align-items: center;
+  color: var(--plate-brand);
+  background: var(--plate-issue);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.forecast-issue time { font-size: 2.9cqi; }
+.forecast-issue strong { font-size: 2.6cqi; font-weight: 900; }
+.forecast-issue :is(time, strong) { padding-top: .65cqi; }
+.forecast-issue span {
+  border-left: .18cqi solid #98b9cd;
+  font-size: 1.73cqi;
+  font-weight: 800;
+  text-align: left;
+  padding-left: 2.3cqi;
+}
+
+.forecast-daily {
+  position: absolute;
+  inset: 17.08% 1.875% auto;
+  height: 40.5%;
+  border-radius: 3.7cqi;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 24% 76%;
+  grid-template-rows: 28.5% 32% 19.75% 19.75%;
+  background: var(--plate-navy);
+}
+
+.forecast-daily + .forecast-daily {
+  top: 58%;
+  background: var(--plate-blue);
+}
+
+.plate-sheet h3 {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  font-size: 4cqi;
+}
+
+.forecast-daily h3 {
+  margin: 4cqi 0 0 1.35cqi;
+  text-align: left;
+}
+
+.forecast-daily .plate-long-day { font-size: 3.05cqi; }
+.forecast-daily .plate-temperatures {
+  grid-area: 2 / 1;
+  border-radius: 0 3.7cqi 0 0;
+  background: var(--plate-light);
+  padding: 2.75cqi 1.9cqi 0;
+}
+
+.forecast-daily + .forecast-daily .plate-temperatures { background: var(--plate-navy); }
+.plate-temperatures { font-weight: 500; }
+.plate-temperature-title,
+.plate-temperatures dt {
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+
+.plate-temperature-title {
+  margin-bottom: 1.25cqi;
+  font-size: 2.2cqi;
+}
+
+.plate-temperatures dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.plate-temperatures dt {
+  font-size: 2.38cqi;
+  opacity: .65;
+}
+
+.plate-temperatures dd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .68cqi;
+  font-size: 2.85cqi;
+  letter-spacing: -.04em;
+}
+
+.plate-temperatures svg { width: 1.7cqi; flex: none; }
+.plate-hot { color: #ed1526; }
+.plate-temperatures span { display: block; white-space: nowrap; }
+.plate-temperatures small { font-size: .69em; vertical-align: .11em; letter-spacing: 0; }
+.plate-temperatures .plate-long-value { font-size: .74em; }
+.forecast-daily .plate-split { padding: 1.85cqi 1.1cqi 0; }
+.plate-split .plate-temperature-title { margin-bottom: 1.1cqi; }
+.plate-split dd { font-size: 2.75cqi; gap: .5cqi; margin-top: .65cqi; }
+.plate-split dd span + span { opacity: .88; }
+.plate-note {
+  position: absolute;
+  bottom: .16%;
+  width: 100%;
+  color: var(--plate-brand);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.25cqi;
+}
+
+.plate-periods {
+  display: grid;
+  grid-template-columns: repeat(var(--period-count), minmax(0, 1fr));
+}
+
+.forecast-daily .plate-periods {
+  grid-area: 1 / 2 / 3;
+  margin: 3.25cqi 1.35cqi 0;
+}
+
+.plate-period {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.plate-period h4 {
+  text-transform: uppercase;
+  width: 100%;
+  background: var(--plate-band);
+  font-weight: 400;
+  font-size: 2.4cqi;
+  line-height: 3.4cqi;
+  align-self: start;
+}
+
+.forecast-daily .plate-period:first-child h4 { border-radius: 4cqi 0 0 4cqi; }
+.forecast-daily .plate-period:last-child h4 { border-radius: 0 4cqi 4cqi 0; }
+.forecast-daily + .forecast-daily h4,
+.plate-outlook-day:first-child h4 {
+  color: var(--plate-brand);
+  background: var(--plate-period);
+}
+
+.forecast-daily + .forecast-daily h4 { font-size: 2.15cqi; line-height: 3.15cqi; }
+
+.forecast-weather-symbol {
+  position: absolute;
+  width: 15.625cqi;
+  top: 49%;
+  transform: translateY(-50%);
+}
+
+.plate-reading {
+  position: absolute;
+  bottom: 1.2cqi;
+  font-size: 3.65cqi;
+  letter-spacing: -.015em;
+  font-weight: 750;
+  text-shadow: 0 .15cqi .25cqi #0003;
+}
+
+.plate-reading span { font-weight: 400; font-size: .95em; }
+.plate-winds,
+.plate-sky {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 24% repeat(var(--period-count), minmax(0, 1fr));
+  align-items: center;
+  letter-spacing: -.02em;
+  padding-top: .7cqi;
+}
+
+.plate-winds,
+.forecast-daily + .forecast-daily .plate-sky {
+  background: var(--plate-ice);
+  color: var(--plate-brand);
+}
+
+.forecast-daily + .forecast-daily .plate-winds { background: var(--plate-band); color: white; }
+.plate-winds strong,
+.plate-sky strong {
+  font-size: 4cqi;
+  font-weight: 900;
+  padding-left: 2.2cqi;
+  text-align: left;
+}
+
+.plate-winds span,
+.plate-sky span {
+  padding-inline: .5cqi;
+  text-wrap: balance;
+}
+
+.plate-winds span { font-size: 2.85cqi; }
+.plate-sky span { font-size: 2.48cqi; }
+.plate-sky .plate-probability { font-size: 2.3cqi; }
+.forecast-daily + .forecast-daily .plate-winds span { font-size: 2.63cqi; }
+.forecast-daily + .forecast-daily .plate-sky span { font-size: 2.38cqi; }
+.forecast-daily + .forecast-daily .plate-sky .plate-probability {
+  font-size: 1.82cqi;
+  letter-spacing: -.035em;
+  padding-inline: .34cqi;
+}
+
+/* Los días 3 y 4 conservan las dos columnas incluso en la vista previa angosta. */
+.plate-extended {
+  background: linear-gradient(var(--plate-paper) 96.65%, var(--plate-brand) 96.65%);
+}
+
+.forecast-outlook {
+  position: absolute;
+  inset: 15.2% 5.55% 10%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.25cqi;
+}
+
+.plate-outlook-day {
+  position: relative;
+  background: var(--plate-navy);
+  border-radius: 7.4cqi;
+}
+
+.plate-outlook-day:first-child { background: var(--plate-light); }
+.plate-outlook-day h3 {
+  font-size: 6.6cqi;
+  margin-top: 10cqi;
+}
+
+.plate-outlook-day .plate-long-day { font-size: 5.55cqi; line-height: 7.26cqi; }
+.plate-outlook-day time {
+  display: block;
+  margin-top: .75cqi;
+  font-weight: 300;
+  font-size: 4.1cqi;
+  opacity: .85;
+}
+
+.plate-outlook-day .plate-periods {
+  position: absolute;
+  inset: 27.7% 4.4% 43.4% 2%;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.6cqi;
+}
+
+.plate-outlook-day h4 {
+  border-radius: 4cqi;
+  font-size: 1.5cqi;
+  font-weight: 500;
+  line-height: 2.4cqi;
+}
+
+.plate-outlook-day .forecast-weather-symbol { top: 50%; width: 16.1cqi; }
+.plate-outlook-day .plate-temperatures {
+  position: absolute;
+  inset: 56.5% 16% auto;
+}
+
+.plate-outlook-day .plate-split {
+  inset: 56.5% 12% auto;
+}
+
+.plate-outlook-sky,
+.plate-outlook-wind,
+.plate-arrows {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.15cqi;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.plate-outlook-sky { top: 66.5%; height: 11%; }
+.plate-arrows { top: 78%; height: 6.4%; gap: 4.8cqi; }
+.plate-arrows svg { width: 5cqi; }
+.plate-outlook-wind { top: 85%; height: 10.8%; font-weight: 700; }
+.plate-outlook-day .plate-long-text { font-size: 1.84cqi; }
+.plate-extended .plate-note { bottom: 4.5%; font-size: 2.15cqi; }

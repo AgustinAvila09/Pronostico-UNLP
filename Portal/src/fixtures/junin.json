@@ -1,0 +1,201 @@
+{
+  "cities": {
+    "items": [
+      {
+        "name": "Junín",
+        "latitude": -34.59394,
+        "longitude": -60.94643,
+        "id": 2,
+        "province": "Buenos Aires",
+        "splits_urban_suburban": false
+      }
+    ]
+  },
+  "forecasts": {
+    "items": [
+      {
+        "city": {
+          "id": 2,
+          "name": "Junín",
+          "province": "Buenos Aires",
+          "splits_urban_suburban": false
+        },
+        "created_at": "2026-12-20T07:00:00-03:00",
+        "daily_temperatures": [
+          {
+            "day": 1,
+            "min": 17,
+            "max": 32
+          },
+          {
+            "day": 2,
+            "min": 19,
+            "max": 33
+          },
+          {
+            "day": 3,
+            "min": 15,
+            "max": 24
+          },
+          {
+            "day": 4,
+            "min": 13,
+            "max": 26
+          }
+        ],
+        "days": [
+          {
+            "date": "2026-12-20",
+            "day": 1,
+            "slots": [
+              {
+                "condition": "despejado",
+                "period": "manana",
+                "precipitation_probability": null,
+                "temperature": 22,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "despejado",
+                "period": "tarde",
+                "precipitation_probability": null,
+                "temperature": 32,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "moderados"
+                }
+              },
+              {
+                "condition": "tormentas aisladas",
+                "period": "noche",
+                "precipitation_probability": "0-10",
+                "temperature": 25,
+                "wind": {
+                  "direction": "noreste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-12-21",
+            "day": 2,
+            "slots": [
+              {
+                "condition": "parcialmente nublado",
+                "period": "madrugada",
+                "precipitation_probability": null,
+                "temperature": 20,
+                "wind": {
+                  "direction": "noreste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "algo nublado",
+                "period": "manana",
+                "precipitation_probability": null,
+                "temperature": 25,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "moderados"
+                }
+              },
+              {
+                "condition": "tormentas aisladas",
+                "period": "tarde",
+                "precipitation_probability": "40-70",
+                "temperature": 33,
+                "wind": {
+                  "direction": "noroeste",
+                  "gusts_kmh": 60,
+                  "intensity": "regulares"
+                }
+              },
+              {
+                "condition": "lluvias y tormentas",
+                "period": "noche",
+                "precipitation_probability": "70-100",
+                "temperature": 21,
+                "wind": {
+                  "direction": "sudoeste",
+                  "gusts_kmh": 75,
+                  "intensity": "fuertes"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "day": 3,
+            "slots": [
+              {
+                "condition": "lluvias",
+                "period": "madrugada_manana",
+                "precipitation_probability": "40-70",
+                "temperature": null,
+                "wind": {
+                  "direction": "sudoeste",
+                  "gusts_kmh": null,
+                  "intensity": "moderados"
+                }
+              },
+              {
+                "condition": "algo nublado",
+                "period": "tarde_noche",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "sur",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-12-23",
+            "day": 4,
+            "slots": [
+              {
+                "condition": "despejado",
+                "period": "madrugada_manana",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "sudeste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "despejado",
+                "period": "tarde_noche",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "este",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          }
+        ],
+        "description": null,
+        "id": 5,
+        "publication_date": "2026-12-20",
+        "publication_time": "09:30",
+        "updated_at": null
+      }
+    ]
+  }
+}

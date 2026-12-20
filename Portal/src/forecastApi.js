@@ -9,24 +9,6 @@ const periodLabels = {
   tarde_noche: 'Tarde / Noche',
 }
 
-const icons = {
-  despejado: '☀️',
-  'ligeramente nublado': '🌤️',
-  'algo nublado': '⛅',
-  'parcialmente nublado': '🌥️',
-  cubierto: '☁️',
-  neblinas: '🌫️',
-  nieblas: '🌫️',
-  lluvias: '🌧️',
-  'lluvias aisladas': '🌧️',
-  lloviznas: '🌧️',
-  'lluvias y tormentas': '⛈️',
-  'lluvias y tormentas aisladas': '⛈️',
-  'tormentas aisladas': '🌩️',
-}
-const clearSky = ['despejado', 'ligeramente nublado']
-const nightPeriods = ['madrugada', 'noche']
-
 const probabilityLabels = {
   0: '0 %',
   '0-10': '0 a 10 %',
@@ -52,13 +34,15 @@ function dayLabel(date, now) {
 }
 
 function toPeriod(slot) {
-  const night = nightPeriods.includes(slot.period) && clearSky.includes(slot.condition)
   return {
     label: periodLabels[slot.period],
-    icon: night ? '🌙' : icons[slot.condition],
+    period: slot.period,
+    condition: slot.condition,
     sky: capitalize(slot.condition),
     temperature: slot.temperature,
-    wind: `${capitalize(slot.wind.intensity)} del ${slot.wind.direction}`,
+    direction: slot.wind.direction,
+    intensity: slot.wind.intensity,
+    wind: [capitalize(slot.wind.intensity), slot.wind.direction && `del ${slot.wind.direction}`].filter(Boolean).join(' '),
     gusts: slot.wind.gusts_kmh,
     precipitation: probabilityLabels[slot.precipitation_probability],
   }
@@ -128,12 +112,21 @@ export async function deleteForecast(id, csrfToken) {
 }
 
 export async function getHomeForecasts(signal) {
+  if (import.meta.env.DEV && import.meta.env.VITE_USE_FORECAST_FIXTURE === 'true') {
+    const { cities, forecasts } = await import('./fixtures/forecasts.js')
+    return normalizeHomeForecasts(cities, forecasts, item => new Date(`${item.publication_date}T12:00:00-03:00`))
+  }
+
   const [cities, items] = await Promise.all([
     fetchItems('/cities', signal),
     fetchItems('/forecasts/public', signal),
   ])
+  return normalizeHomeForecasts(cities, items)
+}
+
+function normalizeHomeForecasts(cities, items, getReferenceDate) {
   return {
     cities,
-    forecasts: Object.fromEntries(items.map(item => [item.city.id, toPlate(item)])),
+    forecasts: Object.fromEntries(items.map(item => [item.city.id, toPlate(item, getReferenceDate?.(item))])),
   }
 }

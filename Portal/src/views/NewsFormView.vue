@@ -142,7 +142,7 @@ async function save() {
         bodyHtml: editor.value.innerHTML,
         coverFile: coverFile.value,
         gallery: gallery.value,
-        csrfToken: session.user?.csrf_token,
+        csrfToken: session.csrfToken,
       })
       await router.push(returnRoute)
     } catch (error) {

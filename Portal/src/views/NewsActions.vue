@@ -50,7 +50,7 @@ async function apply(action, payload) {
     if (useNewsMocks) {
       updateDemoNewsFlags(props.item.id, { [action]: payload[action] })
     } else {
-      const { conflict } = await changeNews(props.item.id, action, session.user?.csrf_token, payload)
+      const { conflict } = await changeNews(props.item.id, action, session.csrfToken, payload)
       if (conflict) {
         openConfirmation('pin', { id: conflict.pinned_id, title: conflict.pinned_title })
         return

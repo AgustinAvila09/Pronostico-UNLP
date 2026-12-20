@@ -1,0 +1,201 @@
+{
+  "cities": {
+    "items": [
+      {
+        "name": "Tandil",
+        "latitude": -37.3287,
+        "longitude": -59.1369,
+        "id": 5,
+        "province": "Buenos Aires",
+        "splits_urban_suburban": false
+      }
+    ]
+  },
+  "forecasts": {
+    "items": [
+      {
+        "city": {
+          "id": 5,
+          "name": "Tandil",
+          "province": "Buenos Aires",
+          "splits_urban_suburban": false
+        },
+        "created_at": "2026-07-08T07:00:00-03:00",
+        "daily_temperatures": [
+          {
+            "day": 1,
+            "min": 2,
+            "max": 9
+          },
+          {
+            "day": 2,
+            "min": -2.5,
+            "max": 11
+          },
+          {
+            "day": 3,
+            "min": 0,
+            "max": 14
+          },
+          {
+            "day": 4,
+            "min": 4,
+            "max": 12
+          }
+        ],
+        "days": [
+          {
+            "date": "2026-07-08",
+            "day": 1,
+            "slots": [
+              {
+                "condition": "lloviznas",
+                "period": "manana",
+                "precipitation_probability": "40-70",
+                "temperature": 4,
+                "wind": {
+                  "direction": "sur",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "lluvias aisladas",
+                "period": "tarde",
+                "precipitation_probability": "10-40",
+                "temperature": 9,
+                "wind": {
+                  "direction": "sudeste",
+                  "gusts_kmh": null,
+                  "intensity": "moderados"
+                }
+              },
+              {
+                "condition": "cubierto",
+                "period": "noche",
+                "precipitation_probability": null,
+                "temperature": 3,
+                "wind": {
+                  "direction": "este",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-07-09",
+            "day": 2,
+            "slots": [
+              {
+                "condition": "nieblas",
+                "period": "madrugada",
+                "precipitation_probability": null,
+                "temperature": -2.5,
+                "wind": {
+                  "direction": "este",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "neblinas",
+                "period": "manana",
+                "precipitation_probability": null,
+                "temperature": 0,
+                "wind": {
+                  "direction": "noreste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "despejado",
+                "period": "tarde",
+                "precipitation_probability": null,
+                "temperature": 11,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "despejado",
+                "period": "noche",
+                "precipitation_probability": null,
+                "temperature": 5,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-07-10",
+            "day": 3,
+            "slots": [
+              {
+                "condition": "despejado",
+                "period": "madrugada_manana",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "norte",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "algo nublado",
+                "period": "tarde_noche",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "noreste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              }
+            ]
+          },
+          {
+            "date": "2026-07-11",
+            "day": 4,
+            "slots": [
+              {
+                "condition": "cubierto",
+                "period": "madrugada_manana",
+                "precipitation_probability": null,
+                "temperature": null,
+                "wind": {
+                  "direction": "sudeste",
+                  "gusts_kmh": null,
+                  "intensity": "leves"
+                }
+              },
+              {
+                "condition": "lloviznas",
+                "period": "tarde_noche",
+                "precipitation_probability": "40-70",
+                "temperature": null,
+                "wind": {
+                  "direction": "este",
+                  "gusts_kmh": null,
+                  "intensity": "moderados"
+                }
+              }
+            ]
+          }
+        ],
+        "description": null,
+        "id": 3,
+        "publication_date": "2026-07-08",
+        "publication_time": "08:00",
+        "updated_at": null
+      }
+    ]
+  }
+}

@@ -32,7 +32,7 @@ const pageNumbers = computed(() => {
   <NewsHeader />
   <main class="news-page">
     <h1>Noticias</h1>
-    <p class="news-intro">Novedades institucionales del Grupo de Pronóstico<span v-if="useNewsMocks"> · Datos de prueba</span></p>
+    <p class="news-intro">Novedades institucionales del Grupo de Pronóstico</p>
     <p v-if="loading" role="status">Cargando noticias…</p>
     <p v-else-if="error" role="alert">No pudimos cargar las noticias.</p>
     <p v-else-if="page > lastPage">

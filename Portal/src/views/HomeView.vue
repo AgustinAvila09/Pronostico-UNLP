@@ -74,7 +74,10 @@ onUnmounted(() => window.clearInterval(timer))
           </div>
           <ForecastCityMap v-if="city" :city="city" />
         </div>
-        <ForecastPlate v-if="forecast && city" :city-name="city.name" :forecast="forecast" />
+        <div v-if="forecast && city" class="public-forecast-plates">
+          <ForecastPlate :city-name="city.name" :forecast="forecast" :plate="1" />
+          <ForecastPlate v-if="forecast.days.length > 2" :city-name="city.name" :forecast="forecast" :plate="2" />
+        </div>
         <p v-else-if="city" class="news-intro" role="status">No hay un pronóstico disponible para {{ city.name }}.</p>
       </div>
       <p v-else class="news-intro">Todavía no hay placas de pronóstico disponibles.</p>
