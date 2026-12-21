@@ -2,9 +2,9 @@
 import { computed, ref } from 'vue'
 import NewsHeader from './NewsHeader.vue'
 import PortalFooter from './PortalFooter.vue'
-import { portalContact } from '../portalContact.js'
-import { useNewsMocks } from '../newsApi.js'
+import { usePortalContact } from '../portalContact.js'
 
+const contact = usePortalContact()
 const name = ref('')
 const email = ref('')
 const subject = ref('Consulta general')
@@ -12,10 +12,11 @@ const message = ref('')
 const draftOpened = ref(false)
 const mailto = computed(() => {
   const body = `${message.value.trim()}\r\n\r\n${name.value.trim()}\r\n${email.value.trim()}`
-  return `mailto:${portalContact.email}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`
+  return `${contact.value.emailHref}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`
 })
 
 function openDraft() {
+  if (!contact.value.emailHref) return
   draftOpened.value = true
   window.location.href = mailto.value
 }
@@ -54,20 +55,25 @@ function openDraft() {
           </select>
           <textarea v-model="message" rows="4" aria-label="Mensaje" placeholder="Escribí tu mensaje aquí…"
             required maxlength="1500" @input="$event.target.setCustomValidity($event.target.value.trim() ? '' : 'Escribí un mensaje.')" />
-          <button type="submit">Enviar mensaje</button>
+          <button type="submit" :disabled="!contact.emailHref">Enviar mensaje</button>
           <small role="status">
-            {{ draftOpened ? 'Confirmá el envío en tu aplicación de correo. Si no se abrió, escribinos a' : 'Se abrirá tu aplicación de correo para escribir a' }}
-            <a :href="'mailto:' + portalContact.email">{{ portalContact.email }}</a>
+            <template v-if="contact.loading">Cargando datos de contacto…</template>
+            <template v-else-if="contact.error">No pudimos cargar los datos de contacto. Probá de nuevo más tarde.</template>
+            <template v-else-if="contact.email">
+              {{ draftOpened ? 'Confirmá el envío en tu aplicación de correo. Si no se abrió, escribinos a' : 'Se abrirá tu aplicación de correo para escribir a' }}
+              <a :href="contact.emailHref">{{ contact.email }}</a>
+            </template>
+            <template v-else>Por el momento no hay un correo de contacto disponible.</template>
           </small>
-          <div class="contact-networks">
-            <a :href="portalContact.instagramUrl"><span class="portal-instagram-mark" aria-hidden="true"></span>Instagram</a>
-            <a :href="portalContact.youtubeUrl"><span class="portal-youtube-mark" aria-hidden="true"></span>YouTube</a>
+          <div v-if="contact.instagramUrl || contact.youtubeUrl" class="contact-networks">
+            <a v-if="contact.instagramUrl" :href="contact.instagramUrl"><span class="portal-instagram-mark" aria-hidden="true"></span>Instagram</a>
+            <a v-if="contact.youtubeUrl" :href="contact.youtubeUrl"><span class="portal-youtube-mark" aria-hidden="true"></span>YouTube</a>
           </div>
         </form>
       </section>
     </div>
   </main>
-  <PortalFooter v-bind="useNewsMocks ? portalContact : {}" />
+  <PortalFooter :contact="contact" />
 </template>
 
 <style scoped>
@@ -143,7 +149,8 @@ small a { color: #005a99; }
   text-decoration: none;
 }
 .contact-networks a:hover { background: #dbe7f2; }
-button:hover { background: #005a99; }
+button:hover:not(:disabled) { background: #005a99; }
+button:disabled { opacity: .6; cursor: not-allowed; }
 @media (max-width: 56.25rem) {
   .institutional { padding: 1rem; }
   .institutional-grid { grid-template-columns: 1fr; }

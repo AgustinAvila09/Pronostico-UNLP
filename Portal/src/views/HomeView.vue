@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { summarizeNews } from '../newsFixture.js'
-import { getHomeNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
-import { portalContact } from '../portalContact.js'
+import { getHomeNews, useNewsRequest } from '../newsApi.js'
+import { usePortalContact } from '../portalContact.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
 import PortalFooter from './PortalFooter.vue'
@@ -10,6 +10,7 @@ import ForecastPlate from './ForecastPlate.vue'
 import ForecastCityMap from './ForecastCityMap.vue'
 import { getHomeForecasts } from '../forecastApi.js'
 
+const contact = usePortalContact()
 const {
   data: forecastData, loading: forecastsLoading, error: forecastsError,
 } = useNewsRequest(() => true, (_, signal) => getHomeForecasts(signal))
@@ -120,5 +121,5 @@ onUnmounted(() => window.clearInterval(timer))
       </RouterLink>
     </section>
   </main>
-  <PortalFooter v-bind="useNewsMocks ? portalContact : {}" />
+  <PortalFooter :contact="contact" />
 </template>

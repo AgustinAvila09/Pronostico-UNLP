@@ -13,6 +13,7 @@ export default defineConfig({
       '/api/v1/cities': 'http://127.0.0.1:5001',
       '/api/v1/forecasts': 'http://127.0.0.1:5001',
       '/api/v1/users': 'http://127.0.0.1:5001',
+      '/api/v1/settings': 'http://127.0.0.1:5001',
       '/api/forecasts/export': 'http://127.0.0.1:5001',
       '/media/news': 'http://127.0.0.1:5001',
     },
