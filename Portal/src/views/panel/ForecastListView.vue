@@ -117,6 +117,33 @@ function closeDownloadDialog() {
   downloadForecastId.value = null
 }
 
+async function handleExportExcel() {
+  try {
+    const response = await fetch('/api/forecasts/export', {
+      method: 'GET',
+      credentials: 'include',
+    })
+
+    const contentType = response.headers.get('content-type') || ''
+    if (!response.ok || !contentType.includes('spreadsheetml')) {
+      error.value = 'No pudimos exportar el archivo Excel. Verificá que el backend esté corriendo.'
+      return
+    }
+
+    const blob = await response.blob()
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'pronosticos.xlsx'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.URL.revokeObjectURL(url)
+  } catch (failure) {
+    error.value = 'No pudimos exportar el archivo Excel.'
+  }
+}
+
 watch(page, loadForecasts, { immediate: true })
 onBeforeUnmount(() => requestController?.abort())
 </script>
@@ -128,9 +155,14 @@ onBeforeUnmount(() => requestController?.abort())
         <h1 id="forecast-list-title">Pronósticos</h1>
         <p>Ordenados por fecha de publicación descendente</p>
       </div>
-      <RouterLink class="forecast-new-button" :to="{ name: 'forecast-create' }">
-        + Nuevo pronóstico
-      </RouterLink>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button type="button" class="forecast-action" @click="handleExportExcel">
+          Exportar a Excel
+        </button>
+        <RouterLink class="forecast-new-button" :to="{ name: 'forecast-create' }">
+          + Nuevo pronóstico
+        </RouterLink>
+      </div>
     </header>
 
     <p v-if="loading" class="forecast-list-state" role="status">Cargando pronósticos…</p>
