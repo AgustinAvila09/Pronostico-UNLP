@@ -1,29 +1,25 @@
 <script setup>
-defineProps({ day: { type: Object, required: true }, title: Boolean })
+defineProps({ day: { type: Object, required: true } })
+
+function format(value) {
+  return value == null || value === '' ? '—' : value + '°'
+}
 </script>
 
 <template>
-  <div class="plate-temperatures" :class="{ 'plate-split': day.suburban }">
-    <div v-if="title" class="plate-temperature-title">Temperatura</div>
-    <dl>
-      <div v-for="key in ['min', 'max']" :key="key">
-        <dt :aria-label="key === 'min' ? 'Mínima' : 'Máxima'">{{ key }}</dt>
-        <dd>
-          <svg viewBox="0 0 22 70" :class="{ 'plate-hot': key === 'max' }" aria-hidden="true">
-            <path d="M7 51V6a4 4 0 0 1 8 0v45a9.5 9.5 0 1 1-8 0ZM15 15h5m-5 10h5m-5 10h5m-5 10h5"
-              stroke="currentColor" stroke-width="1.6" fill="none" />
-            <circle cx="11" cy="60" r="7" fill="currentColor" />
-            <path d="M11 60V31" stroke="currentColor" stroke-width="4" />
-          </svg>
-          <div>
-            <span v-for="(values, index) in (day.suburban ? [day, day.suburban] : [day])" :key="index"
-              :class="{ 'plate-long-value': String(values[key]).length > 3 }">
-              <template v-if="values[key] !== '' && values[key] != null">{{ values[key] }}<small>°C</small></template>
-              <template v-else>—</template>{{ index ? '*' : '' }}
-            </span>
-          </div>
-        </dd>
-      </div>
-    </dl>
-  </div>
+  <dl class="plate-temperatures">
+    <div v-for="key of ['min', 'max']" :key="key" class="plate-extreme">
+      <dt>{{ key === 'min' ? 'Mín' : 'Máx' }}</dt>
+      <dd>
+        <svg viewBox="0 0 30 90" aria-hidden="true" :fill="key === 'min' ? '#00bcd4' : '#ef4444'">
+          <path d="M9 55V12a7 7 0 0 1 14 0v43a13.5 13.5 0 1 1-14 0Z" fill="none" stroke="white" stroke-width="3" />
+          <circle cx="16" cy="67" r="10" />
+          <path :d="key === 'min' ? 'M16 28V67' : 'M16 17V67'" stroke-width="6" stroke-linecap="round"
+            :stroke="key === 'min' ? '#00bcd4' : '#ef4444'" />
+        </svg>
+        <span :title="day.suburban ? 'Temperatura urbana' : 'Temperatura'">{{ format(day[key]) }}</span>
+        <small v-if="day.suburban" title="Temperatura suburbana">{{ format(day.suburban[key]) }}*</small>
+      </dd>
+    </div>
+  </dl>
 </template>

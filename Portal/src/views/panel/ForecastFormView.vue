@@ -701,6 +701,7 @@ onBeforeUnmount(() => loadController?.abort())
             <ForecastPlate
               :city-name="previewCityName"
               :forecast="previewForecast"
+              :active-day="currentDay?.number"
             />
           </div>
         </aside>

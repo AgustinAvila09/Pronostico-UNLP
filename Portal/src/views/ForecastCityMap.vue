@@ -1,57 +1,105 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+import iconUrl from 'leaflet/dist/images/marker-icon.png'
+import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png'
+import shadowUrl from 'leaflet/dist/images/marker-shadow.png'
 import { buenosAiresBoundary } from '../buenosAiresBoundary.js'
 
-const props = defineProps({ city: { type: Object, required: true } })
-const canvas = ref(null)
-const size = 640
-const padding = 44
-const points = buenosAiresBoundary.flat()
-const west = Math.min(...points.map(([longitude]) => longitude))
-const east = Math.max(...points.map(([longitude]) => longitude))
-const south = Math.min(...points.map(([, latitude]) => latitude))
-const north = Math.max(...points.map(([, latitude]) => latitude))
+const props = defineProps({ cities: { type: Array, required: true } })
+const selectedCity = defineModel({ type: Number, required: true })
+const container = ref(null)
+const offline = ref(false)
+const markers = new Map()
+const icon = L.icon({
+  iconUrl, iconRetinaUrl, shadowUrl, iconSize: [25, 41], iconAnchor: [12, 41],
+  shadowSize: [41, 41], tooltipAnchor: [0, -34],
+})
+let map
+let resizeObserver
+let overview = true
 
-// La escala horizontal se corrige para la latitud media de la provincia.
-const longitudeScale = Math.cos((north + south) / 2 * Math.PI / 180)
-const scale = (size - 2 * padding) / Math.max((east - west) * longitudeScale, north - south)
-const offsetX = (size - (east - west) * longitudeScale * scale) / 2
-const offsetY = (size - (north - south) * scale) / 2
-
-function project(longitude, latitude) {
-  return [offsetX + (longitude - west) * longitudeScale * scale, offsetY + (north - latitude) * scale]
+function showAll() {
+  overview = true
+  map.stop()
+  const bounds = L.latLngBounds([...markers.values()].map(marker => marker.getLatLng()))
+  if (bounds.isValid()) {
+    map.fitBounds(bounds, { paddingTopLeft: [25, 55], paddingBottomRight: [25, 32], maxZoom: 10, animate: false })
+  } else {
+    map.setView([-36.5, -60], 6)
+  }
 }
 
-const marker = computed(() => {
-  const [x, y] = project(props.city.longitude, props.city.latitude)
-  return { left: `${x / size * 100}%`, top: `${y / size * 100}%` }
-})
+function focusCity(id) {
+  const marker = markers.get(id)
+  if (!marker) return showAll()
+  overview = false
+  const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  map.stop().flyTo(marker.getLatLng(), 10, { animate, duration: 1.15 })
+}
+
+function drawCities() {
+  for (const marker of markers.values()) marker.remove()
+  markers.clear()
+  for (const city of props.cities) {
+    if (!Number.isFinite(city.latitude) || !Number.isFinite(city.longitude)) continue
+    const label = document.createElement('strong')
+    label.textContent = city.name
+    const marker = L.marker([city.latitude, city.longitude], {
+      icon, title: city.name, alt: city.name,
+    }).addTo(map).bindTooltip(label, { direction: 'top' })
+    marker.on('click', () => {
+      if (selectedCity.value === city.id) focusCity(city.id)
+      else selectedCity.value = city.id
+    })
+    markers.set(city.id, marker)
+  }
+  showAll()
+}
 
 onMounted(() => {
-  const context = canvas.value.getContext('2d')
-  if (!context) return
-  context.beginPath()
-  for (const ring of buenosAiresBoundary) {
-    const [first, ...rest] = ring
-    context.moveTo(...project(...first))
-    for (const point of rest) context.lineTo(...project(...point))
-    context.closePath()
-  }
-  context.fillStyle = '#e9efe2'
-  context.fill('evenodd')
-  context.strokeStyle = '#58756b'
-  context.lineWidth = 2.5
-  context.lineJoin = 'round'
-  context.stroke()
+  map = L.map(container.value, { scrollWheelZoom: false, zoomSnap: 0.5 })
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  }).addTo(map)
+
+  // El contorno local mantiene los marcadores utilizables si falla la cartografía.
+  const boundary = L.polygon(buenosAiresBoundary.map(ring => ring.map(([lng, lat]) => [lat, lng])), {
+    color: '#58756b', weight: 1, fillColor: '#e9efe2', fillOpacity: 1, interactive: false,
+  })
+  // Una tesela fallida no debe tapar las que sí llegaron.
+  tiles.on('load', () => {
+    offline.value = !tiles.getContainer().querySelector('.leaflet-tile-loaded')
+    if (offline.value) boundary.addTo(map)
+    else boundary.remove()
+  })
+  drawCities()
+  resizeObserver = new ResizeObserver(() => {
+    map.invalidateSize()
+    if (overview) showAll()
+  })
+  resizeObserver.observe(container.value)
+})
+
+watch(() => props.cities, drawCities)
+watch(selectedCity, focusCity)
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  map?.remove()
 })
 </script>
 
 <template>
-  <figure class="forecast-city-map">
-    <div class="forecast-map-frame" aria-hidden="true">
-      <canvas ref="canvas" :width="size" :height="size"></canvas>
-      <span class="forecast-map-marker" :style="marker">📍</span>
-    </div>
-    <figcaption><strong>{{ city.name }}</strong> · Provincia de Buenos Aires</figcaption>
-  </figure>
+  <div class="forecast-map-frame">
+    <div ref="container" class="forecast-city-map" role="region" aria-label="Mapa de ciudades con pronóstico"></div>
+    <button class="forecast-map-reset" type="button" title="Ver todas las ciudades"
+      aria-label="Ver todas las ciudades" @click="showAll">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+      </svg>
+    </button>
+    <span v-if="offline" class="forecast-map-offline" role="status">Mapa sin conexión</span>
+  </div>
 </template>

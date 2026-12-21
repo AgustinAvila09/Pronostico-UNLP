@@ -1,8 +1,8 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { summarizeNews } from '../newsFixture.js'
 import { getHomeNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
+import { portalContact } from '../portalContact.js'
 import NewsHeader from './NewsHeader.vue'
 import NewsCover from './NewsCover.vue'
 import PortalFooter from './PortalFooter.vue'
@@ -10,33 +10,23 @@ import ForecastPlate from './ForecastPlate.vue'
 import ForecastCityMap from './ForecastCityMap.vue'
 import { getHomeForecasts } from '../forecastApi.js'
 
-const sampleContact = {
-  email: 'contacto@fcaglp.unlp.edu.ar',
-  instagramUrl: 'https://www.instagram.com/grupopronostico.unlp',
-  youtubeUrl: 'https://www.youtube.com/@grupopronosticounlp',
-}
-
 const {
   data: forecastData, loading: forecastsLoading, error: forecastsError,
 } = useNewsRequest(() => true, (_, signal) => getHomeForecasts(signal))
 const cities = computed(() => forecastData.value?.cities ?? [])
 const chosenCity = ref(null)
-// Al entrar se muestra la primera ciudad que ya tenga un pronóstico publicado.
+// La vista inicial prioriza La Plata si tiene pronóstico vigente.
 const selectedCity = computed({
   get: () => chosenCity.value
-    ?? (cities.value.find(option => forecastData.value.forecasts[option.id]) ?? cities.value[0])?.id,
+    ?? cities.value.find(option => option.name === 'La Plata' && forecastData.value.forecasts[option.id])?.id
+    ?? cities.value.find(option => forecastData.value.forecasts[option.id])?.id
+    ?? cities.value[0]?.id,
   set: (id) => { chosenCity.value = id },
 })
 const city = computed(() => cities.value.find(option => option.id === selectedCity.value))
 const forecast = computed(() => forecastData.value?.forecasts[selectedCity.value])
 
 const { data, loading, error } = useNewsRequest(() => true, (_, signal) => getHomeNews(signal))
-const route = useRoute()
-watch([() => route.hash, loading], ([hash, pending]) => {
-  if (hash === '#institucional' && !pending) {
-    document.getElementById('institucional')?.scrollIntoView()
-  }
-}, { flush: 'post' })
 const featured = computed(() => data.value?.featured ?? [])
 const pinned = computed(() => data.value?.pinned)
 const index = ref(0)
@@ -59,28 +49,32 @@ onUnmounted(() => window.clearInterval(timer))
 
 <template>
   <NewsHeader />
-  <main class="news-page">
+  <main class="news-page forecast-home">
     <section aria-labelledby="forecasts-title">
-      <h1 id="forecasts-title">Pronósticos</h1>
-      <p v-if="forecastsLoading" role="status">Cargando pronósticos…</p>
-      <p v-else-if="forecastsError" role="alert">No pudimos cargar los pronósticos.</p>
-      <div v-else-if="cities.length" class="forecast-layout">
+      <h1 id="forecasts-title" class="portal-sr-only">Pronósticos</h1>
+      <div class="forecast-layout">
         <div class="forecast-city-card">
-          <div class="forecast-city-selector">
+          <div v-if="cities.length" class="forecast-city-selector">
             <label for="forecast-city"><span aria-hidden="true">📍</span> Ciudad</label>
             <select id="forecast-city" v-model="selectedCity">
               <option v-for="option in cities" :key="option.id" :value="option.id">{{ option.name }}</option>
             </select>
           </div>
-          <ForecastCityMap v-if="city" :city="city" />
+          <ForecastCityMap v-if="cities.length" v-model="selectedCity" :cities="cities" />
+          <aside class="forecast-alert">
+            <h2><span aria-hidden="true">⚠</span> Alertas SMN</h2>
+            <p>Alertas del Servicio Meteorológico Nacional</p>
+            <a href="https://www.smn.gob.ar/alertas" target="_blank" rel="noopener noreferrer">
+              Ver alerta <span aria-hidden="true">→</span>
+            </a>
+          </aside>
         </div>
-        <div v-if="forecast && city" class="public-forecast-plates">
-          <ForecastPlate :city-name="city.name" :forecast="forecast" :plate="1" />
-          <ForecastPlate v-if="forecast.days.length > 2" :city-name="city.name" :forecast="forecast" :plate="2" />
-        </div>
+        <p v-if="forecastsLoading" role="status">Cargando pronósticos…</p>
+        <p v-else-if="forecastsError" role="alert">No pudimos cargar los pronósticos.</p>
+        <ForecastPlate v-else-if="forecast && city" :key="city.id" :city-name="city.name" :forecast="forecast" />
         <p v-else-if="city" class="news-intro" role="status">No hay un pronóstico disponible para {{ city.name }}.</p>
+        <p v-else class="news-intro">Todavía no hay placas de pronóstico disponibles.</p>
       </div>
-      <p v-else class="news-intro">Todavía no hay placas de pronóstico disponibles.</p>
     </section>
     <p v-if="loading" role="status">Cargando noticias…</p>
     <p v-else-if="error" role="alert">No pudimos cargar las noticias del inicio.</p>
@@ -126,5 +120,5 @@ onUnmounted(() => window.clearInterval(timer))
       </RouterLink>
     </section>
   </main>
-  <PortalFooter v-bind="useNewsMocks ? sampleContact : {}" />
+  <PortalFooter v-bind="useNewsMocks ? portalContact : {}" />
 </template>

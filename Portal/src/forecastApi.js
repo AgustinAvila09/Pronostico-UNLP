@@ -45,18 +45,22 @@ function toPeriod(slot) {
     wind: [capitalize(slot.wind.intensity), slot.wind.direction && `del ${slot.wind.direction}`].filter(Boolean).join(' '),
     gusts: slot.wind.gusts_kmh,
     precipitation: probabilityLabels[slot.precipitation_probability],
+    probability: slot.precipitation_probability,
   }
 }
 
 // Convierte la respuesta de la API (Docs/api.md) a lo que dibuja ForecastPlate.
 export function toPlate(forecast, now = new Date()) {
   const split = forecast.city.splits_urban_suburban
+  const updatedAt = forecast.updated_at || forecast.created_at
   return {
     issuedAt: forecast.publication_time,
-    updatedAt: forecast.updated_at && localTime.format(new Date(forecast.updated_at)),
+    updatedAt: updatedAt && localTime.format(new Date(updatedAt)),
+    outdated: forecast.days[0]?.date < localDate.format(now),
     days: forecast.days.map(({ day, date, slots }) => {
       const temperatures = forecast.daily_temperatures.find(item => item.day === day)
       return {
+        number: day,
         label: dayLabel(date, now),
         date,
         min: split ? temperatures.min_urban : temperatures.min,
