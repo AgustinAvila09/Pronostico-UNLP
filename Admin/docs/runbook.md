@@ -108,3 +108,15 @@ Los respaldos se guardan localmente en la carpeta `backups/` (ignorada por Git).
   Get-Content backups/pronostico_backup.sql | docker compose exec -T db psql -U postgres -d pronostico
   ```
   *(Si querés restaurar desde cero sin conflictos con tablas existentes, primero podés recrear la base o usar `--clean --if-exists` al generar el dump).*
+
+## 6. Instalación en la máquina del cliente: administrador y correo
+
+1. En `Admin/.env` definir una clave real para el administrador (mínimo 8 caracteres) y crearlo:
+   ```bash
+   ADMIN_EMAIL=...
+   ADMIN_PASSWORD=...
+   docker compose exec web flask --app src.web:create_app seed-admin
+   ```
+   No usar `flask seed` en producción: crea usuarios con claves conocidas.
+2. Correo (altas de pronosticadores y recupero de contraseña): en desarrollo va a MailHog (`http://localhost:8025`). En producción, configurar el SMTP de la Facultad en el entorno del servicio `web`: `MAIL_SERVER`, `MAIL_PORT`, `MAIL_FROM` y, si el servidor lo pide, `MAIL_USE_TLS=true`, `MAIL_USERNAME` y `MAIL_PASSWORD`.
+3. Generar una `SECRET_KEY` propia (firma las cookies de sesión). `FLASK_ENV=production` marca la cookie como `Secure`: usarlo sólo si el sistema se sirve por HTTPS; si se accede por `http://`, el login no funcionaría.

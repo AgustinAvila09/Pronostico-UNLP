@@ -496,3 +496,24 @@ Pronosticadores activos, ordenados por apellido. `?page=1&per_page=15` → `{ it
 ## DELETE /api/v1/users/{id}
 
 Baja lógica de un pronosticador. Requiere `X-CSRF-Token`. `204` OK · `404` si no existe, ya fue dado de baja o es un administrador. Sus sesiones dejan de valer en la próxima request; sus pronósticos y noticias se conservan.
+
+# API de contacto y redes
+
+Carril Auth & Administración (Gian). RF 3.6. Implementado en `Admin/src/web/api/settings.py`.
+
+## GET /api/v1/settings/contact
+
+Público. Lo usa el portal (pie e Institucional).
+
+```json
+{ "email": "contacto@fcaglp.unlp.edu.ar", "instagram_url": "https://www.instagram.com/grupopronostico.unlp", "youtube_url": "https://www.youtube.com/@grupopronosticounlp" }
+```
+
+Los valores iniciales los carga la migración y son los que usaba `Portal/src/portalContact.js`. Una red vacía (`""`) no se muestra.
+
+## PUT /api/v1/settings/contact
+
+Sólo administradores (`settings_update`). Requiere `X-CSRF-Token`. Mismo cuerpo que la respuesta del GET.
+
+- `200`: los datos guardados.
+- `422 validation_error`: email vacío o inválido; `instagram_url` que no sea un enlace http(s) de instagram.com; `youtube_url` que no sea de youtube.com o youtu.be. Las redes pueden quedar vacías.
