@@ -1,6 +1,6 @@
 """Gestión de pronosticadores (RF 3.1, 3.2 y 3.3). Sólo administradores."""
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from flask import Blueprint, current_app, jsonify, request
 from sqlalchemy import func
@@ -14,12 +14,18 @@ from src.web.errors import error_response
 
 users_bp = Blueprint("users", __name__)
 
+# Hora de Buenos Aires (UTC-3, sin horario de verano), como pide el contrato.
+BUENOS_AIRES = timezone(timedelta(hours=-3))
+
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 def _user_dict(user):
     data = user.to_dict()
-    data["created_at"] = user.created_at.isoformat() if user.created_at else None
+    created = user.created_at
+    if created is not None and created.tzinfo is None:
+        created = created.replace(tzinfo=timezone.utc)
+    data["created_at"] = created.astimezone(BUENOS_AIRES).isoformat() if created else None
     return data
 
 
