@@ -119,7 +119,32 @@ async function cancelLogin() {
             {{ session.loading ? 'Ingresando…' : 'Ingresar' }}
           </button>
         </div>
+
+        <div class="auth-footer">
+          <RouterLink class="auth-link" :to="{ name: 'password-recovery' }">
+            ¿Olvidaste tu contraseña?
+          </RouterLink>
+        </div>
       </form>
     </section>
   </main>
 </template>
+
+<style scoped>
+.auth-footer {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.auth-link {
+  color: #153b5b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover,
+.auth-link:focus-visible {
+  text-decoration: underline;
+}
+</style>
