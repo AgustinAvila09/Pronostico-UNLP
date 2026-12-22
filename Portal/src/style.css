@@ -348,6 +348,10 @@ body {
   cursor: pointer;
 }
 
+.private-header .user-dropdown .user-profile-link {
+  text-transform: none;
+}
+
 .private-header .user-dropdown a:hover,
 .private-header .user-dropdown a:focus,
 .private-header .user-dropdown button:hover,

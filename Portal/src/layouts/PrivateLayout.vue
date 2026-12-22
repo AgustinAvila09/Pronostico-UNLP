@@ -66,7 +66,13 @@ function toggleUserMenu() {
         </button>
         <div v-if="userMenuOpen" class="user-dropdown">
           <span class="role">{{ session.roleLabel }}</span>
-          <RouterLink :to="{ name: 'profile' }" @click="closeUserMenu">Perfil</RouterLink>
+          <RouterLink
+            class="user-profile-link"
+            :to="{ name: 'profile' }"
+            @click="closeUserMenu"
+          >
+            Perfil
+          </RouterLink>
           <button type="button" :disabled="session.loading" @click="openLogoutConfirmation">
             {{ session.loading ? 'Cerrando sesión…' : 'Cerrar sesión' }}
           </button>
