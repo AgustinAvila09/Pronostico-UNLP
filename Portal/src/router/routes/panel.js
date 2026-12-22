@@ -52,6 +52,13 @@ export default [
         props: true,
         meta: { title: 'Previsualizar pronóstico' },
       },
+      {
+        path: 'pronosticos/:id/previsualizar-descarga',
+        name: 'forecast-download-preview',
+        component: () => import('../../views/panel/ForecastDownloadPreviewView.vue'),
+        props: true,
+        meta: { title: 'Previsualizar descarga' },
+      },
     ],
   },
 ]

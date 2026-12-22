@@ -100,8 +100,7 @@ loadCities()
       {{ successMessage }}
     </p>
 
-    <section class="cities-list-card" aria-labelledby="cities-list-title">
-      <h4 id="cities-list-title">Ciudades habilitadas</h4>
+    <section class="cities-list-section" aria-label="Ciudades habilitadas">
       <p v-if="loading" class="cities-state" role="status">Cargando ciudades…</p>
       <div v-else-if="error" class="cities-state cities-error" role="alert">
         <p>{{ error }}</p>

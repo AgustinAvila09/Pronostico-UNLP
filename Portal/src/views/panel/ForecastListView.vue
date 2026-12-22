@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { deleteForecast, listForecasts } from '../../forecasts/forecastPanelApi.js'
 import { useSessionStore } from '../../stores/session.js'
-import ForecastDownloadDialog from './ForecastDownloadDialog.vue'
 
 const forecasts = ref([])
 const total = ref(0)
@@ -11,11 +11,10 @@ const error = ref('')
 const deleteError = ref('')
 const selectedForecast = ref(null)
 const deleting = ref(false)
-const downloadDialogOpen = ref(false)
-const downloadForecastId = ref(null)
 const page = ref(1)
 const pageSize = 15
 const session = useSessionStore()
+const router = useRouter()
 let requestController
 
 const sortedForecasts = computed(() => [...forecasts.value].sort(
@@ -107,14 +106,8 @@ async function confirmDelete() {
   }
 }
 
-function openDownloadDialog(id) {
-  downloadForecastId.value = String(id)
-  downloadDialogOpen.value = true
-}
-
-function closeDownloadDialog() {
-  downloadDialogOpen.value = false
-  downloadForecastId.value = null
+function openDownloadPreview(id) {
+  router.push({ name: 'forecast-download-preview', params: { id: String(id) } })
 }
 
 async function handleExportExcel() {
@@ -231,7 +224,7 @@ onBeforeUnmount(() => requestController?.abort())
                     class="forecast-action"
                     type="button"
                     title="Descargar las placas JPG."
-                    @click="openDownloadDialog(forecast.id)"
+                    @click="openDownloadPreview(forecast.id)"
                   >
                     Descargar JPGs
                   </button>
@@ -307,11 +300,5 @@ onBeforeUnmount(() => requestController?.abort())
       </section>
     </div>
 
-    <ForecastDownloadDialog
-      v-if="downloadForecastId"
-      :id="downloadForecastId"
-      :open="downloadDialogOpen"
-      @close="closeDownloadDialog"
-    />
   </section>
 </template>

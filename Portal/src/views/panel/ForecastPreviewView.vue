@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { getForecast, toPlate } from '../../forecastApi.js'
 import { useNewsRequest } from '../../newsApi.js'
 import ForecastPlate from '../ForecastPlate.vue'
-import ForecastDownloadDialog from './ForecastDownloadDialog.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
+const router = useRouter()
 
 const { data: forecast, loading, error } = useNewsRequest(() => props.id, getForecast)
 // "Hoy" es el día de publicación, no el día en que se mira la vista previa.
@@ -16,7 +17,9 @@ const publication = computed(() => {
   return `${day}/${month}/${year} · ${forecast.value.publication_time} hs`
 })
 
-const downloadDialogOpen = ref(false)
+function openDownloadPreview() {
+  router.push({ name: 'forecast-download-preview', params: { id: props.id } })
+}
 </script>
 
 <template>
@@ -33,7 +36,7 @@ const downloadDialogOpen = ref(false)
             Estado: {{ forecast.status === 'published' ? 'Publicado' : 'No publicado' }}
           </p>
         </div>
-        <button type="button" class="news-outline" @click="downloadDialogOpen = true">
+        <button type="button" class="news-outline" @click="openDownloadPreview">
           Descargar placas JPG
         </button>
       </header>
@@ -42,12 +45,6 @@ const downloadDialogOpen = ref(false)
           <ForecastPlate :city-name="forecast.city.name" :forecast="plateData" :plate="plate" />
         </div>
       </div>
-      <ForecastDownloadDialog
-        :id="props.id"
-        :forecast="forecast"
-        :open="downloadDialogOpen"
-        @close="downloadDialogOpen = false"
-      />
     </template>
     <RouterLink class="news-back" :to="{ name: 'forecasts' }">Volver</RouterLink>
   </main>

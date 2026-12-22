@@ -362,7 +362,7 @@ body {
 
 .private-content {
   min-height: calc(100vh - 4.75rem);
-  padding: 2rem;
+  padding: 1rem 1.25rem;
 }
 
 .private-error {
@@ -375,7 +375,7 @@ body {
 }
 
 .forecast-list {
-  max-width: 90rem;
+  max-width: 70rem;
   margin: 0 auto;
 }
 
@@ -406,7 +406,7 @@ body {
   min-height: 2.5rem;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 0.5rem;
   color: white;
   background: #153b5b;
@@ -496,7 +496,7 @@ body {
   min-height: 1.8rem;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 0.6rem;
+  padding: 0.25rem 0.45rem;
   border: 1px solid #153b5b;
   border-radius: 0.45rem;
   color: #153b5b;
@@ -616,26 +616,6 @@ body {
   border-radius: 0.75rem;
   background: white;
   box-shadow: 0 1rem 2.5rem rgb(9 30 48 / 25%);
-}
-
-.forecast-download-dialog {
-  width: min(100%, 30rem);
-  padding: 1.5rem;
-  border: 1px solid #dce5ed;
-  border-radius: 0.75rem;
-  background: white;
-  box-shadow: 0 1rem 2.5rem rgb(9 30 48 / 25%);
-}
-
-.forecast-download-dialog > h2 {
-  margin: 0;
-  color: #153b5b;
-  font-size: 1.125rem;
-}
-
-.forecast-download-dialog p {
-  color: #526474;
-  line-height: 1.6;
 }
 
 .forecast-download-source {
@@ -1753,19 +1733,20 @@ body {
 }
 
 .forecasters-page {
-  width: 100%;
-  max-width: 70rem;
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
   font-family: 'Inter', Arial, sans-serif;
 }
 
 .forecasters-page .admin-top {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .forecasters-page .admin-top h3 {
@@ -1788,7 +1769,7 @@ body {
   min-height: 36px;
   align-items: center;
   justify-content: center;
-  padding: 9px 16px;
+  padding: 7px 12px;
   border: none;
   border-radius: 8px;
   font-family: 'Archivo', Arial, sans-serif;
@@ -1824,7 +1805,7 @@ body {
 
 .forecasters-page .btn-sm {
   min-height: 30px;
-  padding: 6px 11px;
+  padding: 5px 8px;
   font-size: 11px;
 }
 
@@ -1849,6 +1830,10 @@ body {
 }
 
 .forecasters-table-wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   border-radius: 12px;
   background: white;
@@ -1856,14 +1841,15 @@ body {
 }
 
 .forecasters-table {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   border-collapse: collapse;
   color: #172b3a;
   font-size: 12px;
 }
 
 .forecasters-table th {
-  padding: 12px 14px;
+  padding: 10px 14px;
   color: white;
   background: #153b5b;
   font-family: 'Archivo', Arial, sans-serif;
@@ -1873,8 +1859,12 @@ body {
   text-transform: uppercase;
 }
 
+.forecasters-table th:last-child {
+  white-space: nowrap;
+}
+
 .forecasters-table td {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid #dce5ed;
 }
 
@@ -1883,7 +1873,12 @@ body {
 }
 
 .forecasters-actions-heading {
-  text-align: left !important;
+  text-align: center !important;
+}
+
+.forecasters-table td:last-child {
+  text-align: center;
+  white-space: nowrap;
 }
 
 .forecasters-footer {
@@ -1891,9 +1886,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 4px;
+  padding: 8px 4px;
   color: #7b8fa2;
   font-size: 11.5px;
+  width: 100%;
 }
 
 .forecasters-pagination {
@@ -2014,18 +2010,19 @@ body {
 }
 
   .cities-page {
-    width: 100%;
-    max-width: 70rem;
+    width: fit-content;
+    max-width: 100%;
     margin: 0 auto;
     font-family: 'Inter', Arial, sans-serif;
   }
 
   .cities-page .admin-top {
     display: flex;
+    width: 100%;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .cities-page .admin-top h3,
@@ -2056,7 +2053,7 @@ body {
     min-height: 36px;
     align-items: center;
     justify-content: center;
-    padding: 9px 16px;
+    padding: 7px 12px;
     border: none;
     border-radius: 8px;
     font-family: 'Archivo', Arial, sans-serif;
@@ -2092,7 +2089,7 @@ body {
 
   .cities-page .btn-sm {
     min-height: 30px;
-    padding: 6px 11px;
+    padding: 5px 8px;
     font-size: 11px;
   }
 
@@ -2101,17 +2098,15 @@ body {
     cursor: wait;
   }
 
-  .cities-list-card,
   .cities-form-card {
-    margin-bottom: 18px;
-    padding: 22px 24px;
+    margin-bottom: 12px;
+    padding: 16px 18px;
     border: 1px solid #dce5ed;
     border-radius: 14px;
     background: white;
     box-shadow: 0 3px 12px rgb(13 59 102 / 8%);
   }
 
-  .cities-list-card h4,
   .cities-form-card h4 {
     margin: 0 0 16px;
     color: #153b5b;
@@ -2137,18 +2132,26 @@ body {
   }
 
   .cities-table-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 3px 12px rgb(13 59 102 / 8%);
   }
 
   .cities-table {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     border-collapse: collapse;
     color: #172b3a;
     font-size: 12px;
   }
 
   .cities-table th {
-    padding: 12px 14px;
+    padding: 10px 14px;
     color: white;
     background: #153b5b;
     font-family: 'Archivo', Arial, sans-serif;
@@ -2158,9 +2161,26 @@ body {
     text-transform: uppercase;
   }
 
+  .cities-table th:last-child {
+    white-space: nowrap;
+  }
+
   .cities-table td {
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid #dce5ed;
+  }
+
+  .cities-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .cities-table th:last-child,
+  .cities-table td:last-child {
+    text-align: center;
+  }
+
+  .cities-table td:last-child {
+    white-space: nowrap;
   }
 
   .cities-footer {
@@ -2168,9 +2188,10 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 4px 0;
+    padding: 8px 4px 0;
     color: #7b8fa2;
     font-size: 11.5px;
+    width: 100%;
   }
 
   .cities-pagination {
