@@ -36,7 +36,9 @@ async function downloadPlates() {
     const images = []
     for (const element of plateElements.value) {
       images.push(await toJpeg(element, {
-        pixelRatio: 2,
+        width: 1080,
+        height: 1350,
+        pixelRatio: 1,
         quality: 0.95,
         style: { margin: '0' },
       }))
@@ -67,7 +69,7 @@ async function downloadPlates() {
         <div>
           <h1>Previsualizar descarga — {{ forecast.city.name }}</h1>
           <p class="news-intro">
-            Seleccioná la placa que querés revisar antes de descargar ambas imágenes.
+            Previsualización de las placas para Instagram (1080 × 1350 px). Seleccioná la placa que querés revisar antes de descargar ambas imágenes.
           </p>
         </div>
         <div class="forecast-download-actions">
@@ -155,14 +157,23 @@ async function downloadPlates() {
 }
 
 .forecast-download-stage {
+  display: flex;
+  justify-content: center;
   overflow: auto;
   padding: 18px;
   border-radius: 12px;
   background: #dce6ed;
 }
 
-.forecast-download-stage > :deep(.canva-plate) {
-  margin: 0 auto;
+.forecast-download-stage > :deep(.ig-plate) {
+  zoom: 0.56;
+  flex-shrink: 0;
+  box-shadow: 0 10px 28px rgb(21 59 91 / 16%);
+}
+
+.forecast-download-source .forecast-export {
+  width: 1080px;
+  height: 1350px;
 }
 
 .forecast-download-preview .forecast-list-error {
@@ -172,12 +183,8 @@ async function downloadPlates() {
 }
 
 @media (max-width: 52rem) {
-  .forecast-download-stage {
-    justify-content: start;
-  }
-
-  .forecast-download-stage > :deep(.canva-plate) {
-    margin: 0;
+  .forecast-download-stage > :deep(.ig-plate) {
+    zoom: 0.34;
   }
 }
 </style>
