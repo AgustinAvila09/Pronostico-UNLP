@@ -28,8 +28,9 @@ const formElement = ref(null)
 const publicationDateInput = ref(null)
 const timeFieldRef = ref(null)
 const timePickerOpen = ref(false)
-const hours = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
+const hours = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'))
 const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'))
+const periods = ['AM', 'PM']
 let loadController
 
 function localDateString(date = new Date()) {
@@ -130,7 +131,17 @@ const publicationDateDisplay = computed(() => {
 const publicationTimeDisplay = computed(() => (
   form.publicationTime ? `${form.publicationTime} hs` : 'Seleccioná una hora'
 ))
-const selectedHour = computed(() => (form.publicationTime ? form.publicationTime.split(':')[0] : ''))
+const selectedHour24 = computed(() => (
+  form.publicationTime ? form.publicationTime.split(':')[0] : ''
+))
+const selectedHour = computed(() => {
+  if (!selectedHour24.value) return ''
+  const hour = Number(selectedHour24.value)
+  return String(hour % 12 || 12).padStart(2, '0')
+})
+const selectedPeriod = computed(() => (
+  selectedHour24.value && Number(selectedHour24.value) >= 12 ? 'PM' : 'AM'
+))
 const selectedMinute = computed(() => (form.publicationTime ? form.publicationTime.split(':')[1] : ''))
 const previewForecast = computed(() => {
   const baseDate = form.publicationDate || localDateString()
@@ -390,15 +401,28 @@ function toggleTimePicker() {
   timePickerOpen.value = !timePickerOpen.value
 }
 
+function to24Hour(hour, period) {
+  const hourNumber = Number(hour)
+  if (period === 'AM') return hourNumber === 12 ? '00' : String(hourNumber).padStart(2, '0')
+  return hourNumber === 12 ? '12' : String(hourNumber + 12).padStart(2, '0')
+}
+
 function selectHour(hour) {
   const minute = selectedMinute.value || '00'
-  form.publicationTime = `${hour}:${minute}`
+  form.publicationTime = `${to24Hour(hour, selectedPeriod.value)}:${minute}`
   generalErrors.publicationTime = ''
 }
 
 function selectMinute(minute) {
-  const hour = selectedHour.value || '00'
-  form.publicationTime = `${hour}:${minute}`
+  const hour = selectedHour.value || '12'
+  form.publicationTime = `${to24Hour(hour, selectedPeriod.value)}:${minute}`
+  generalErrors.publicationTime = ''
+}
+
+function selectPeriod(period) {
+  const hour = selectedHour.value || '12'
+  const minute = selectedMinute.value || '00'
+  form.publicationTime = `${to24Hour(hour, period)}:${minute}`
   generalErrors.publicationTime = ''
 }
 
@@ -579,6 +603,22 @@ onBeforeUnmount(() => {
                         @click="selectMinute(minute)"
                       >
                         {{ minute }}
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="forecast-time-column-title">Período</p>
+                    <div class="forecast-time-period-list" role="listbox" aria-label="Período">
+                      <button
+                        v-for="period in periods"
+                        :key="period"
+                        type="button"
+                        class="forecast-time-option"
+                        role="option"
+                        :aria-selected="selectedPeriod === period"
+                        @click="selectPeriod(period)"
+                      >
+                        {{ period }}
                       </button>
                     </div>
                   </div>

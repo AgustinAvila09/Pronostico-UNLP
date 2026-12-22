@@ -215,6 +215,7 @@ body {
 .private-header {
   position: relative;
   z-index: 5;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -222,30 +223,32 @@ body {
   padding: 10px 18px;
   color: white;
   background: #153b5b;
+  border-bottom: 3px solid white;
+  box-shadow: 0 2px 10px #0001;
+  text-transform: uppercase;
 }
 
 .private-header .admin-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: .9rem;
   flex-shrink: 0;
   padding-right: 14px;
   color: white;
   text-decoration: none;
 }
 
-.private-header .logo-b {
-  width: 36px;
-  height: 36px;
+.private-header .admin-brand img {
+  height: 42px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: white;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: invert(1);
 }
 
 .private-header .admin-brand-label {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
+  font: 900 1.125rem 'Montserrat Plate', Arial, sans-serif;
+  letter-spacing: -.025rem;
 }
 
 .private-header .admin-links {
@@ -369,6 +372,267 @@ body {
   padding: 1rem 1.25rem;
 }
 
+.private-password-error {
+  margin: 0 0 1rem;
+  padding: 2rem;
+  border: 1px solid #dce5ed;
+  border-radius: .75rem;
+  color: #8f1d2c;
+  background: #fff0f2;
+  text-align: center;
+}
+
+.private-password-error p {
+  margin: 0 0 .75rem;
+}
+
+.private-password-error a {
+  display: inline-block;
+  padding: .5rem .75rem;
+  border: 1px solid #8f1d2c;
+  border-radius: .375rem;
+  color: #8f1d2c;
+  background: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.private-action-disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.private-page-header {
+  padding: 1rem 1.25rem;
+  border: 1px solid #dce5ed;
+  border-radius: .75rem;
+  background: white;
+  box-shadow: 0 3px 12px rgb(13 59 102 / 8%);
+}
+
+.private-page-header h1,
+.private-page-header h3 {
+  margin: 0;
+  color: #153b5b;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.private-page-header .sub,
+.private-page-header .news-intro {
+  margin: .25rem 0 0;
+  color: #7b8fa2;
+  font-size: .8125rem;
+}
+
+.institutional-page {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.institutional-page .private-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.125rem;
+}
+
+.institutional-page .btn {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.institutional-page .btn-navy {
+  color: white;
+  background: #153b5b;
+}
+
+.institutional-page .btn-outline {
+  border: 1.5px solid #153b5b;
+  color: #153b5b;
+  background: white;
+}
+
+.institutional-page .btn-ghost {
+  border: 1.5px solid #dce5ed;
+  color: #153b5b;
+  background: transparent;
+}
+
+.institutional-page .btn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.institutional-preview,
+.institutional-admin-card {
+  margin-bottom: 1.125rem;
+  padding: 1.25rem;
+  border: 1px solid #dce5ed;
+  border-radius: .75rem;
+  background: white;
+  box-shadow: 0 3px 12px rgb(13 59 102 / 8%);
+}
+
+.institutional-preview > h2,
+.institutional-admin-card > h2 {
+  margin: 0 0 1rem;
+  color: #153b5b;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.institutional-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.institutional-preview-grid h3 {
+  margin: 0 0 .35rem;
+  padding: .55rem .75rem;
+  border-left: 4px solid #6ba4d6;
+  border-radius: .375rem;
+  color: #003f6b;
+  background: linear-gradient(90deg, #6ba4d638, transparent 85%);
+  font: 900 1.25rem 'Montserrat Plate', Arial, sans-serif;
+}
+
+.institutional-preview-about,
+.institutional-preview-contact {
+  min-height: 11rem;
+  padding: 1.1rem;
+  border: 1px solid #dde4ed;
+  border-radius: .75rem;
+  color: #526474;
+  line-height: 1.55;
+}
+
+.institutional-preview-about p,
+.institutional-preview-contact p {
+  margin: 0;
+}
+
+.institutional-preview-about p + p {
+  margin-top: .75rem;
+}
+
+.institutional-preview-about h4 {
+  margin: 1.25rem 0 .35rem;
+  color: #003f6b;
+  font-size: .9rem;
+}
+
+.institutional-preview-about ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.institutional-preview-email {
+  margin-top: .75rem !important;
+  font-weight: 700;
+}
+
+.institutional-preview-email a,
+.institutional-preview-networks a {
+  color: #005a99;
+  text-decoration: none;
+}
+
+.institutional-preview-empty {
+  margin-top: .75rem !important;
+  color: #7b8fa2;
+}
+
+.institutional-preview-networks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.institutional-preview-networks a {
+  padding: .45rem .75rem;
+  border-radius: 1.25rem;
+  background: #eef2f7;
+  font-weight: 700;
+}
+
+.institutional-admin-card .field {
+  margin-bottom: 1rem;
+}
+
+.institutional-admin-card .field label {
+  display: block;
+  margin-bottom: .35rem;
+  color: #41586e;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.institutional-admin-card .field input {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1.5px solid #dce5ed;
+  border-radius: .5rem;
+  color: #172b3a;
+  background: white;
+  font: inherit;
+}
+
+.institutional-admin-card .field input[aria-invalid="true"] {
+  border-color: #b42335;
+  background: #fff8f7;
+}
+
+.institutional-admin-card .field-error {
+  margin: .35rem 0 0;
+  color: #b42335;
+  font-size: .75rem;
+}
+
+.institutional-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .625rem;
+  margin-top: 1rem;
+}
+
+.institutional-admin-state {
+  padding: 1.25rem;
+  border: 1px solid #dce5ed;
+  border-radius: .75rem;
+  background: white;
+  text-align: center;
+}
+
+.institutional-admin-error {
+  border-color: #e4a6ac;
+  color: #8f1d2c;
+  background: #fff0f2;
+}
+
 .private-error {
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;
@@ -379,7 +643,8 @@ body {
 }
 
 .forecast-list {
-  max-width: 70rem;
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -426,6 +691,10 @@ body {
 }
 
 .forecast-table-wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   border-radius: 0.75rem;
   background: white;
@@ -433,7 +702,8 @@ body {
 }
 
 .forecast-table {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   border-collapse: collapse;
   color: #153b5b;
   font-size: 0.8125rem;
@@ -445,7 +715,7 @@ body {
 }
 
 .forecast-table th {
-  padding: 0.8rem 0.875rem;
+  padding: 0.65rem 0.75rem;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
   text-align: left;
@@ -454,7 +724,7 @@ body {
 }
 
 .forecast-table td {
-  padding: 0.8rem 0.875rem;
+  padding: 0.65rem 0.75rem;
   border-bottom: 1px solid #e6edf2;
   white-space: nowrap;
 }
@@ -464,7 +734,16 @@ body {
 }
 
 .forecast-actions-heading {
-  text-align: left !important;
+  text-align: center !important;
+}
+
+.forecast-table th:last-child,
+.forecast-table td:last-child {
+  white-space: nowrap;
+}
+
+.forecast-table td:last-child {
+  text-align: center;
 }
 
 .forecast-status {
@@ -490,9 +769,9 @@ body {
 .forecast-row-actions {
   display: flex;
   justify-content: flex-start;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.35rem;
-  max-width: 22rem;
+  max-width: none;
 }
 
 .forecast-action {
@@ -654,18 +933,18 @@ body {
   }
 
   .private-header .admin-brand {
-    gap: 6px;
+    gap: .5rem;
     padding-right: 4px;
   }
 
   .private-header .admin-brand-label {
-    font-size: 10px;
+    font-size: .85rem;
   }
 
-  .private-header .logo-b,
+  .private-header .admin-brand img,
   .private-header .user-avatar {
-    width: 28px;
-    height: 28px;
+    width: auto;
+    height: 32px;
   }
 
   .private-header .admin-links {
@@ -2082,8 +2361,8 @@ body {
 
   .cities-page .btn-ghost {
     border: 1.5px solid #dce5ed;
-    color: #153b5b;
-    background: transparent;
+    color: white;
+    background: #153b5b;
   }
 
   .cities-page .btn-red {
@@ -2225,6 +2504,7 @@ body {
 
   .cities-search-field {
     position: relative;
+    z-index: 1100;
     margin-bottom: 12px;
   }
 
@@ -2272,7 +2552,7 @@ body {
 
   .cities-suggestions {
     position: absolute;
-    z-index: 1000;
+    z-index: 1200;
     width: 100%;
     margin: 4px 0 0;
     padding: 4px;
@@ -2300,6 +2580,8 @@ body {
   }
 
   .cities-map {
+    position: relative;
+    z-index: 1;
     height: 330px;
     border: 1px solid #dce5ed;
     border-radius: 12px;
@@ -2766,12 +3048,22 @@ body {
 
 .forecast-form-general {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
 }
 
 .forecast-date-display,
 .forecast-time-display {
+  min-height: 2.5rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #aebdc9;
+  border-radius: 0.375rem;
+  color: #172b3a;
+  background: white;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.2;
   cursor: pointer;
   user-select: none;
   caret-color: transparent;
@@ -2795,6 +3087,121 @@ body {
   font-weight: 700;
 }
 
+.forecast-form-general > label,
+.forecast-form-general > .forecast-time-field {
+  width: 100%;
+  max-width: none;
+}
+
+.forecast-time-field {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.forecast-time-field > label {
+  width: 100%;
+}
+
+.forecast-time-field {
+  position: relative;
+}
+
+.forecast-time-popover {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+  z-index: 20;
+  width: min(24rem, 100%);
+  padding: 1rem;
+  border: 1px solid #cbd8e3;
+  border-radius: .75rem;
+  background: white;
+  box-shadow: 0 12px 30px rgb(9 46 79 / 20%);
+}
+
+.forecast-time-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.forecast-time-column-title {
+  margin: 0 0 .5rem;
+  color: #526474;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.forecast-time-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 13rem;
+  overflow-y: auto;
+  gap: .375rem;
+  padding: .25rem;
+  border-radius: .5rem;
+  background: #f4f7fa;
+}
+
+.forecast-time-period-list {
+  display: grid;
+  gap: .375rem;
+  padding: .25rem;
+  border-radius: .5rem;
+  background: #f4f7fa;
+}
+
+.forecast-time-option {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: .4rem;
+  border: 1px solid #dce5ed;
+  border-radius: .5rem;
+  color: #153b5b;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.forecast-time-period-list .forecast-time-option {
+  min-height: 2.75rem;
+}
+
+.forecast-time-option[aria-selected="true"] {
+  border-color: #153b5b;
+  color: white;
+  background: #153b5b;
+}
+
+.forecast-time-option:hover,
+.forecast-time-option:focus-visible {
+  border-color: #153b5b;
+  background: #e8f1f7;
+}
+
+.forecast-time-option[aria-selected="true"]:hover,
+.forecast-time-option[aria-selected="true"]:focus-visible {
+  background: #153b5b;
+}
+
+.forecast-time-done {
+  width: 100%;
+  margin-top: 1rem;
+  padding: .625rem .75rem;
+  border: 0;
+  border-radius: .5rem;
+  color: white;
+  background: #153b5b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .forecast-form input,
 .forecast-form select,
 .forecast-form textarea {
@@ -2806,6 +3213,7 @@ body {
   color: #172b3a;
   background: white;
   font: inherit;
+  font-size: 1rem;
   font-weight: 400;
 }
 
@@ -2867,12 +3275,14 @@ body {
 
 .forecast-slot-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
 
 .forecast-slot-card {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
 }
 
 .forecast-slot-card legend {
@@ -2932,13 +3342,13 @@ body {
 .forecast-review-general {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0 0 1rem;
+  gap: .5rem;
+  margin: 0 0 .75rem;
 }
 
 .forecast-review-general div,
 .forecast-review-day {
-  padding: 0.875rem;
+  padding: .65rem .75rem;
   border: 1px solid #dce5ed;
   border-radius: 0.5rem;
   background: #f8fafc;
@@ -2956,21 +3366,27 @@ body {
 }
 
 .forecast-review-day {
-  margin-top: 0.75rem;
+  margin-top: .5rem;
 }
 
 .forecast-review-day h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 .35rem;
   color: #153b5b;
 }
 
 .forecast-review-day p {
-  margin: 0.25rem 0;
+  margin: .15rem 0;
+  font-size: .8125rem;
+  line-height: 1.45;
 }
 
 .forecast-review-day ul {
+  display: grid;
+  gap: .25rem;
   margin-bottom: 0;
-  padding-left: 1.25rem;
+  padding-left: 1.1rem;
+  font-size: .8125rem;
+  line-height: 1.45;
 }
 
 .forecast-form-retry {
@@ -3041,6 +3457,15 @@ body {
 }
 
 @media (max-width: 42rem) {
+  .institutional-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .institutional-page .private-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .forecast-form-general,
   .forecast-temperature-grid,
   .forecast-slot-grid {
