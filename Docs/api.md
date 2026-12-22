@@ -74,6 +74,20 @@ Con `VITE_USE_MOCKS=false`, el listado privado y el formulario en `/panel/notici
 
 El panel permite destacar, fijar y eliminar con una sesión real. Según el SRS, los pronosticadores y administradores pueden destacar o eliminar. Solo administración puede fijar o desfijar.
 
+### Pruebas de regresión
+
+Desde `Admin/`, con las dependencias de Poetry instaladas, ejecutá `poetry run python -m unittest discover -s tests -t . -v`. La opción `-t .` carga la configuración de `tests/__init__.py` para probar las migraciones en SQLite en memoria.
+
+Desde `Portal/`, con Node.js 20 o posterior y las dependencias de `npm ci`, ejecutá estos comandos.
+
+```sh
+npm test
+npm run test:browser
+npm run build
+```
+
+La prueba de navegador inicia su propio Vite con datos simulados y usa Edge en Windows o Chrome en los demás sistemas. El navegador debe estar instalado. Podés elegir otro con `BROWSER_CHANNEL=chrome` o `BROWSER_CHANNEL=msedge`. Se verifican las cinco ciudades, el mapa, el contacto, la paginación, el recorte de portada y galería, y los textos largos en anchos de 320 a 1280 px.
+
 ## Escritura
 
 Toda escritura requiere la sesión del panel por cookie y el encabezado `X-CSRF-Token`. El servidor verifica el rol y obtiene el autor o editor de la sesión.
@@ -94,7 +108,8 @@ Disponibles para pronosticadores y administradores. Enviar `multipart/form-data`
 
 Adjuntar la portada como `cover` y el archivo de la galería como `gallery_0`. La lista `gallery` admite hasta cinco elementos y define su orden. En edición, omitir `cover` conserva la portada actual. Una imagen existente puede conservarse con `{"existing_index":0,"alt":"Pluviómetro en la estación"}`. El índice corresponde a la galería de la noticia que se edita. Una lista vacía elimina todas las imágenes adicionales de la noticia.
 
-- El servidor valida los archivos por contenido y publica la portada en **800 × 800**. El alta aplica recorte centrado. Las imágenes se sirven en `/media/news/`. Para usar el volumen de medios del equipo, configurá `NEWS_MEDIA_ROOT` con la ruta de su subdirectorio de noticias. El valor local por defecto es `Admin/instance/media/news`.
+- El portal permite encuadrar, ampliar y rotar cada imagen de portada y galería antes de guardar. Si se aplica el recorte, envía un PNG de **800 × 800** en el mismo campo del formulario. En caso contrario, envía el archivo elegido y el servidor aplica un recorte centrado. El servidor valida los archivos por contenido y conserva solo la imagen normalizada. Al volver a editar una noticia, el recorte parte de esa imagen guardada.
+- Las imágenes se sirven en `/media/news/`. Para usar el volumen de medios del equipo, configurá `NEWS_MEDIA_ROOT` con la ruta de su subdirectorio de noticias. El valor local por defecto es `Admin/instance/media/news`.
 - El validador de escritura admite JPG, PNG y WebP estáticos de hasta 10 MiB y 25 megapíxeles por archivo. Normaliza las imágenes a JPEG de 800 × 800. El título admite hasta 200 caracteres y el cuerpo enriquecido hasta 50.000 caracteres de HTML.
 - `body_html` representa el cuerpo enriquecido. El servidor conserva únicamente el formato admitido por el editor y devuelve también `body` como texto plano para los resúmenes.
 - El alta responde `201` con el detalle y `Location`, y publica de inmediato. Registra autor y fecha de creación, con los campos de última edición vacíos. La edición responde `200` con el detalle, conserva autor y fecha de creación y registra el editor y la fecha de edición. Los archivos de la API que ya no están asociados a la noticia se retiran después de guardar la edición.

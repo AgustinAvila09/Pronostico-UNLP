@@ -61,3 +61,12 @@ class NewsInputTest(unittest.TestCase):
     def test_summary_normalizes_whitespace_and_includes_ellipsis_in_limit(self):
         self.assertEqual(summarize_news("Lluvia\n\n intensa"), "Lluvia intensa")
         self.assertEqual(summarize_news("a" * 151), "a" * 149 + "…")
+
+    def test_summary_keeps_combined_characters_intact(self):
+        for symbol in ("🌧️", "🇦🇷", "👩🏽‍🔬", "a\u0301"):
+            with self.subTest(symbol=symbol):
+                exact = "a" * 149 + symbol
+                self.assertEqual(summarize_news(exact), exact)
+                self.assertEqual(summarize_news(exact + "b"), "a" * 149 + "…")
+                prefix = "a" * 148 + symbol
+                self.assertEqual(summarize_news(prefix + "bc"), prefix + "…")

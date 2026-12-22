@@ -53,6 +53,17 @@ export function formatNewsDate(date) {
   return formatter.format(new Date(date))
 }
 
+const graphemes = new Intl.Segmenter('es', { granularity: 'grapheme' })
+
 export function summarizeNews(body, maxLength) {
-  return body.length > maxLength ? body.slice(0, maxLength - 1).trimEnd() + '…' : body
+  const text = body.trim().replace(/\s+/gu, ' ')
+  if (text.length <= maxLength) return text
+  // Reservamos el último carácter para los puntos suspensivos solo si sobra texto.
+  let count = 0
+  let cut = 0
+  for (const { index } of graphemes.segment(text)) {
+    if (++count === maxLength) cut = index
+    if (count > maxLength) return text.slice(0, cut).trimEnd() + '…'
+  }
+  return text
 }

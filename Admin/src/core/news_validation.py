@@ -6,6 +6,7 @@ from io import BytesIO
 from typing import BinaryIO, Mapping
 
 import nh3
+import regex
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 IMAGE_SIZE = (800, 800)
@@ -68,7 +69,16 @@ class BodyText(HTMLParser):
 
 def summarize_news(body: str, limit: int = 150) -> str:
     text = " ".join(body.split())
-    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+    if len(text) <= limit:
+        return text
+    # Contamos grafemas completos, igual que en el carrusel del portal.
+    cut = 0
+    for count, match in enumerate(regex.finditer(r"\X", text), start=1):
+        if count == limit:
+            cut = match.start()
+        if count > limit:
+            return text[:cut].rstrip() + "…"
+    return text
 
 
 def normalize_news_image(stream: BinaryIO) -> bytes:

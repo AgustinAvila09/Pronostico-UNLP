@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test",
+    "test:browser": "node --test tests/portal.browser.js",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -17,6 +19,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "playwright-core": "^1.65.2",
     "vite": "^6.1.0"
   }
 }

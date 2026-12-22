@@ -30,11 +30,8 @@ const pageNumbers = computed(() => {
 <template>
   <main class="news-page">
     <header class="news-panel-toolbar">
-      <div>
-        <h1>Gestión de noticias</h1>
-        <p class="news-intro">Orden cronológico inverso</p>
-      </div>
-      <RouterLink class="news-back" :to="{ name: 'panel-news-create' }">+ Crear noticia</RouterLink>
+      <h1>Gestión de noticias</h1>
+      <RouterLink class="news-back" :to="{ name: 'panel-news-create' }">Crear noticia</RouterLink>
     </header>
     <p v-if="loading" role="status">Cargando noticias…</p>
     <p v-else-if="error" role="alert">No pudimos cargar las noticias.</p>

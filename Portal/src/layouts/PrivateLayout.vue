@@ -37,7 +37,7 @@ function toggleUserMenu() {
   <div class="private-shell">
     <header class="side private-header">
       <RouterLink class="admin-brand" :to="{ name: 'forecasts' }">
-        <span class="logo-b" aria-hidden="true">✳</span>
+        <img class="logo-b" src="/favicon.svg" alt="" />
         <span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span>
       </RouterLink>
 
