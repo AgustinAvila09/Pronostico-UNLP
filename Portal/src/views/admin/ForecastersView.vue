@@ -153,15 +153,20 @@ onBeforeUnmount(() => requestController?.abort())
 
 <template>
   <main class="forecasters-page">
-    <div class="admin-top">
+    <header class="admin-top private-page-header">
       <div>
         <h3>Pronosticadores</h3>
         <div class="sub">Orden por apellido y nombre</div>
       </div>
-      <button class="btn btn-navy" type="button" @click="openCreateDialog">
+      <button
+        class="btn btn-navy"
+        type="button"
+        :disabled="session.requiresPasswordChange"
+        @click="openCreateDialog"
+      >
         + Nuevo pronosticador
       </button>
-    </div>
+    </header>
 
     <p v-if="loading" class="forecasters-state" role="status">Cargando pronosticadores…</p>
     <div v-else-if="error" class="forecasters-state forecasters-error" role="alert">

@@ -65,6 +65,14 @@ router.beforeEach(async (to) => {
     }
   }
 
+  if (
+    session.requiresPasswordChange
+    && to.meta.requiresAuth
+    && to.name !== 'password-change'
+  ) {
+    return { name: 'password-change' }
+  }
+
   if (to.meta.guestOnly && session.isAuthenticated) {
     return { name: 'forecasts' }
   }

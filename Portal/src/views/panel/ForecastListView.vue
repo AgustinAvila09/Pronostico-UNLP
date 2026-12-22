@@ -143,18 +143,30 @@ onBeforeUnmount(() => requestController?.abort())
 
 <template>
   <section class="forecast-list" aria-labelledby="forecast-list-title">
-    <header class="forecast-list-heading">
+    <header class="forecast-list-heading private-page-header">
       <div>
         <h1 id="forecast-list-title">Pronósticos</h1>
         <p>Ordenados por fecha de publicación descendente</p>
       </div>
       <div style="display: flex; gap: 0.75rem; align-items: center;">
-        <button type="button" class="forecast-action" @click="handleExportExcel">
+        <button
+          type="button"
+          class="forecast-action"
+          :disabled="session.requiresPasswordChange"
+          @click="handleExportExcel"
+        >
           Exportar a Excel
         </button>
-        <RouterLink class="forecast-new-button" :to="{ name: 'forecast-create' }">
+        <RouterLink
+          v-if="!session.requiresPasswordChange"
+          class="forecast-new-button"
+          :to="{ name: 'forecast-create' }"
+        >
           + Nuevo pronóstico
         </RouterLink>
+        <span v-else class="forecast-new-button private-action-disabled" aria-disabled="true">
+          + Nuevo pronóstico
+        </span>
       </div>
     </header>
 

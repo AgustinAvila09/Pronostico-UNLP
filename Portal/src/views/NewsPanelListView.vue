@@ -4,10 +4,12 @@ import { useRoute } from 'vue-router'
 import { watchDemoNews } from '../newsDrafts.js'
 import { listNews, useNewsMocks, useNewsRequest } from '../newsApi.js'
 import { formatNewsDate } from '../newsFixture.js'
+import { useSessionStore } from '../stores/session'
 import NewsCover from './NewsCover.vue'
 import NewsActions from './NewsActions.vue'
 
 const route = useRoute()
+const session = useSessionStore()
 const pageSize = 15
 const page = computed(() => {
   const requested = Number(route.query.page)
@@ -29,9 +31,21 @@ const pageNumbers = computed(() => {
 
 <template>
   <main class="news-page">
-    <header class="news-panel-toolbar">
-      <h1>Gestión de noticias</h1>
-      <RouterLink class="news-back" :to="{ name: 'panel-news-create' }">Crear noticia</RouterLink>
+    <header class="news-panel-toolbar private-page-header">
+      <div>
+        <h1>Gestión de noticias</h1>
+        <p class="news-intro">Orden cronológico inverso</p>
+      </div>
+      <RouterLink
+        v-if="!session.requiresPasswordChange"
+        class="news-back"
+        :to="{ name: 'panel-news-create' }"
+      >
+        + Crear noticia
+      </RouterLink>
+      <span v-else class="news-back private-action-disabled" aria-disabled="true">
+        + Crear noticia
+      </span>
     </header>
     <p v-if="loading" role="status">Cargando noticias…</p>
     <p v-else-if="error" role="alert">No pudimos cargar las noticias.</p>

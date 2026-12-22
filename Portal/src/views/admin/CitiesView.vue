@@ -86,15 +86,22 @@ loadCities()
 
 <template>
   <main class="cities-page">
-    <div class="admin-top">
+    <header class="admin-top private-page-header">
       <div>
         <h3>Ciudades</h3>
         <div class="sub">Cobertura actual del sistema meteorológico</div>
       </div>
-      <RouterLink class="btn btn-navy" :to="{ name: 'admin-city-create' }">
+      <RouterLink
+        v-if="!session.requiresPasswordChange"
+        class="btn btn-navy"
+        :to="{ name: 'admin-city-create' }"
+      >
         + Nueva ciudad
       </RouterLink>
-    </div>
+      <span v-else class="btn btn-navy private-action-disabled" aria-disabled="true">
+        + Nueva ciudad
+      </span>
+    </header>
 
     <p v-if="successMessage" class="form-message form-message-success" role="status">
       {{ successMessage }}

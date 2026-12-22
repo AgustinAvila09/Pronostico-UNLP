@@ -5,6 +5,7 @@ import { getForecast, toPlate } from '../../forecastApi.js'
 import { listCities, saveForecast } from '../../forecasts/forecastPanelApi.js'
 import { useSessionStore } from '../../stores/session.js'
 import ForecastPlate from '../ForecastPlate.vue'
+import ForecastNumberStepper from './ForecastNumberStepper.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -25,7 +26,10 @@ const saved = ref(false)
 const stepIndex = ref(0)
 const formElement = ref(null)
 const publicationDateInput = ref(null)
-const publicationTimeInput = ref(null)
+const timeFieldRef = ref(null)
+const timePickerOpen = ref(false)
+const hours = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
+const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'))
 let loadController
 
 function localDateString(date = new Date()) {
@@ -77,7 +81,6 @@ const rainyConditions = [
 ]
 const probabilities = [
   { value: 'sin_probabilidad', label: 'Sin probabilidad' },
-  { value: '0', label: '0 %' },
   { value: '0-10', label: '0 a 10 % (muy baja)' },
   { value: '10-40', label: '10 a 40 % (baja)' },
   { value: '40-70', label: '40 a 70 % (media)' },
@@ -85,6 +88,14 @@ const probabilities = [
 ]
 const windIntensities = ['leves', 'moderados', 'regulares', 'fuertes']
 const windDirections = ['norte', 'noreste', 'este', 'sudeste', 'sur', 'sudoeste', 'oeste', 'noroeste']
+
+function capitalize(text) {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : ''
+}
+
+function probabilityLabel(value) {
+  return probabilities.find(item => item.value === value)?.label || value
+}
 
 function blankSlot() {
   return { condition: '', probability: '', temperature: '', intensity: '', direction: '', gusts: '' }
@@ -116,7 +127,11 @@ const publicationDateDisplay = computed(() => {
   const [year, month, day] = form.publicationDate.split('-')
   return `${day}/${month}/${year}`
 })
-const publicationTimeDisplay = computed(() => form.publicationTime || 'Seleccioná una hora')
+const publicationTimeDisplay = computed(() => (
+  form.publicationTime ? `${form.publicationTime} hs` : 'Seleccioná una hora'
+))
+const selectedHour = computed(() => (form.publicationTime ? form.publicationTime.split(':')[0] : ''))
+const selectedMinute = computed(() => (form.publicationTime ? form.publicationTime.split(':')[1] : ''))
 const previewForecast = computed(() => {
   const baseDate = form.publicationDate || localDateString()
   const [year, month, day] = baseDate.split('-').map(Number)
@@ -224,7 +239,9 @@ function populateForm(forecast) {
     for (const slot of day.slots) {
       form.slots[day.day][slot.period] = {
         condition: slot.condition || '',
-        probability: slot.precipitation_probability || '',
+        probability: slot.precipitation_probability === '0'
+          ? 'sin_probabilidad'
+          : (slot.precipitation_probability || ''),
         temperature: slot.temperature ?? '',
         intensity: slot.wind?.intensity || '',
         direction: slot.wind?.direction || '',
@@ -368,15 +385,40 @@ function openDatePicker() {
   else input.click()
 }
 
-function openTimePicker() {
-  const input = publicationTimeInput.value
-  if (!input || saving.value || saved.value) return
-  if (typeof input.showPicker === 'function') input.showPicker()
-  else input.click()
+function toggleTimePicker() {
+  if (saving.value || saved.value) return
+  timePickerOpen.value = !timePickerOpen.value
 }
 
+function selectHour(hour) {
+  const minute = selectedMinute.value || '00'
+  form.publicationTime = `${hour}:${minute}`
+  generalErrors.publicationTime = ''
+}
+
+function selectMinute(minute) {
+  const hour = selectedHour.value || '00'
+  form.publicationTime = `${hour}:${minute}`
+  generalErrors.publicationTime = ''
+}
+
+function handleDocumentPointerDown(event) {
+  if (!timePickerOpen.value) return
+  if (timeFieldRef.value && !timeFieldRef.value.contains(event.target)) {
+    timePickerOpen.value = false
+  }
+}
+
+watch(timePickerOpen, (open) => {
+  if (open) document.addEventListener('pointerdown', handleDocumentPointerDown)
+  else document.removeEventListener('pointerdown', handleDocumentPointerDown)
+})
+
 watch(() => route.params.id, loadForm, { immediate: true })
-onBeforeUnmount(() => loadController?.abort())
+onBeforeUnmount(() => {
+  loadController?.abort()
+  document.removeEventListener('pointerdown', handleDocumentPointerDown)
+})
 </script>
 
 <template>
@@ -482,37 +524,77 @@ onBeforeUnmount(() => loadController?.abort())
                 {{ generalErrors.publicationDate }}
               </p>
             </label>
-            <label>
-              Hora de publicación *
+            <div ref="timeFieldRef" class="forecast-time-field">
+              <label for="publication-time-display">Hora de publicación *</label>
               <input
+                id="publication-time-display"
                 class="forecast-time-display"
                 type="text"
                 :value="publicationTimeDisplay"
                 readonly
                 aria-readonly="true"
+                :aria-expanded="timePickerOpen"
                 :aria-invalid="Boolean(generalErrors.publicationTime)"
                 :aria-describedby="generalErrors.publicationTime ? 'publication-time-error' : undefined"
                 :disabled="saving || saved"
                 @mousedown.prevent
-                @click="openTimePicker"
-                @keydown.enter.prevent="openTimePicker"
-                @keydown.space.prevent="openTimePicker"
+                @click="toggleTimePicker"
+                @keydown.enter.prevent="toggleTimePicker"
+                @keydown.space.prevent="toggleTimePicker"
+                @keydown.escape="timePickerOpen = false"
               >
-              <input
-                ref="publicationTimeInput"
-                v-model="form.publicationTime"
-                class="forecast-time-picker"
-                type="time"
-                required
-                tabindex="-1"
-                aria-hidden="true"
-                :disabled="saving || saved"
-                @change="generalErrors.publicationTime = ''"
+              <div
+                v-if="timePickerOpen"
+                class="forecast-time-popover"
+                role="dialog"
+                aria-label="Seleccionar hora de publicación"
               >
+                <div class="forecast-time-columns">
+                  <div>
+                    <p class="forecast-time-column-title">Hora</p>
+                    <div class="forecast-time-list" role="listbox" aria-label="Horas">
+                      <button
+                        v-for="hour in hours"
+                        :key="hour"
+                        type="button"
+                        class="forecast-time-option"
+                        role="option"
+                        :aria-selected="selectedHour === hour"
+                        @click="selectHour(hour)"
+                      >
+                        {{ hour }}
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="forecast-time-column-title">Minutos</p>
+                    <div class="forecast-time-list" role="listbox" aria-label="Minutos">
+                      <button
+                        v-for="minute in minutes"
+                        :key="minute"
+                        type="button"
+                        class="forecast-time-option"
+                        role="option"
+                        :aria-selected="selectedMinute === minute"
+                        @click="selectMinute(minute)"
+                      >
+                        {{ minute }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="forecast-time-done"
+                  @click="timePickerOpen = false"
+                >
+                  Listo
+                </button>
+              </div>
               <p v-if="generalErrors.publicationTime" id="publication-time-error" class="field-error">
                 {{ generalErrors.publicationTime }}
               </p>
-            </label>
+            </div>
           </div>
         </section>
 
@@ -527,13 +609,16 @@ onBeforeUnmount(() => loadController?.abort())
             <legend>Temperaturas</legend>
             <label v-for="field in temperatureFields" :key="field.key">
               {{ field.label }} *
-              <input
+              <ForecastNumberStepper
                 v-model="form.temperatures[currentDay.number][field.key]"
-                type="number"
-                step="any"
+                :min="-20"
+                :max="55"
+                :default-start="15"
+                unit="°C"
+                label="La temperatura"
                 required
                 :disabled="saving || saved"
-              >
+              />
             </label>
           </fieldset>
 
@@ -555,7 +640,7 @@ onBeforeUnmount(() => loadController?.abort())
                 >
                   <option value="" disabled>Seleccioná una condición</option>
                   <option v-for="condition in conditions" :key="condition" :value="condition">
-                    {{ condition }}
+                    {{ capitalize(condition) }}
                   </option>
                 </select>
               </label>
@@ -574,13 +659,16 @@ onBeforeUnmount(() => loadController?.abort())
               </label>
               <label v-if="currentDay.number <= 2">
                 Temperatura del tramo *
-                <input
+                <ForecastNumberStepper
                   v-model="form.slots[currentDay.number][period].temperature"
-                  type="number"
-                  step="any"
+                  :min="-20"
+                  :max="55"
+                  :default-start="15"
+                  unit="°C"
+                  label="La temperatura"
                   required
                   :disabled="saving || saved"
-                >
+                />
               </label>
               <label>
                 Intensidad del viento *
@@ -591,7 +679,7 @@ onBeforeUnmount(() => loadController?.abort())
                 >
                   <option value="" disabled>Seleccioná intensidad</option>
                   <option v-for="intensity in windIntensities" :key="intensity" :value="intensity">
-                    {{ intensity }}
+                    {{ capitalize(intensity) }}
                   </option>
                 </select>
               </label>
@@ -604,18 +692,23 @@ onBeforeUnmount(() => loadController?.abort())
                 >
                   <option value="" disabled>Seleccioná dirección</option>
                   <option v-for="direction in windDirections" :key="direction" :value="direction">
-                    {{ direction }}
+                    {{ capitalize(direction) }}
                   </option>
                 </select>
               </label>
               <label>
                 Ráfagas (km/h), opcional
-                <input
+                <ForecastNumberStepper
                   v-model="form.slots[currentDay.number][period].gusts"
-                  type="number"
-                  step="any"
+                  :min="0"
+                  :max="250"
+                  :default-start="10"
+                  unit="km/h"
+                  label="Las ráfagas"
+                  placeholder="Sin ráfagas"
+                  optional-clear
                   :disabled="saving || saved"
-                >
+                />
               </label>
             </fieldset>
           </div>
@@ -643,14 +736,17 @@ onBeforeUnmount(() => loadController?.abort())
             <ul>
               <li v-for="period in day.periods" :key="period">
                 <strong>{{ periodLabels[period] }}:</strong>
-                {{ form.slots[day.number][period].condition }},
-                viento {{ form.slots[day.number][period].intensity }}
-                del {{ form.slots[day.number][period].direction }}
+                {{ capitalize(form.slots[day.number][period].condition) }}
+                <span v-if="day.number <= 2 && form.slots[day.number][period].temperature !== ''">
+                  · {{ form.slots[day.number][period].temperature }} °C
+                </span>
+                · Viento {{ form.slots[day.number][period].intensity }}
+                del {{ capitalize(form.slots[day.number][period].direction) }}
                 <span v-if="form.slots[day.number][period].probability">
-                  · precipitación {{ form.slots[day.number][period].probability }}
+                  · Precipitación: {{ probabilityLabel(form.slots[day.number][period].probability) }}
                 </span>
                 <span v-if="form.slots[day.number][period].gusts !== ''">
-                  · ráfagas {{ form.slots[day.number][period].gusts }} km/h
+                  · Ráfagas: {{ form.slots[day.number][period].gusts }} km/h
                 </span>
               </li>
             </ul>

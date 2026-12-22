@@ -37,7 +37,8 @@ function toggleUserMenu() {
   <div class="private-shell">
     <header class="side private-header">
       <RouterLink class="admin-brand" :to="{ name: 'forecasts' }">
-        <img class="logo-b" src="/favicon.svg" alt="" />
+        <img src="../assets/forecast/fcag.png" alt="" />
+        <img src="../assets/forecast/group.png" alt="" />
         <span class="admin-brand-label">Grupo de Pronóstico de la UNLP</span>
       </RouterLink>
 
@@ -75,6 +76,14 @@ function toggleUserMenu() {
 
     <main class="private-content">
       <p v-if="session.error" class="private-error" role="alert">{{ session.error }}</p>
+      <div
+        v-if="session.requiresPasswordChange"
+        class="private-password-error"
+        role="alert"
+      >
+        <p>Tenés que cambiar la contraseña temporal antes de continuar.</p>
+        <RouterLink :to="{ name: 'password-change' }">Cambiar contraseña</RouterLink>
+      </div>
       <RouterView v-slot="{ Component, route }">
         <component :is="Component" :key="route.name === 'panel-news-edit' ? route.path : undefined" />
       </RouterView>
