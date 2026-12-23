@@ -31,12 +31,12 @@ function showAll() {
   }
 }
 
-function focusCity(id) {
+function focusCity(id, withTransition = true) {
   const marker = markers.get(id)
   if (!marker) return showAll()
   overview = false
-  const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  map.stop().flyTo(marker.getLatLng(), 10, { animate, duration: 1.15 })
+  const animate = withTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  map.flyTo(marker.getLatLng(), 10, { animate, duration: 1.15 })
 }
 
 function drawCities() {
@@ -55,7 +55,7 @@ function drawCities() {
     })
     markers.set(city.id, marker)
   }
-  showAll()
+  focusCity(selectedCity.value, false)
 }
 
 onMounted(() => {
@@ -84,7 +84,7 @@ onMounted(() => {
 })
 
 watch(() => props.cities, drawCities)
-watch(selectedCity, focusCity)
+watch(selectedCity, id => focusCity(id))
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   map?.remove()

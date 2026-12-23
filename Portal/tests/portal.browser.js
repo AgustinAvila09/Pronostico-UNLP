@@ -63,6 +63,27 @@ async function checkWidths(page) {
   }
 }
 
+test('map opens on La Plata, follows the selection and can show all cities', async t => {
+  const page = await openPage(t, '/')
+  const map = page.locator('.forecast-city-map')
+  await map.locator('.leaflet-marker-icon').first().waitFor({ state: 'attached' })
+  const visibleCities = () => map.evaluate(container => {
+    const bounds = container.getBoundingClientRect()
+    return [...container.querySelectorAll('.leaflet-marker-icon')].filter(marker => {
+      const { left, right, top, bottom } = marker.getBoundingClientRect()
+      return left >= bounds.left && right <= bounds.right && top >= bounds.top && bottom <= bounds.bottom
+    }).map(marker => marker.title)
+  })
+  assert.equal(await page.locator('#forecast-city option:checked').textContent(), 'La Plata')
+  assert.deepEqual(await visibleCities(), ['La Plata'])
+  await page.getByRole('button', { name: 'Ver todas las ciudades' }).click()
+  assert.equal((await visibleCities()).length, 5)
+  await page.selectOption('#forecast-city', { label: 'Mar del Plata' })
+  assert.deepEqual(await visibleCities(), ['Mar del Plata'])
+  await page.selectOption('#forecast-city', { label: 'La Plata' })
+  assert.deepEqual(await visibleCities(), ['La Plata'])
+})
+
 test('public portal shows the forecasts, map, contact and paginated news', async t => {
   const page = await openPage(t, '/')
   await page.waitForSelector('.forecast-plate')
