@@ -64,7 +64,7 @@ async function cancelLogin() {
   <main class="auth-page">
     <section class="auth-card" aria-labelledby="login-title">
       <div class="auth-brand">
-        <span class="auth-brand-mark" aria-hidden="true">✳</span>
+        <img src="../../assets/forecast/group.png" alt="" />
         <p>Grupo de Pronóstico — UNLP</p>
       </div>
 
@@ -131,6 +131,10 @@ async function cancelLogin() {
 </template>
 
 <style scoped>
+.auth-brand img {
+  height: 2.625rem;
+}
+
 .auth-footer {
   margin-top: 1rem;
   text-align: center;
