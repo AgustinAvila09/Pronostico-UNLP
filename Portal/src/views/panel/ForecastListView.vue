@@ -110,33 +110,6 @@ function openDownloadPreview(id) {
   router.push({ name: 'forecast-download-preview', params: { id: String(id) } })
 }
 
-async function handleExportExcel() {
-  try {
-    const response = await fetch('/api/forecasts/export', {
-      method: 'GET',
-      credentials: 'include',
-    })
-
-    const contentType = response.headers.get('content-type') || ''
-    if (!response.ok || !contentType.includes('spreadsheetml')) {
-      error.value = 'No pudimos exportar el archivo Excel. Verificá que el backend esté corriendo.'
-      return
-    }
-
-    const blob = await response.blob()
-    const url = window.URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'pronosticos.xlsx'
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    window.URL.revokeObjectURL(url)
-  } catch (failure) {
-    error.value = 'No pudimos exportar el archivo Excel.'
-  }
-}
-
 watch(page, loadForecasts, { immediate: true })
 onBeforeUnmount(() => requestController?.abort())
 </script>
@@ -148,26 +121,16 @@ onBeforeUnmount(() => requestController?.abort())
         <h1 id="forecast-list-title">Pronósticos</h1>
         <p>Ordenados por fecha de publicación descendente</p>
       </div>
-      <div style="display: flex; gap: 0.75rem; align-items: center;">
-        <button
-          type="button"
-          class="forecast-action"
-          :disabled="session.requiresPasswordChange"
-          @click="handleExportExcel"
-        >
-          Exportar a Excel
-        </button>
-        <RouterLink
-          v-if="!session.requiresPasswordChange"
-          class="forecast-new-button"
-          :to="{ name: 'forecast-create' }"
-        >
-          + Nuevo pronóstico
-        </RouterLink>
-        <span v-else class="forecast-new-button private-action-disabled" aria-disabled="true">
-          + Nuevo pronóstico
-        </span>
-      </div>
+      <RouterLink
+        v-if="!session.requiresPasswordChange"
+        class="forecast-new-button"
+        :to="{ name: 'forecast-create' }"
+      >
+        + Nuevo pronóstico
+      </RouterLink>
+      <span v-else class="forecast-new-button private-action-disabled" aria-disabled="true">
+        + Nuevo pronóstico
+      </span>
     </header>
 
     <p v-if="loading" class="forecast-list-state" role="status">Cargando pronósticos…</p>
